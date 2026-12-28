@@ -44,7 +44,7 @@ def satir(p,renk):
 </details>'''
 projeler=''.join(f'<section class="grup" id="{i}" data-ad="{a}"><h2>{a}</h2>\n'+'\n'.join(satir(p,r) for p in L)+'\n</section>\n' for i,a,r,L in G)
 IC=lambda n:re.search(r'<path d="([^"]+)"',open(os.path.join(K,'ikon',n+'.svg'),encoding='utf8').read())[1]
-AR=[('python','Python','#3776ab'),('c','C ve C++','#5c6bc0'),('opencv','OpenCV','#5c3ee8'),('stmicroelectronics','STM32','#03789c'),('arduino','Arduino','#00797d'),('raspberrypi','Raspberry Pi','#c51a4a'),('nvidia','Jetson','#4e7d00'),(None,'Pixhawk','#b55300'),('autodesk','Fusion 360','#d1481f'),('dassaultsystemes','SolidWorks','#c8102e'),('typescript','TypeScript','#3178c6'),('react','React Native','#107a94'),('linux','Linux','#5a6675'),('git','Git','#cf4027')]
+AR=[('python','Python','#3776ab'),('c','C ve C++','#5c6bc0'),('opencv','OpenCV','#5c3ee8'),('stmicroelectronics','STM32','#03789c'),('espressif','ESP32','#c4302b'),('arduino','Arduino','#00797d'),('raspberrypi','Raspberry Pi','#c51a4a'),('nvidia','Jetson','#4e7d00'),(None,'Pixhawk','#b55300'),('autodesk','Fusion 360','#d1481f'),('dassaultsystemes','SolidWorks','#c8102e'),('typescript','TypeScript','#3178c6'),('react','React Native','#107a94'),('linux','Linux','#5a6675'),('git','Git','#cf4027')]
 PIX='M4 4l5 5M20 4l-5 5M4 20l5-5M20 20l-5-5M9 9h6v6H9z'
 rozet=''.join(f'<li style="--r:{c}"><svg viewBox="0 0 24 24" aria-hidden="true">'+(f'<path d="{IC(i)}"/>' if i else f'<path d="{PIX}" fill="none" stroke="currentColor" stroke-width="2.4"/>')+f'</svg>{t}</li>' for i,t,c in AR)
 s=open(os.path.join(B,'sablon.html'),encoding='utf8').read().replace('{{PROJELER}}',projeler).replace('{{ROZET}}',rozet)
