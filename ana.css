@@ -22,13 +22,13 @@ ul{list-style:none;padding:0}
 .gosterge.tut{cursor:grabbing}
 #gokyuzu{position:absolute;inset:0;width:100%;height:100%;display:block}
 .don{position:absolute;left:50%;top:var(--h);width:0;height:0;will-change:transform}
-#ufuk h1{--b:min(17.4vw,27svh);position:absolute;font:700 var(--b)/1 UfukAd,Ufuk,sans-serif;text-transform:uppercase;letter-spacing:-.012em;white-space:nowrap;text-shadow:0 0 .28em rgb(8 12 30/.35)}
+#ufuk h1{--b:min(17.4vw,27svh);position:absolute;font:700 var(--b)/1 UfukAd,Ufuk,sans-serif;text-transform:uppercase;letter-spacing:-.012em;white-space:nowrap;filter:drop-shadow(0 .02em .1em rgb(8 12 30/.5))}
 #ufuk h1 span{position:absolute;left:0;height:.75em;transform:translateX(-50%)}
 #ufuk h1 .u{bottom:clamp(12px,1.8vw,26px)}
 #ufuk h1 .a{top:clamp(12px,1.8vw,26px)}
 #ufuk h1 i{display:inline-block;font-style:normal}
 .yay{position:absolute;left:50%;top:max(1.2rem,env(safe-area-inset-top));width:min(34rem,84vw);transform:translateX(-50%);overflow:visible;pointer-events:none}
-.kaydir{position:absolute;left:50%;top:calc(100svh - 3.2rem);width:1.5rem;translate:-50%;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.kaydir{position:absolute;left:50%;top:calc(100svh - 3.2rem);width:1.5rem;translate:-50%;fill:none;stroke:var(--sari);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 @media(prefers-reduced-motion:no-preference){
  #ufuk h1 span{clip-path:inset(-.4em -1em 0)}#ufuk h1 .a{clip-path:inset(0 -1em -.4em)}
  #ufuk h1 i{animation:dogus .85s var(--ara) calc(.12s + var(--n)*55ms) both}#ufuk h1 .a i{--d:-115%}
