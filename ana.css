@@ -4,8 +4,8 @@
 @font-face{font-family:Atkinson;src:url(font/atkinson.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
 @font-face{font-family:Atkinson;src:url(font/atkinson-ext.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA}
 :root{--gok:#1f6fc2;--yer:#7a4a22;--sari:#ffc53d;--mor:#7d3a55;--koyu:#0f151d;
- --zemin:#0b0f18;--kart:#141b28;--yazi:#f2f4f7;--soluk:#a9b5c4;--cizgi:#263145;--k1:1.4rem;--k2:.9rem;--ara:cubic-bezier(.2,.8,.2,1);color-scheme:dark;interpolate-size:allow-keywords}
-*{box-sizing:border-box;margin:0}
+ --zemin:#0b0f18;--kart:rgb(20 28 43/.86);--yazi:#f2f4f7;--soluk:#a9b5c4;--cizgi:#263145;--k1:1.4rem;--k2:.9rem;--ara:cubic-bezier(.2,.8,.2,1);color-scheme:dark;interpolate-size:allow-keywords}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html{background:var(--zemin);scroll-padding-top:5.2rem;-webkit-text-size-adjust:100%}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{-webkit-user-select:none;user-select:none;color:var(--yazi);font:400 1.125rem/1.55 Atkinson,system-ui,sans-serif;overflow-x:clip}
@@ -20,22 +20,35 @@ ul{list-style:none;padding:0}
 #ufuk{--h:46svh;position:relative;height:290svh;background:var(--zemin);color:#fff}
 .gosterge{position:sticky;top:0;height:100lvh;min-height:30rem;overflow:clip;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .gosterge.tut{cursor:grabbing}
-#gokyuzu{position:absolute;inset:0;width:100%;height:100%;display:block}
+#gokyuzu{background:linear-gradient(#124a96,#3a80c8 34svh,#f0a868 46svh,#0d5a4c 46svh);position:absolute;inset:0;width:100%;height:100%;display:block}
 .don{position:absolute;left:50%;top:var(--h);width:0;height:0;will-change:transform}
-#ufuk h1{--b:min(17.4vw,27svh);position:absolute;font:700 var(--b)/1 UfukAd,Ufuk,sans-serif;text-transform:uppercase;letter-spacing:-.012em;white-space:nowrap;filter:drop-shadow(0 .02em .1em rgb(8 12 30/.5))}
+#ufuk h1{--b:min(17.4vw,27svh);position:absolute;font:700 var(--b)/1 UfukAd,Ufuk,sans-serif;text-transform:uppercase;letter-spacing:-.012em;white-space:nowrap;text-shadow:none}
 #ufuk h1 span{position:absolute;left:0;height:.75em;transform:translateX(-50%)}
 #ufuk h1 .u{bottom:clamp(12px,1.8vw,26px)}
 #ufuk h1 .a{top:clamp(12px,1.8vw,26px)}
 #ufuk h1 i{display:inline-block;font-style:normal}
 .yay{position:absolute;left:50%;top:max(1.2rem,env(safe-area-inset-top));width:min(34rem,84vw);transform:translateX(-50%);overflow:visible;pointer-events:none}
+#ibre{--g:min(34rem,84vw);position:absolute;left:50%;top:calc(max(1.2rem,env(safe-area-inset-top)) + var(--g)*.09);width:calc(var(--g)*.0533);margin-left:calc(var(--g)*-.0267);transform-origin:50% calc(var(--g)*1.19);will-change:transform;pointer-events:none}
 .kaydir{position:absolute;left:50%;top:calc(100svh - 3.2rem);width:1.5rem;translate:-50%;fill:none;stroke:var(--sari);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 @media(prefers-reduced-motion:no-preference){
  #ufuk h1 span{clip-path:inset(-.4em -1em 0)}#ufuk h1 .a{clip-path:inset(0 -1em -.4em)}
- #ufuk h1 i{animation:dogus .85s var(--ara) calc(.12s + var(--n)*55ms) both}#ufuk h1 .a i{--d:-115%}
+ #ufuk h1 i{animation:dogus .85s var(--ara) calc(.12s + var(--n)*55ms) backwards}#ufuk h1 .a i{--d:-115%}
  .kaydir path{animation:in 1.5s ease-in-out infinite}
 }
 @keyframes dogus{from{transform:translateY(var(--d,115%))}}
 @keyframes in{50%{transform:translateY(5px)}}
+
+/* cockpit tapes */
+.bant{--w:4.4rem;--b:40svh;position:absolute;top:50svh;width:var(--w);height:var(--b);translate:0 -50%;pointer-events:none;color:#fff;font:400 .82rem/1 Ufuk,sans-serif}
+.sol{left:max(1.1rem,2.2vw)}.sag{right:max(1.1rem,2.2vw)}
+.bant div{position:absolute;inset:0;overflow:hidden;border-radius:1rem;background:rgb(8 14 28/.45)}
+.bant p{position:absolute;left:0;right:0;top:50%;will-change:transform}
+.bant i{position:absolute;left:0;right:0;translate:0 -50%;font-style:normal;padding:0 .8rem}
+.bant i::after{content:"";position:absolute;right:0;top:50%;width:9px;height:2px;margin-top:-1px;background:currentColor}
+.sag i{text-align:right}.sag i::after{right:auto;left:0}
+.bant b{contain:strict;position:absolute;left:-4px;right:-4px;top:50%;translate:0 -50%;height:2rem;display:grid;place-items:center;border-radius:.6rem;background:var(--sari);color:#11161d;font-size:1.1rem}
+.bant span{text-shadow:0 0 5px #08101c,0 0 3px #08101c;position:absolute;top:calc(100% + .5rem);left:0;right:0;text-align:center}
+@media(max-width:900px){.bant{--w:3.6rem;--b:20svh;top:72svh}}
 
 /* bar: small horizon, heading tape, mail */
 #bar{position:fixed;z-index:6;top:max(.6rem,env(safe-area-inset-top));left:50%;width:min(60rem,100% - 1.2rem);height:3.9rem;padding:0 .5rem;border-radius:99px;border:1px solid rgb(255 255 255/.12);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);display:flex;align-items:center;gap:.8rem;background:rgb(15 21 33/.78);color:#fff;transform:translate(-50%,-135%);visibility:hidden;transition:transform .26s var(--ara),visibility 0s .26s}
@@ -52,6 +65,13 @@ ul{list-style:none;padding:0}
 
 /* projects */
 .govde{position:relative;max-width:78rem;margin:-50svh auto 0;padding:clamp(3rem,8vw,6.5rem) clamp(1.1rem,4vw,3.2rem) 0}
+.govde{isolation:isolate}
+/* behind the cards: the board goes on, currents run down its edges */
+.govde::before{content:"";position:absolute;z-index:-2;top:50svh;bottom:0;left:50%;width:100vw;translate:-50%;background:linear-gradient(var(--zemin),transparent 20rem,transparent calc(100% - 14rem),var(--zemin)),radial-gradient(46rem 34rem at 88% 14%,rgb(42 127 216/.2),transparent),radial-gradient(44rem 36rem at 6% 36%,rgb(148 88 42/.24),transparent),radial-gradient(46rem 36rem at 94% 58%,rgb(255 197 61/.1),transparent),radial-gradient(46rem 40rem at 8% 80%,rgb(151 64 106/.24),transparent),url(img/devre.svg) 50% 0}
+.akim{position:absolute;z-index:-1;top:50svh;bottom:0;left:50%;width:100vw;translate:-50%;pointer-events:none}
+.akim div{position:sticky;top:0;height:100vh;overflow:hidden}
+.akim i{position:absolute;top:-44rem;height:44rem;width:2px;left:var(--x);background:linear-gradient(transparent 55%,var(--c) 99%,transparent);animation:ak var(--s) linear infinite}
+@keyframes ak{to{transform:translateY(calc(100vh + 44rem))}}
 .grup{margin-bottom:clamp(3.2rem,8vw,6.5rem)}
 .grup h2{font-size:clamp(1.5rem,1.2rem + 1.1vw,2.3rem);line-height:1.05;margin-bottom:.9rem}
 @media(min-width:1000px){.grup{display:grid;grid-template-columns:13.5rem minmax(0,1fr);column-gap:3.4rem}.grup h2{position:sticky;top:6.4rem;align-self:start;grid-row:1/span 9;margin-top:1.1rem}.grup .proje{grid-column:2}}
@@ -63,7 +83,7 @@ ul{list-style:none;padding:0}
 .proje.kahve{--r:#94582a}.proje.mor{--r:#97406a}.proje.sari{--r:var(--sari);--u:#11161d}
 .proje summary{list-style:none;cursor:pointer;position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:clamp(.9rem,3vw,2.4rem);align-items:center;padding:clamp(.7rem,1.4vw,1.1rem);border-radius:var(--k1)}
 .proje summary::-webkit-details-marker{display:none}
-.resim{width:clamp(5rem,15vw,9.5rem);aspect-ratio:1;background:#0a0f15;display:block;overflow:clip;flex:none;border-radius:var(--k2)}
+.resim{width:clamp(5rem,15vw,9.5rem);aspect-ratio:1;background:#0a0f15;display:block;overflow:clip;flex:none;border-radius:var(--k2);content-visibility:auto}
 .cizim{width:100%;height:100%}
 .foto img{width:100%;height:100%;object-fit:cover;object-position:55% 50%;display:block}
 .ad{display:block;min-width:0;transition:transform .22s var(--ara)}
@@ -119,19 +139,23 @@ ul{list-style:none;padding:0}
 #piksel:focus-visible{outline:3px solid var(--sari)}
 
 /* cards bank in and level out; range is a length so opening a card cannot tilt it again */
-@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference) and (min-width:761px){
  .proje{--e:3.5deg;animation:duzel linear both;animation-timeline:view();animation-range:entry 0% entry 13rem}
  .proje:nth-child(odd){--e:-3.5deg}
  .kare{animation:ac linear both;animation-timeline:view();animation-range:entry 0% entry 24rem}
  #ben img{animation:kayma linear both;animation-timeline:view()}
  .grup h2,#ben h2,.posta{animation:sur linear both;animation-timeline:view();animation-range:entry 0% entry 11rem}
 }}
+/* phones: the same entrance, but played once instead of tied to the scroll */
+@media(max-width:760px){.bekle{opacity:0}.gel{--e:3deg;animation:duzel .6s var(--ara)}.gel:nth-child(odd){--e:-3deg}}
 @keyframes duzel{from{transform:translateY(4.5rem) rotate(var(--e)) scale(.93);opacity:.25}}
 @keyframes ac{from{clip-path:inset(18% 14% round 3rem)}to{clip-path:inset(0 round 2rem)}}
 @keyframes kayma{from{transform:scale(1.18) translateY(-5%)}to{transform:scale(1.18) translateY(5%)}}
 @keyframes sur{from{transform:translateX(-2.5rem);opacity:0}}
 
 @media(max-width:760px){
+ #bar{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgb(15 21 33/.96)}
+ .govde::before{background-size:auto,auto,auto,auto,auto,560px auto}
  .kay a{width:150px;margin-left:-75px;margin-right:75px;font-size:.95rem}
  #bar{gap:.4rem;height:3.7rem}
  .yaz{padding:0 .95rem}
@@ -148,5 +172,5 @@ ul{list-style:none;padding:0}
  .diger{gap:.2rem 1.6rem}
 }
 @media(prefers-reduced-motion:reduce){*,::before,::after,::details-content{transition:none!important;animation:none!important}#ufuk{height:100svh}.gosterge{height:100svh}.govde{margin-top:0}}
-@media(max-height:560px){.yay,.kaydir{display:none}.gosterge{min-height:0}#ufuk{--h:40svh}#ufuk h1{--b:min(17.4vw,26svh)}}
+@media(max-height:560px){.yay,#ibre,.kaydir{display:none}.gosterge{min-height:0}#ufuk{--h:40svh}#ufuk h1{--b:min(17.4vw,26svh)}}
 @media(max-height:700px){.kaydir{display:none}}
