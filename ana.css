@@ -64,7 +64,7 @@ ul{list-style:none;padding:0}
 .yaz{flex:none;font:700 1rem/1 Ufuk,sans-serif;color:#11161d;background:var(--sari);text-decoration:none;padding:0 1.1rem;border-radius:99px;min-height:2.75rem;display:inline-flex;align-items:center}
 
 /* projects */
-.govde{position:relative;max-width:78rem;margin:-50svh auto 0;padding:clamp(3rem,8vw,6.5rem) clamp(1.1rem,4vw,3.2rem) 0}
+.govde{position:relative;max-width:66rem;margin:-50svh auto 0;padding:clamp(3rem,8vw,6.5rem) clamp(1.1rem,4vw,3.2rem) 0}
 .govde{isolation:isolate}
 /* behind the cards: the board goes on, currents run down its edges */
 .govde::before{content:"";position:absolute;z-index:-2;top:50svh;bottom:0;left:50%;width:100vw;translate:-50%;background:linear-gradient(var(--zemin),transparent 20rem,transparent calc(100% - 14rem),var(--zemin)),radial-gradient(46rem 34rem at 88% 14%,rgb(42 127 216/.2),transparent),radial-gradient(44rem 36rem at 6% 36%,rgb(148 88 42/.24),transparent),radial-gradient(46rem 36rem at 94% 58%,rgb(255 197 61/.1),transparent),radial-gradient(46rem 40rem at 8% 80%,rgb(151 64 106/.24),transparent),url(img/devre.svg) 50% 0}
@@ -73,8 +73,12 @@ ul{list-style:none;padding:0}
 .akim i{position:absolute;top:-44rem;height:44rem;width:2px;left:var(--x);background:linear-gradient(transparent 55%,var(--c) 99%,transparent);animation:ak var(--s) linear infinite}
 @keyframes ak{to{transform:translateY(calc(100vh + 44rem))}}
 .grup{margin-bottom:clamp(3.2rem,8vw,6.5rem)}
-.grup h2{font-size:clamp(1.5rem,1.2rem + 1.1vw,2.3rem);line-height:1.05;margin-bottom:.9rem}
-@media(min-width:1000px){.grup{display:grid;grid-template-columns:13.5rem minmax(0,1fr);column-gap:3.4rem}.grup h2{position:sticky;top:6.4rem;align-self:start;grid-row:1/span 9;margin-top:1.1rem}.grup .proje{grid-column:2}}
+.grup{--r:#5cc8ff}.grup.kahve{--r:#ff9a52}.grup.mor{--r:#f07ab0}.grup.sari{--r:var(--sari)}
+/* heading sits on a trace: pad, line, and a current that keeps running along it */
+.grup h2{display:flex;align-items:center;gap:clamp(.9rem,2.4vw,1.8rem);font-size:clamp(1.6rem,.6rem + 5.6vw,3.7rem);line-height:1.05;letter-spacing:-.02em;margin-bottom:clamp(1rem,2.4vw,1.8rem)}
+.grup h2::before{content:"";flex:none;width:.42em;height:.42em;border-radius:50%;border:.11em solid var(--r)}
+.grup h2::after{content:"";flex:1;min-width:1.5rem;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent 30%,#fff 50%,transparent 70%) 0 0/50% 100% no-repeat,color-mix(in srgb,var(--r) 60%,transparent);animation:hat 3.4s linear infinite}
+@keyframes hat{from{background-position:-100% 0}to{background-position:200% 0}}
 .proje{--r:#2a7fd8;--u:#fff;position:relative;border-radius:var(--k1);background:var(--kart);border:1px solid var(--cizgi);overflow:clip;isolation:isolate;transition:background-color .3s,border-color .3s}
 .proje+.proje{margin-top:.8rem}
 .proje::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(22rem circle at var(--x,50%) var(--y,50%),color-mix(in srgb,var(--r) 55%,transparent),transparent)}
@@ -154,12 +158,12 @@ ul{list-style:none;padding:0}
 @keyframes sur{from{transform:translateX(-2.5rem);opacity:0}}
 
 @media(max-width:760px){
+ .grup h2::after{animation:none;background:linear-gradient(90deg,var(--r),transparent)}
  #bar{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgb(15 21 33/.96)}
  .govde::before{background-size:auto,auto,auto,auto,auto,560px auto}
  .kay a{width:150px;margin-left:-75px;margin-right:75px;font-size:.95rem}
  #bar{gap:.4rem;height:3.7rem}
  .yaz{padding:0 .95rem}
- .grup h2{font-size:1.8rem}
  .proje summary{gap:.9rem}
  .proje h3{font-size:clamp(1.3rem,6vw,1.7rem)}
  .kisa{font-size:1rem;margin-top:.3em}
