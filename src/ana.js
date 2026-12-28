@@ -6,6 +6,8 @@ import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 import {U,yer,gokyuzu,arazi,ot,sehir,isim} from './dunya.js';
 import {drone as droneYap,DURAKLAR,pist as pistYap,piksel,ironing} from './modeller.js';
 
+import * as ses from './ses.js';
+
 const $=s=>document.querySelector(s),B=document.body,bol=[...document.querySelectorAll('main section')],V=(x,y,z)=>new T.Vector3(x,y,z);
 const sakin=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let R;try{if(!sakin)R=new T.WebGLRenderer({canvas:$('#gok'),powerPreference:'high-performance'})}catch{}
@@ -69,14 +71,16 @@ function baslat(){
  // free flight
  const tus=new Set,F={p:V(0,0,0),v:V(0,0,0),yaw:0},cb={sol:[0,0],sag:[0,0]};
  const TK={KeyW:'i',ArrowUp:'i',KeyS:'g',ArrowDown:'g',KeyA:'l',ArrowLeft:'l',KeyD:'r',ArrowRight:'r',Space:'y',KeyE:'y',ShiftLeft:'a',KeyQ:'a'};
- function ucusAc(a){serbest=a;B.classList.toggle('serbest',a);$('#ucus').hidden=!a;$('#kumanda').textContent=a?'Kumandayı bırak':'Kumandayı al';tus.clear();cb.sol=[0,0];cb.sag=[0,0];document.querySelectorAll('.cubuk i').forEach(i=>i.style.translate='');
+ function ucusAc(a){serbest=a;if(a&&!sesSecti)sesYaz(true);B.classList.toggle('serbest',a);$('#ucus').hidden=!a;$('#kumanda').textContent=a?'Kumandayı bırak':'Kumandayı al';tus.clear();cb.sol=[0,0];cb.sag=[0,0];document.querySelectorAll('.cubuk i').forEach(i=>i.style.translate='');
   if(a){F.p.copy(dp);F.p.y=Math.max(F.p.y,yer(dp.x,dp.z)+3);F.v.set(0,0,0);F.yaw=f>11.5?0:0;F.k=f>10.6;$('#yakin').textContent='';$('#tuslar').textContent=dokun?'Sol çubuk: yüksel, alçal, dön. Sağ çubuk: ilerle, yana kay.':'W S ilerle, A D dön, boşluk yüksel, Shift alçal, Esc bırak'}else{scrollTo({top:bol[Math.round(f)].offsetTop,behavior:'instant'});$('#kumanda').focus({preventScroll:true})}}
+ let sesSecti=false;const sesYaz=a=>{ses.ayarla(a);$('#ses').setAttribute('aria-pressed',a);if(a)setTimeout(()=>ses.durak(bol[sonF]?.id),350)};
+ $('#ses').onclick=()=>{sesSecti=true;sesYaz($('#ses').getAttribute('aria-pressed')!=='true')};
  $('#kumanda').onclick=()=>ucusAc(!serbest);$('.kumanda2').onclick=()=>ucusAc(true);
  addEventListener('keydown',e=>{if(!serbest)return;if(e.code==='Escape')return ucusAc(false);if(e.target.closest?.('a,button')&&e.code==='Space')e.target.blur();if(TK[e.code]){tus.add(TK[e.code]);e.preventDefault()}});
  addEventListener('keyup',e=>tus.delete(TK[e.code]));addEventListener('blur',()=>tus.clear());
  for(const y of['sol','sag']){const c=$('.'+y),i=c.firstElementChild,o=e=>{const r=c.getBoundingClientRect();let x=(e.clientX-r.left)/r.width*2-1,z=(e.clientY-r.top)/r.height*2-1;const l=Math.hypot(x,z);if(l>1){x/=l;z/=l}cb[y]=[x,z];i.style.translate=x*44+'px '+z*44+'px'},b=()=>{cb[y]=[0,0];i.style.translate=''};c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);o(e)};c.onpointermove=e=>c.hasPointerCapture(e.pointerId)&&o(e);c.onpointerup=c.onpointercancel=b}
- let yakinId='';
- function yakinYaz(){let en=null,m=15;for(const o of dur){const u=Math.hypot(dp.x-o.p.x,dp.z-o.p.z);if(u<m){m=u;en=o}}const yy=dp.distanceTo(yak.position)<11,pp=dp.distanceTo(ked.position)<4.5,id=pp?'p':yy?'y':en?.id||'';if(id===yakinId)return;yakinId=id;const y=$('#yakin');y.textContent=pp?'Bu Piksel, kedimiz.':yy?'Bu da Ironing.':en?en.baslik:'';if(en&&!pp&&!yy){const d=document.createElement('div');en.bag.forEach(a=>{const c=a.cloneNode(true);c.target='_blank';c.rel='noopener';d.append(c)});y.append(d)}}
+ let yakinId='',bekle=0;
+ function yakinYaz(){let en=null,m=15;for(const o of dur){const u=Math.hypot(dp.x-o.p.x,dp.z-o.p.z);if(u<m){m=u;en=o}}const yy=dp.distanceTo(yak.position)<11,pp=dp.distanceTo(ked.position)<4.5,id=pp?'p':yy?'y':en?.id||'';if(id===yakinId)return;yakinId=id;ses.durak(id==='p'||id==='y'?'panom':id);const y=$('#yakin');y.textContent=pp?'Bu Piksel, kedimiz.':yy?'Bu da Ironing.':en?en.baslik:'';if(en&&!pp&&!yy){const d=document.createElement('div');en.bag.forEach(a=>{const c=a.cloneNode(true);c.target='_blank';c.rel='noopener';d.append(c)});y.append(d)}}
 
  const saatler=new T.Timer();let yavas=0,say=0;
  function kare(ms){
@@ -97,7 +101,7 @@ function baslat(){
    zaman=ZAMAN[i]+(ZAMAN[i+1]-ZAMAN[i])*u;
    yz.forEach((y,j)=>{const o=j===0?1-T.MathUtils.smoothstep(f,.1,.42):T.MathUtils.smoothstep(1-Math.abs(f-j)*2.6,0,.6);if(Math.abs(j-f)<1.2){y.style.opacity=o;y.style.pointerEvents=o<.3?'none':''}});
    $('#perde').style.opacity=Math.min(1,Math.max(0,f*1.6-.5));
-   const n=Math.round(f);if(n!==sonF){sonF=n;nk.forEach((b,j)=>j===n?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));B.classList.toggle('yolda',n>0)}
+   const n=Math.round(f);if(n!==sonF){sonF=n;bekle=.45;nk.forEach((b,j)=>j===n?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));B.classList.toggle('yolda',n>0)}
    hiz+=(Math.min(1,Math.abs(hedefF-f)*2.2)-hiz)*s;B.style.setProperty('--gen',(104+hiz*40).toFixed(1));
    const hy=Math.atan2(-(q4.x-dp.x),-(q4.z-dp.z));let fk=hy-yaw;fk=Math.atan2(Math.sin(fk),Math.cos(fk));yaw+=fk*s;
   }else{
@@ -112,6 +116,7 @@ function baslat(){
   const sn=Math.sin(yaw),cs=Math.cos(yaw),il=-(dv.x*sn+dv.z*cs),ya=dv.x*cs-dv.z*sn;
   D.position.copy(dp);D.rotation.set(0,0,0);D.rotation.order='YXZ';D.rotation.y=yaw;ofs.x+=(T.MathUtils.clamp(-il*.03,-.5,.5)-ofs.x)*s*1.6;ofs.z+=(T.MathUtils.clamp(-ya*.035,-.5,.5)-ofs.z)*s*1.6;D.rotation.x=ofs.x+Math.sin(t*1.9)*.015;D.rotation.z=ofs.z+Math.sin(t*1.5)*.02;
   const inis=!serbest&&f>11.9;D.don(dt,inis?6:46);
+  if(!serbest&&bekle>0&&(bekle-=dt)<=0)ses.durak(bol[sonF].id);ses.kare(dv.length(),!inis,U.uNight.value);
   saat(serbest?(F.k?.5:zaman):zaman);
   dy.subVectors(q4,dp).normalize();yk.lerp(dy,s).normalize();D.goz.lookAt(q2.copy(dp).sub(yk));
   const gc=T.MathUtils.smoothstep(zaman,.22,.7)*(inis?.25:1);q2.copy(dp);q2.y-=.35;far.position.copy(q2);far.target.position.copy(q2).addScaledVector(yk,10);far.intensity=gc*25;U.uDp.value.copy(q2);U.uDd.value.copy(yk);U.uDi.value=gc;
@@ -120,7 +125,7 @@ function baslat(){
   for(let i=0;i<dur.length;i++){const o=dur[i],uz=o.p.distanceTo(K.position);o.g.visible=uz<190||(o.id==='teknofest'&&uz<420);if(!o.g.visible)continue;const y=serbest?T.MathUtils.smoothstep(24-Math.hypot(dp.x-o.p.x,dp.z-o.p.z),0,12):T.MathUtils.smoothstep(1-Math.abs(f-i-2)*1.7,0,.7);o.kare(t,dt,y,D)}
   ad.visible=K.position.z>-240||serbest;pist.kare(t);ked.kare(t);yak.kare(t);
   C.render(dt)}
- if(location.hostname==='127.0.0.1')globalThis.ucus=()=>({f,hedefF,dp:dp.toArray(),kp:kp.toArray(),t,po,ms:yavas/Math.max(1,say)*1000,ci:R.info.render.calls});
+ if(location.hostname==='127.0.0.1')globalThis.ucus=()=>({f,ses:ses.durum(),hedefF,dp:dp.toArray(),kp:kp.toArray(),t,po,ms:yavas/Math.max(1,say)*1000,ci:R.info.render.calls});
  R.setAnimationLoop(kare);R.compile(S,K);requestAnimationFrame(()=>B.classList.add('hazir'));
  // context loss: fall back to the photo page instead of a black screen
  $('#gok').addEventListener('webglcontextlost',e=>{e.preventDefault();R.setAnimationLoop(null);B.classList.add('duz');B.classList.remove('serbest','hazir');yz.forEach(y=>y.style.opacity='')});
