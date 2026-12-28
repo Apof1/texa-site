@@ -195,5 +195,8 @@ HR.forEach(i=>i.addEventListener('click',()=>{if(surdu)return;i.classList.add('y
 {let a=false,n=0;if(!sakin)addEventListener('scroll',()=>{const q=hedef();if(!a&&q>.7){a=true;if(++n===3)bul('tono','Üç tono attın. Başın döndü mü?')}else if(a&&q<.05)a=false},{passive:true})}
 let im=0;$('#yak').onclick=e=>{const y=e.currentTarget;kalp(y);if(!sakin)y.animate([{transform:'none'},{transform:'translateY(-26px) rotate(-6deg)'},{transform:'none'}],{duration:420,easing:'ease-out'});if(++im===3){im=0;bul('ironing','Ironing: bilgelik 1, sadakat 100.')}else yaz('Möö.')};
 {let s='';addEventListener('keydown',e=>{if(e.key.length!==1||e.ctrlKey||e.metaKey)return;s=(s+e.key.toLocaleLowerCase('tr')).slice(-6);if(s==='piksel'||s==='pıksel')kediler();if(s==='adalet')gokler()})}
+/* the host lets browsers keep an old page for 10 minutes: ask once, reload if a newer one is out */
+const sur=/ana\.js\?v=(\w+)/,su=document.querySelector('script[src*="ana.js"]')?.src.match(sur)?.[1];
+if(su)fetch(location.pathname,{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(h=>{const y=h.match(sur)?.[1];if(y&&y!==su&&sessionStorage.taze!==y&&scrollY<innerHeight){sessionStorage.taze=y;location.reload()}}).catch(()=>{});
 console.log('%c /\\_/\\\n( o.o )  Piksel burada. Kodlara bakıyorsan bir merhaba de: texapy@proton.me\n > ^ <   Sitede 5 sürpriz var.','font:14px monospace;color:#ffc53d;background:#0b0f18;padding:8px');
 })();
