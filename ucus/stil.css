@@ -1,7 +1,7 @@
-@font-face{font-family:Anybody;src:url(font/anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
-@font-face{font-family:Anybody;src:url(font/anybody-ext.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA}
-@font-face{font-family:Atkinson;src:url(font/atkinson.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
-@font-face{font-family:Atkinson;src:url(font/atkinson-ext.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA}
+@font-face{font-family:Anybody;src:url(../font/anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:Anybody;src:url(../font/anybody-ext.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA}
+@font-face{font-family:Atkinson;src:url(../font/atkinson.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:Atkinson;src:url(../font/atkinson-ext.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA}
 :root{--isik:#fff1dc;--kor:#ffb066;--gece:#0b1024;--gen:104;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
 html{background:var(--gece)}
@@ -26,8 +26,7 @@ header .ad{white-space:nowrap}
 .atla:focus{top:1rem}
 header{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:max(1.1rem,env(safe-area-inset-top)) clamp(1.1rem,4vw,3.5rem) 0;pointer-events:none}
 header>*{pointer-events:auto}
-header .ad{color:var(--isik);text-decoration:none;font:650 1.1rem Anybody,sans-serif;font-stretch:110%;opacity:0;transition:opacity .4s;margin:0}
-.yolda header .ad{opacity:1}
+header .ad{color:var(--isik);text-decoration:none;font:650 1.1rem Anybody,sans-serif;font-stretch:110%;margin:0}
 main{position:relative;pointer-events:none}
 .yazi a,.yazi button{pointer-events:auto}
 section{height:150svh}
@@ -70,7 +69,7 @@ section:last-child{height:100svh}
  .resimli img{width:min(42%,24svh)}
 }
 /* no 3D: the photo stays, sections become a plain page */
-.duz{background:var(--gece) url(img/gunbatimi.jpg) center/cover fixed}
+.duz{background:var(--gece) url(../img/gunbatimi.jpg) center/cover fixed}
 .duz main{pointer-events:auto}
 .duz::before{content:"";position:fixed;inset:0;background:rgb(7 9 20/.66)}
 .duz section{height:auto;min-height:0}

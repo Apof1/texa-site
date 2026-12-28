@@ -1,7 +1,14 @@
 # texa.anlayana.com
 
-Kişisel sitem. Aşağı kaydırdıkça drone tarlanın üstünde uçuyor, hava kararıyor, projeler sırayla geliyor. "Kumandayı al" deyince drone'u kendin uçurabiliyorsun.
+Kişisel sitem. İlk ekran bir yapay ufuk göstergesi: tutup yatırabiliyorsun. Altında projelerim var, dokununca yerinde açılıyor.
 
-Three.js ile yapıldı. Kaynak `src` klasöründe, `src/derle.sh` ile `site.js` üretiliyor.
+[/ucus](https://texa.anlayana.com/ucus/) sayfasında aynı projeleri drone'la geziyorsun.
 
-Yazı tipleri: Anybody ve Atkinson Hyperlegible Next (SIL Open Font License).
+| Yer | Ne |
+|---|---|
+| `src-ana/yap.py` | Ana sayfanın yazıları. Çalıştırınca `index.html` üretiliyor |
+| `ana.css`, `ana.js` | Ana sayfanın görünümü ve hareketleri |
+| `src-ana/yazi.py` | B612 yazı tipine eksik Türkçe harfleri ekliyor |
+| `ucus/` | Three.js uçuş sayfası, `ucus/src/derle.sh` ile derleniyor |
+
+Yazı tipleri: Ufuk (B612'den uyarlandı), Anybody ve Atkinson Hyperlegible Next. Üçü de SIL Open Font License.
