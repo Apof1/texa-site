@@ -1,0 +1,75 @@
+@font-face{font-family:Anybody;src:url(font/anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:Anybody;src:url(font/anybody-ext.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA}
+@font-face{font-family:Atkinson;src:url(font/atkinson.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:Atkinson;src:url(font/atkinson-ext.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA}
+:root{--isik:#fff1dc;--kor:#ffb066;--gece:#0b1024;--gen:104;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{background:var(--gece)}
+body{color:var(--isik);font:400 clamp(1.05rem,.95rem + .45vw,1.3rem)/1.55 Atkinson,system-ui,sans-serif;overflow-x:hidden}
+#gok{position:fixed;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s;touch-action:pan-y}
+.hazir #gok{opacity:1}
+#perde{position:fixed;inset:0;pointer-events:none;opacity:0;background:linear-gradient(90deg,rgb(7 9 20/.82),rgb(7 9 20/.66) 34%,rgb(7 9 20/.3) 48%,transparent 64%)}
+h1,h2{font-family:Anybody,sans-serif;text-wrap:balance;letter-spacing:-.012em}
+h2{font-weight:680;font-stretch:calc(var(--gen)*1%);font-size:clamp(1.9rem,1.1rem + 2.9vw,3.7rem);line-height:1.04;margin-bottom:.5em}
+p{max-width:33em;text-wrap:pretty}
+p+p{margin-top:.8em}
+a{color:var(--kor);text-decoration-thickness:.08em;text-underline-offset:.22em;margin-right:1.1em}
+a:hover{color:var(--isik)}
+:focus-visible{outline:3px solid var(--kor);outline-offset:4px;border-radius:3px}
+button{font:600 1rem/1 Atkinson,sans-serif;color:var(--gece);background:var(--isik);border:0;border-radius:99px;padding:.85em 1.3em;cursor:pointer}
+button:hover{background:var(--kor)}
+.atla{position:fixed;left:1rem;top:-5rem;z-index:9;background:var(--gece);padding:.7em 1em}
+.atla:focus{top:1rem}
+header{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:max(1.1rem,env(safe-area-inset-top)) clamp(1.1rem,4vw,3.5rem) 0;pointer-events:none}
+header>*{pointer-events:auto}
+header .ad{color:var(--isik);text-decoration:none;font:650 1.1rem Anybody,sans-serif;font-stretch:110%;opacity:0;transition:opacity .4s;margin:0}
+.yolda header .ad{opacity:1}
+main{position:relative;pointer-events:none}
+.yazi a,.yazi button{pointer-events:auto}
+section{height:150svh}
+section:last-child{height:100svh}
+.yazi{position:sticky;top:0;height:100svh;width:min(42%,40rem);margin-left:clamp(1.1rem,6vw,7rem);display:flex;flex-direction:column;justify-content:center}
+.giris .yazi{width:auto;margin-right:clamp(1.1rem,6vw,7rem);justify-content:flex-end;padding-bottom:max(3.4rem,7svh)}
+.giris h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.soz{font:560 clamp(1.45rem,1rem + 1.6vw,2.3rem)/1.14 Anybody,sans-serif;font-stretch:108%;max-width:22em;text-shadow:0 1px 26px rgb(20 8 0/.65)}
+.ipucu{text-shadow:0 1px 14px rgb(20 8 0/.8)}
+.resimli{width:min(78%,66rem);flex-direction:row;align-items:center;justify-content:flex-start;gap:clamp(1.5rem,4vw,4rem)}
+.resimli img{width:min(36%,22rem);height:auto;border-radius:3px;transform:rotate(-2.2deg);box-shadow:0 0 0 .55rem #f7ead6,0 2.2rem 4rem rgb(0 0 0/.55)}
+.baglar{font:600 clamp(1.3rem,1rem + 1vw,1.9rem) Anybody,sans-serif;max-width:none}
+#rota{position:fixed;right:clamp(.6rem,1.6vw,1.6rem);top:50%;translate:0 -50%;z-index:4;display:grid}
+#rota button{all:unset;box-sizing:border-box;cursor:pointer;height:26px;width:26px;display:grid;place-items:center;position:relative}
+#rota button::before{content:"";width:7px;height:7px;border-radius:9px;background:var(--isik);opacity:.5;transition:.25s}
+#rota button[aria-current]::before{height:20px;opacity:1;background:var(--kor)}
+#rota button:hover::before{opacity:1}
+#rota button:focus-visible{outline:3px solid var(--kor);border-radius:6px}
+#rota span{position:absolute;right:30px;white-space:nowrap;font-size:.95rem;background:var(--gece);padding:.2em .6em;border-radius:4px;opacity:0;pointer-events:none;transition:opacity .15s}
+#rota button:hover span,#rota button:focus-visible span{opacity:1}
+/* free flight */
+.serbest main,.serbest #rota,.serbest #perde{visibility:hidden}
+.serbest{overflow:hidden}
+.serbest #gok{touch-action:none}
+#ucus{position:fixed;inset:0;z-index:3;pointer-events:none}
+#yakin{position:absolute;left:50%;bottom:17svh;translate:-50%;text-align:center;font:640 clamp(1.3rem,1rem + 1.5vw,2.2rem)/1.15 Anybody,sans-serif;width:min(92%,30em);text-shadow:0 2px 24px #000}
+#yakin a{pointer-events:auto;font:500 1.1rem Atkinson,sans-serif;display:inline-block;margin:.5em .5em 0}
+#tuslar{position:absolute;left:50%;bottom:max(1.4rem,env(safe-area-inset-bottom));translate:-50%;width:92%;max-width:none;text-align:center;font-size:1rem;text-shadow:0 1px 10px #000}
+.cubuk{display:none;position:absolute;bottom:max(4.2rem,9svh);width:124px;height:124px;border-radius:50%;border:2px solid rgb(255 241 220/.55);background:rgb(11 16 36/.35);pointer-events:auto;touch-action:none}
+.cubuk i{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:var(--isik);opacity:.9}
+.sol{left:1.3rem}.sag{right:1.3rem}
+@media(pointer:coarse){.cubuk{display:block}#yakin{bottom:auto;top:17svh}}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+ #rota{display:none}
+ #perde{background:linear-gradient(0deg,rgb(7 9 20/.93),rgb(7 9 20/.76) 36%,transparent 64%)}
+ .yazi,.resimli{width:auto;margin-inline:1.25rem;justify-content:flex-end;padding-bottom:max(2.6rem,6svh)}
+ .resimli{flex-direction:column;align-items:flex-start;gap:1.7rem}
+ .resimli img{width:min(42%,24svh)}
+}
+/* no 3D: the photo stays, sections become a plain page */
+.duz{background:var(--gece) url(img/gunbatimi.jpg) center/cover fixed}
+.duz main{pointer-events:auto}
+.duz::before{content:"";position:fixed;inset:0;background:rgb(7 9 20/.66)}
+.duz section{height:auto;min-height:0}
+.duz .yazi{position:relative;height:auto;width:min(100% - 2.4rem,44rem);margin-inline:auto;padding-block:3.2rem}
+.duz .giris .yazi{min-height:90svh}
+.duz .giris h1{position:static;width:auto;height:auto;clip-path:none;font-size:clamp(3rem,13vw,8rem);line-height:.9;margin-bottom:.3em}
+.duz #kumanda,.duz .kumanda2,.duz .son,.duz .ipucu,.duz #rota,.duz #gok{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

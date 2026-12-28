@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Abdullah Tambaş, İHA operatörü</title>
+<meta name="description" content="İHA operatörü. Drone, gömülü sistem ve görüntü işleme projelerim.">
+<meta name="theme-color" content="#0b1024">
+<meta property="og:title" content="Abdullah Tambaş">
+<meta property="og:description" content="Drone, gömülü sistem ve görüntü işleme projelerim.">
+<meta property="og:image" content="https://texa.anlayana.com/img/paylasim.jpg">
+<meta property="og:url" content="https://texa.anlayana.com/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/ikon.svg" type="image/svg+xml">
+<link rel="preload" href="font/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body class="duz">
+<a class="atla" href="#iletisim">İletişime geç</a>
+<canvas id="gok" aria-hidden="true"></canvas>
+<div id="perde" aria-hidden="true"></div>
+
+<header>
+  <a class="ad" href="#ben">Abdullah Tambaş</a>
+  <button id="kumanda" type="button">Kumandayı al</button>
+</header>
+
+<main>
+<section id="ben" class="giris"><div class="yazi">
+  <h1>Abdullah Tambaş</h1>
+  <p class="soz">İHA operatörüyüm. Drone yapar, uçururum.</p>
+  <p class="ipucu">Aşağı kaydır.</p>
+</div></section>
+
+<section id="hakkimda"><div class="yazi resimli">
+  <img src="img/ben.jpg" width="720" height="900" alt="Gün batımında tarlada, arkamda Ankara'nın ışıkları">
+  <div>
+  <h2>Merhaba, ben Abdullah</h2>
+  <p>Ankara'dayım, 2022'den beri drone yapıyorum. Eper Teknoloji'de çalışıyorum: araçları üretiyoruz, test uçuşlarında uçuruyorum, otonom yazılımı sahada deniyoruz. Bir yandan da Ankara Üniversitesi'nde Elektronik Teknolojisi okuyorum.</p>
+  <p>Aşağıda yaptığım işlerden on tanesi var.</p>
+  </div>
+</div></section>
+
+<section id="quadplane"><div class="yazi">
+  <h2>Quadplane</h2>
+  <p>AWR-721 halka açık, boş bir gövde tasarımı. Ben ona can verdim, bir de görev. İçinde Pixhawk var, gövdeyi 3B yazıcıdan bastım.</p>
+</div></section>
+
+<section id="teknofest"><div class="yazi">
+  <h2>TEKNOFEST 2024</h2>
+  <p>O yıl iki takımın kaptanıydım. Birinde sessiz pervaneli bir İHA yaptık ve performans ödülü aldık. Öbüründe roket yaptık, ben aviyonik ve yer istasyonuyla uğraştım.</p>
+</div></section>
+
+<section id="hedef"><div class="yazi">
+  <h2>Hedef takip sistemi</h2>
+  <p>Kamera hedefi buluyor, iki servo da onu takip ediyor. Python, OpenCV ve Arduino kullandım. İmleci oynatırsan taretin drone'a döndüğünü görürsün.</p>
+  <p><a href="https://github.com/Apof1/DusmanGoruldu">GitHub'da gör</a></p>
+</div></section>
+
+<section id="ipcam"><div class="yazi">
+  <h2>IP kamera</h2>
+  <p>Görüntü işleme tabanlı bir IP kamera sistemi, Raspberry Pi 5 üzerinde çalışıyor. Birini görünce telefona bildirim atıyor. Kayıt da olaydan 10 saniye öncesinden başlıyor.</p>
+</div></section>
+
+<section id="passa"><div class="yazi">
+  <h2>PasSA</h2>
+  <p>Yüksek yetki gerektiren kapılar için yaptığım geçiş sistemi. Kartını okutuyorsun, yetkin varsa kapı açılıyor. Devresi, yazılımı ve mobil uygulaması var.</p>
+</div></section>
+
+<section id="keychains"><div class="yazi">
+  <h2>Anahtarlıklar</h2>
+  <p>İçinde ESP32-C3 ve küçük bir ekran var, ekrandaki gözler etrafa bakıyor. Üç ayrı kasası var: taktik, kedi ve pastel gotik.</p>
+  <p><a href="https://github.com/Apof1/Keychains">GitHub'da gör</a></p>
+</div></section>
+
+<section id="gunugelince"><div class="yazi">
+  <h2>Günü Gelince</h2>
+  <p>İleri tarihli mektup yazılan bir site. Mektup şifreleniyor ve seçtiğin gün gelene kadar açılmıyor, yazan kişi de okuyamıyor. Hâlâ deneme aşamasında.</p>
+  <p><a href="https://gunugelince.com">gunugelince.com</a> <a href="https://github.com/Apof1/GunuGelince">GitHub'da gör</a></p>
+</div></section>
+
+<section id="panom"><div class="yazi">
+  <h2>Panom</h2>
+  <p>Kendi telefonum için yaptığım Android uygulaması. İçinde 44 widget, günlük planlayıcı ve Piksel adında bir kedi var.</p>
+  <p><a href="https://github.com/Apof1/Panom-app">GitHub'da gör</a></p>
+</div></section>
+
+<section id="companion"><div class="yazi">
+  <h2>MCP Companion</h2>
+  <p>Yapay zekâyla birlikte Minecraft oynamak için bir mod. Oyunda sohbete ne istediğini yazıyorsun, gidip yapıyor. MCP Fabric'in üzerine kurdum.</p>
+  <p><a href="https://github.com/Apof1/mcpfabric">GitHub'da gör</a></p>
+</div></section>
+
+<section id="burdayim"><div class="yazi">
+  <h2>Burdayım</h2>
+  <p>QR kodla yoklama uygulaması. Hoca kodu yansıtıyor, öğrenciler okutuyor, kod da 5 saniyede bir değişiyor. Elif Eylül Eryılmaz, Eylül Yağmur Gazelci ve Yağmur Akdağ geliştirdi, projeyi ben yönettim.</p>
+  <p><a href="https://burdayimapp.vercel.app">Siteye git</a></p>
+</div></section>
+
+<section id="iletisim"><div class="yazi">
+  <h2>Bana buradan ulaşabilirsin</h2>
+  <p class="baglar"><a href="https://www.linkedin.com/in/abdullah-tambas/">LinkedIn</a> <a href="https://github.com/Apof1">GitHub</a> <a href="https://instagram.com/abdullah.tambas">Instagram</a></p>
+  <p class="son">İstersen drone'u kendin de uçurabilirsin. Tarlada Ironing var, yanına uğra.</p>
+  <p><button class="kumanda2" type="button">Kumandayı al</button></p>
+</div></section>
+</main>
+
+<nav id="rota" aria-label="Duraklar"></nav>
+
+<div id="ucus" hidden>
+  <p id="yakin" role="status"></p>
+  <p id="tuslar"></p>
+  <div class="cubuk sol"><i></i></div><div class="cubuk sag"><i></i></div>
+</div>
+<noscript><style>#kumanda,.kumanda2,.son,.ipucu{display:none}</style></noscript>
+<script src="site.js" defer></script>
+</body>
+</html>
