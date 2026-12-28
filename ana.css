@@ -38,11 +38,12 @@ ul{list-style:none;padding:0}
 @keyframes dogus{from{transform:translateY(var(--d,115%))}}
 @keyframes in{50%{transform:translateY(5px)}}
 
-/* light that follows the mouse */
-.hale,.kor{position:fixed;left:0;top:0;z-index:7;pointer-events:none;border-radius:50%;mix-blend-mode:screen;opacity:0;transition:opacity .35s;will-change:transform}
-.hale{width:26rem;height:26rem;margin:-13rem;background:radial-gradient(closest-side,rgb(var(--f)/.34),rgb(var(--f)/.12) 45%,transparent)}
-.kor{width:22px;height:22px;margin:-11px;background:radial-gradient(closest-side,#fff,rgb(var(--f)/.85) 35%,transparent)}
-.fare .hale,.fare .kor{opacity:1}
+/* the mouse powers the board: traces behind the cards light up around it */
+.yanan{position:absolute;z-index:-1;top:50svh;bottom:0;left:50%;width:100vw;translate:-50%;overflow:hidden;pointer-events:none}
+.yanan i{position:absolute;left:0;top:0;width:640px;height:640px;opacity:0;transition:opacity .4s;will-change:transform}
+.fare .yanan i{opacity:1}
+.yanan .ay{background:radial-gradient(closest-side,rgb(var(--f)/.2),rgb(var(--f)/.07) 50%,transparent)}
+.yanan .tel{background:radial-gradient(closest-side,#fff,rgb(var(--f)) 34%,rgb(var(--f)/.45) 62%,transparent);-webkit-mask:url(img/devre-isik.svg);mask:url(img/devre-isik.svg)}
 
 /* surprises */
 #ufuk h1 i{transition:color .3s}#ufuk h1 i.yandi{color:var(--sari)}
