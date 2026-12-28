@@ -139,9 +139,9 @@ pr.forEach(p=>p.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')re
 const rz=$('.rozet');[...rz.children].forEach((l,i)=>l.style.setProperty('--k',i));new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){rz.classList.add('isik');o.disconnect()}},{threshold:.4}).observe(rz);
 
 /* ---- photos: change by themselves while on screen, a tap shows the next one */
-const kare_=$('.kare'),fo=[...kare_.querySelectorAll('img')],nk=[...kare_.querySelectorAll('i')];let fi=0,fz=0,fg=false;
-const foto=n=>{const es=fi;fi=n%fo.length;if(fi!==es){const f=fo[fi];if(!f.complete||!f.naturalWidth){f.loading='eager';fi=es;clearTimeout(fz);if(fg&&!sakin)fz=setTimeout(()=>foto(n),900);return}}fo.forEach((f,i)=>{f.classList.toggle('on',i===fi);f.classList.toggle('alt',i===es)});if(fi!==es&&!sakin)fo[fi].animate([{opacity:0,scale:1.07},{opacity:1,offset:.7},{opacity:1,scale:1}],{duration:1700,easing:'cubic-bezier(.3,0,.2,1)'});nk.forEach((f,i)=>f.classList.toggle('on',i===fi));clearTimeout(fz);if(fg&&!sakin)fz=setTimeout(()=>foto(fi+1),4500)};
-kare_.onclick=()=>foto(fi+1);foto(0);new IntersectionObserver(e=>{fg=e[0].isIntersecting;foto(fi)},{threshold:.3}).observe(kare_);
+const kare_=$('.kare'),fo=[...kare_.querySelectorAll('img')],nk=[...kare_.querySelectorAll('i')];let fi=0,fz=0,fg=false,fa=null;
+const foto=n=>{const es=fi;fi=n%fo.length;if(fi!==es){const f=fo[fi];if(!f.complete||!f.naturalWidth){f.loading='eager';fi=es;clearTimeout(fz);if(fg&&!sakin)fz=setTimeout(()=>foto(n),900);return}}fo.forEach((f,i)=>{f.classList.toggle('on',i===fi);f.classList.toggle('alt',i===es)});fa?.finish();fa=null;if(fi!==es&&!sakin)fa=fo[fi].animate([{opacity:0,scale:1.07},{opacity:1,offset:.7},{opacity:1,scale:1}],{duration:1700,easing:'cubic-bezier(.3,0,.2,1)'});nk.forEach((f,i)=>f.classList.toggle('on',i===fi));clearTimeout(fz);if(fg&&!sakin)fz=setTimeout(()=>foto(fi+1),4500)};
+kare_.onclick=()=>foto(fi+1);foto(0);new IntersectionObserver(e=>{fg=e[0].isIntersecting;if(fg)for(const f of fo)f.loading='eager';foto(fi)},{threshold:.3}).observe(kare_);
 
 /* ---- Piksel and Ironing on the ground line */
 const RK={k:'#0c0d12',y:'#ffc53d',t:'#3a2519',a:'#5b3d2c',b:'#e4d3b0'},boya=(c,S)=>{c.clearRect(0,0,c.canvas.width,c.canvas.height);S.forEach((s,j)=>[...s].forEach((h,i)=>{if(RK[h]){c.fillStyle=RK[h];c.fillRect(i,j,1,1)}}))};

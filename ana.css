@@ -3,7 +3,7 @@
 @font-face{font-family:Ufuk;src:url(font/ufuk-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Atkinson;src:url(font/atkinson.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
 @font-face{font-family:Atkinson;src:url(font/atkinson-ext.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA}
-:root{--gok:#1f6fc2;--yer:#7a4a22;--sari:#ffc53d;--mor:#7d3a55;--koyu:#0f151d;
+:root{--son:17rem;--gok:#1f6fc2;--yer:#7a4a22;--sari:#ffc53d;--mor:#7d3a55;--koyu:#0f151d;
  --zemin:#0b0f18;--kart:rgb(20 28 43/.86);--yazi:#f2f4f7;--soluk:#a9b5c4;--cizgi:#263145;--k1:1.4rem;--k2:.9rem;--ara:cubic-bezier(.2,.8,.2,1);color-scheme:dark;interpolate-size:allow-keywords}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html{background:var(--zemin);scroll-padding-top:5.2rem;-webkit-text-size-adjust:100%}
@@ -39,7 +39,7 @@ ul{list-style:none;padding:0}
 @keyframes in{50%{transform:translateY(5px)}}
 
 /* the mouse powers the board: traces behind the cards light up around it */
-.yanan{position:absolute;z-index:-1;top:50svh;bottom:0;left:50%;width:100vw;translate:-50%;overflow:hidden;pointer-events:none}
+.yanan{position:absolute;z-index:-1;top:50svh;bottom:calc(-1*var(--son));left:50%;width:100vw;translate:-50%;overflow:hidden;pointer-events:none}
 .yanan i{position:absolute;left:0;top:0;width:360px;height:360px;opacity:0;transition:opacity .4s;will-change:transform}
 .fare .yanan i{opacity:1}
 .yanan .tel{background:radial-gradient(closest-side,#fff,rgb(var(--f)) 34%,rgb(var(--f)/.45) 62%,transparent);-webkit-mask:url(img/devre-isik.svg);mask:url(img/devre-isik.svg)}
@@ -85,8 +85,8 @@ ul{list-style:none;padding:0}
 .govde{position:relative;max-width:66rem;margin:-50svh auto 0;padding:clamp(3rem,8vw,6.5rem) clamp(1.1rem,4vw,3.2rem) 0}
 .govde{isolation:isolate}
 /* behind the cards: the board goes on, currents run down its edges */
-.govde::before{content:"";position:absolute;z-index:-2;top:50svh;bottom:0;left:50%;width:100vw;translate:-50%;background:linear-gradient(var(--zemin),transparent 20rem,transparent calc(100% - 14rem),var(--zemin)),radial-gradient(46rem 34rem at 88% 14%,rgb(42 127 216/.2),transparent),radial-gradient(44rem 36rem at 6% 36%,rgb(148 88 42/.24),transparent),radial-gradient(46rem 36rem at 94% 58%,rgb(255 197 61/.1),transparent),radial-gradient(46rem 40rem at 8% 80%,rgb(151 64 106/.24),transparent),url(img/devre.svg) 50% 0}
-.akim{position:absolute;z-index:-1;top:50svh;bottom:0;left:50%;width:100vw;translate:-50%;pointer-events:none}
+.govde::before{content:"";position:absolute;z-index:-2;top:50svh;bottom:calc(-1*var(--son));left:50%;width:100vw;translate:-50%;background:linear-gradient(var(--zemin),transparent 20rem),radial-gradient(46rem 34rem at 88% 14%,rgb(42 127 216/.2),transparent),radial-gradient(44rem 36rem at 6% 36%,rgb(148 88 42/.24),transparent),radial-gradient(46rem 36rem at 94% 58%,rgb(255 197 61/.1),transparent),radial-gradient(46rem 40rem at 8% 80%,rgb(151 64 106/.24),transparent),url(img/devre.svg) 50% 0}
+.akim{position:absolute;z-index:-1;top:50svh;bottom:calc(-1*var(--son));left:50%;width:100vw;translate:-50%;pointer-events:none}
 .akim div{position:sticky;top:0;height:100vh;overflow:hidden}
 .akim i{position:absolute;top:-44rem;height:44rem;width:2px;left:var(--x);background:linear-gradient(transparent 55%,var(--c) 99%,transparent);animation:ak var(--s) linear infinite}
 @keyframes ak{to{transform:translateY(calc(100vh + 44rem))}}
@@ -131,7 +131,7 @@ ul{list-style:none;padding:0}
 .kare:focus-visible{outline:3px solid var(--sari);outline-offset:3px}
 .kare img+img{position:absolute;inset:0}
 /* the new photo fades in on top while the old one stays put, so nothing shows through */
-.kare img{visibility:hidden}.kare img.alt{visibility:visible}.kare img.on{visibility:visible;z-index:1}
+.kare img:first-child{position:relative}.kare img{visibility:hidden}.kare img.alt{visibility:visible}.kare img.on{visibility:visible;z-index:1}
 .kare span{z-index:2}
 .kare span{position:absolute;left:0;right:0;bottom:1.1rem;display:flex;gap:.45rem;justify-content:center}
 .kare i{width:.55rem;height:.55rem;border-radius:9px;background:#fff;opacity:.5;transition:width .4s var(--ara),opacity .4s}
@@ -148,7 +148,8 @@ ul{list-style:none;padding:0}
 @keyframes isik{to{transform:translateX(101%)}}
 
 /* contact: sky above, ground below, Piksel on the line between them */
-#iletisim{background:linear-gradient(var(--zemin),#24244f 45%,#b84f36);color:#fff}
+/* the board runs on under this sky and fades out where it turns solid */
+#iletisim{position:relative;background:linear-gradient(transparent,rgb(27 28 62/.62) calc(var(--son)*.5),rgb(35 35 76/.93) calc(var(--son)*.8),#24244f var(--son),#b84f36);color:#fff}
 #iletisim .ust{max-width:78rem;margin-inline:auto;padding:clamp(3.5rem,9vw,7rem) clamp(1.1rem,4vw,3.2rem) clamp(6rem,12vw,9rem)}
 #iletisim h2{font-size:clamp(1.15rem,1rem + .6vw,1.5rem)}
 .posta{font:700 clamp(1.5rem,.4rem + 5.4vw,5.2rem)/1.1 Ufuk,sans-serif;letter-spacing:-.02em;margin:.35em 0 .7em}
@@ -181,6 +182,7 @@ ul{list-style:none;padding:0}
 @keyframes sur{from{transform:translateX(-2.5rem);opacity:0}}
 
 @media(max-width:760px){
+ :root{--son:10rem}
  .grup h2::after{animation:none;background:linear-gradient(90deg,var(--r),transparent)}
  #bar{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgb(15 21 33/.96)}
  .govde::before{background-size:auto,auto,auto,auto,auto,560px auto}
