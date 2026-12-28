@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],sak
 const kis=(a,b,x)=>Math.min(b,Math.max(a,x)),kok=document.documentElement;
 
 /* ---- first screen: one canvas sky. Scrolling flies the barrel roll and takes the day into night */
-const ufuk=$('#ufuk'),gos=$('.gosterge'),don=$('.don'),mdon=$('#mdon'),yay=$('.yay'),drone=$('.drone'),ok=$('.kaydir'),tuv=$('#gokyuzu'),cx=tuv.getContext('2d');
+const ufuk=$('#ufuk'),gos=$('.gosterge'),don=$('.don'),mdon=$('#mdon'),yay=$('.yay'),ok=$('.kaydir'),tuv=$('#gokyuzu'),cx=tuv.getContext('2d');
 const OR=.35,kon=(ac,r=360)=>{const t=(ac*OR-90)*Math.PI/180;return[r*Math.cos(t),r*Math.sin(t)]};
 yay.innerHTML='<path d="M'+kon(-60).join(' ')+'A360 360 0 0 1 '+kon(60).join(' ')+'" fill="none" stroke="#fff" stroke-width="2"/>'+[-60,-45,-30,-20,-10,0,10,20,30,45,60].map(a=>{const b=a%30?8:15;return'<path d="M'+kon(a).join(' ')+'L'+kon(a,360+b).join(' ')+'" stroke="#fff" stroke-width="'+(a%30?2:3.4)+'"/>'}).join('')+'<g id="ibre"><path d="M0-357l-8 14h16z" fill="#ffc53d"/></g>';
 const ibre=$('#ibre'),yum=(a,b,x)=>{x=kis(0,1,(x-a)/(b-a));return x*x*(3-2*x)};
@@ -12,8 +12,8 @@ const RENK=[['1a5fb4','4a92d8','8a5830','5b3517'],['2b2a66','dd5f38','5e2f22','2
 const renk=(k,u)=>{const i=u<1?0:1,f=u-i;return'rgb('+RENK[i][k].map((c,n)=>Math.round(c+(RENK[i+1][k][n]-c)*f))+')'};
 const ras=(n=>()=>(n=n*16807%2147483647)/2147483647)(77);
 const YIL=Array.from({length:150},()=>[ras()*2-1,ras(),ras()*1.3+.5,ras()*6]),SEH=Array.from({length:190},()=>{const x=(ras()+ras()+ras())/1.5-1;return[x,ras()**2,ras()*1.5+.7,ras()<.7]});
-let W=1,H=1,D=1,cy=1,dy0=1,R=1;
-const boyut=()=>{W=gos.clientWidth;H=gos.clientHeight;D=Math.min(devicePixelRatio||1,W<760?2:1.5);tuv.width=W*D;tuv.height=H*D;R=Math.hypot(W,H);cy=don.offsetTop;dy0=parseFloat(getComputedStyle(drone).top)};
+let W=1,H=1,D=1,cy=1,R=1;
+const boyut=()=>{W=gos.clientWidth;H=gos.clientHeight;D=Math.min(devicePixelRatio||1,W<760?2:1.5);tuv.width=W*D;tuv.height=H*D;R=Math.hypot(W,H);cy=don.offsetTop};
 const Y={x:0,v:0,h:0},E={x:0,v:0,h:0};let p=0,tut=false,fare=[0,0],kaydir=0,sonY=scrollY,goz=true,son=0,ra=0,t=0,yol=0;
 const hedef=()=>kis(0,1,scrollY/Math.max(1,ufuk.offsetHeight-innerHeight));
 const yaylan=(s,k,c,dt)=>{s.v+=((s.h-s.x)*k-s.v*c)*dt;s.x+=s.v*dt};
@@ -37,9 +37,7 @@ function ciz(){
  mdon.setAttribute('transform',`rotate(${r.toFixed(1)} 20 20) translate(0 ${kis(-11,11,E.x*.12).toFixed(1)})`);
  if(!goz)return;
  sahne(r,dy);don.style.transform=`rotate(${r.toFixed(2)}deg) translateY(${dy.toFixed(1)}px)`;
- ibre.setAttribute('transform',`rotate(${(kis(-62,62,Y.x)*OR).toFixed(1)})`);yay.style.opacity=1-yum(.7,.85,p);ok.style.opacity=1-yum(0,.06,p);
- const u=yum(.04,.74,p),b=1-u*.93,ty=(cy-dy0)*u;
- drone.style.transform=`translate(-50%,-50%) translate(${(Math.sin(t*.8)*7*b-Y.x*1.5*b).toFixed(1)}px,${(ty+Math.sin(t*1.7)*6*b).toFixed(1)}px) rotate(${(-Y.x*.7).toFixed(1)}deg) scale(${b.toFixed(3)})`;drone.style.opacity=1-yum(.7,.8,p)}
+ ibre.setAttribute('transform',`rotate(${(kis(-62,62,Y.x)*OR).toFixed(1)})`);yay.style.opacity=1-yum(.7,.85,p);ok.style.opacity=1-yum(0,.06,p);}
 function kare(z){ra=0;const dt=Math.min((z-son)/1000||.016,.034);son=z;t+=dt;
  const q=hedef();p+=(q-p)*(1-Math.exp(-dt*9));if(Math.abs(q-p)<.0004)p=q;yol+=dt*(.55+Math.abs(kaydir)*.004);
  kaydir*=Math.exp(-dt*5);const kayma=goz&&!tut?Math.sin(t*.62)*1.7:0;
@@ -91,6 +89,11 @@ pr.forEach(p=>p.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')re
 
 /* ---- badges: the light passes once */
 const rz=$('.rozet');[...rz.children].forEach((l,i)=>l.style.setProperty('--k',i));new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){rz.classList.add('isik');o.disconnect()}},{threshold:.4}).observe(rz);
+
+/* ---- photos: change by themselves while on screen, a tap shows the next one */
+const kare_=$('.kare'),fo=[...kare_.querySelectorAll('img')],nk=[...kare_.querySelectorAll('i')];let fi=0,fz=0,fg=false;
+const foto=n=>{fi=n%fo.length;fo.forEach((f,i)=>f.classList.toggle('on',i===fi));nk.forEach((f,i)=>f.classList.toggle('on',i===fi));clearTimeout(fz);if(fg&&!sakin)fz=setTimeout(()=>foto(fi+1),4500)};
+kare_.onclick=()=>foto(fi+1);foto(0);new IntersectionObserver(e=>{fg=e[0].isIntersecting;foto(fi)},{threshold:.3}).observe(kare_);
 
 /* ---- Piksel and Ironing on the ground line */
 const RK={k:'#0c0d12',y:'#ffc53d',t:'#3a2519',a:'#5b3d2c',b:'#e4d3b0'},boya=(c,S)=>{c.clearRect(0,0,c.canvas.width,c.canvas.height);S.forEach((s,j)=>[...s].forEach((h,i)=>{if(RK[h]){c.fillStyle=RK[h];c.fillRect(i,j,1,1)}}))};
