@@ -139,7 +139,7 @@ const rz=$('.rozet');[...rz.children].forEach((l,i)=>l.style.setProperty('--k',i
 
 /* ---- photos: change by themselves while on screen, a tap shows the next one */
 const kare_=$('.kare'),fo=[...kare_.querySelectorAll('img')],nk=[...kare_.querySelectorAll('i')];let fi=0,fz=0,fg=false;
-const foto=n=>{fi=n%fo.length;fo.forEach((f,i)=>f.classList.toggle('on',i===fi));nk.forEach((f,i)=>f.classList.toggle('on',i===fi));clearTimeout(fz);if(fg&&!sakin)fz=setTimeout(()=>foto(fi+1),4500)};
+const foto=n=>{const es=fi;fi=n%fo.length;if(fi!==es){const f=fo[fi];if(!f.complete||!f.naturalWidth){f.loading='eager';fi=es;clearTimeout(fz);if(fg&&!sakin)fz=setTimeout(()=>foto(n),900);return}}fo.forEach((f,i)=>{f.classList.toggle('on',i===fi);f.classList.toggle('alt',i===es);f.classList.toggle('ac',i===fi&&i!==es&&!sakin)});nk.forEach((f,i)=>f.classList.toggle('on',i===fi));clearTimeout(fz);if(fg&&!sakin)fz=setTimeout(()=>foto(fi+1),4500)};
 kare_.onclick=()=>foto(fi+1);foto(0);new IntersectionObserver(e=>{fg=e[0].isIntersecting;foto(fi)},{threshold:.3}).observe(kare_);
 
 /* ---- Piksel and Ironing on the ground line */
@@ -147,10 +147,39 @@ const RK={k:'#0c0d12',y:'#ffc53d',t:'#3a2519',a:'#5b3d2c',b:'#e4d3b0'},boya=(c,S
 const G=['..............k.k','k.............kkk','k............kyky','.k...........kkkk','..kkkkkkkkkkkkkk.','...kkkkkkkkkkkk..','...kkkkkkkkkkkk..'],
  A1=[...G,'...k.k.....k.k...','..k...k...k...k..'],A2=[...G,'....kk.....kk....','....kk.....kk....'],OT=['..........k.k....','..........kkk....','.........kyky....','.........kkkk....','........kkkk.....','.......kkkkk.....','......kkkkkk.....','..k..kkkkkkk.....','...kkkkkkkkkk....'];
 const IR=['................b...b.','................b...b.','.................bbb..','....tttttttttt..ttttt.','..tttttttttttttttttkt.','.ttttttttttttttttttttt','tttttttttttttttt.tttt.','t.tttttttttttttt.aaa..','t.aaaaaaaaaaaaaa......','t.aaaaaaaaaaaaaa......','..aa.a.aa.a.aa.a......','...tt......tt.........','...tt......tt.........','...tt......tt.........'];
-boya($('#yak').getContext('2d'),['',...IR]);
-const pk=$('#piksel'),pc=pk.firstElementChild.getContext('2d'),koy=S=>boya(pc,[...Array(13-S.length).fill(''),...S]);let px=40,yon=1,otur=sakin,pg=false,ps=0,pt=0;
-const yuru=z=>{const dt=Math.min((z-ps)/1000,.05);ps=z;pt+=dt;if(!otur){px+=yon*34*dt;const m=innerWidth-110;if(px>m){px=m;yon=-1}if(px<14){px=14;yon=1}koy(Math.floor(pt*5)%2?A1:A2);pk.style.transform=`translateX(${px.toFixed(1)}px) scaleX(${yon})`}if(pg)requestAnimationFrame(yuru)};
+boya($('#yak canvas').getContext('2d'),['',...IR]);
+const pk=$('#piksel'),pc=pk.firstElementChild.getContext('2d'),koy=S=>boya(pc,[...Array(13-S.length).fill(''),...S]);let px=40,yon=1,otur=sakin,pg=false,ps=0,pt=0,hz=34;
+const yuru=z=>{const dt=Math.min((z-ps)/1000,.05);ps=z;pt+=dt;if(!otur){px+=yon*hz*dt;const m=innerWidth-110;if(px>m){px=m;yon=-1}if(px<14){px=14;yon=1}koy(Math.floor(pt*(hz>40?14:5))%2?A1:A2);pk.style.transform=`translateX(${px.toFixed(1)}px) scaleX(${yon})`}if(pg)requestAnimationFrame(yuru)};
 koy(sakin?OT:A2);pk.style.transform=`translateX(${px}px)`;
 if(!sakin)new IntersectionObserver(e=>{const a=e[0].isIntersecting;if(a&&!pg){pg=true;ps=performance.now();requestAnimationFrame(yuru)}else pg=a}).observe($('.toprak'));
-let kalk;pk.onclick=()=>{otur=true;koy(OT);clearTimeout(kalk);if(!sakin)kalk=setTimeout(()=>{otur=false},4200)};
+let kalk,sev=0,sz=0;pk.onclick=()=>{kalp(pk);clearTimeout(sz);sz=setTimeout(()=>{sev=0},1800);clearTimeout(kalk);
+ if(++sev>=5){sev=0;otur=sakin;if(!sakin){hz=420;kalk=setTimeout(()=>{hz=34},5000)}bul('piksel','Piksel deli danalar gibi koşuyor.');return}
+ otur=true;hz=34;koy(OT);if(!sakin)kalk=setTimeout(()=>{otur=false},4200)};
+
+/* ---- five hidden surprises; found ones are remembered on this device only */
+const TOP=5,ANAHTAR='surpriz',not_=document.createElement('div');not_.id='not';not_.setAttribute('role','status');document.body.append(not_);
+let nz=0,bulunan=new Set();try{bulunan=new Set(JSON.parse(localStorage[ANAHTAR]||'[]'))}catch{}
+const yaz=(m,k)=>{not_.textContent=m;if(k){const s=document.createElement('small');s.textContent=k;not_.append(s)}not_.classList.add('var');clearTimeout(nz);nz=setTimeout(()=>not_.classList.remove('var'),4600)};
+function bul(ad,m){const yeni=!bulunan.has(ad);bulunan.add(ad);try{localStorage[ANAHTAR]=JSON.stringify([...bulunan])}catch{}
+ const n=bulunan.size;yaz(m,yeni&&n===TOP?'Beşini de buldun. Piksel seni sevdi.':`Sürpriz ${n}/${TOP}`);if(yeni&&n===TOP)setTimeout(()=>oynat('kedi'),900)}
+const kalp=e=>{if(sakin)return;const k=document.createElement('span');k.textContent='♥';k.setAttribute('aria-hidden','true');const r=e.getBoundingClientRect();k.style.cssText=`position:fixed;z-index:7;left:${r.left+r.width/2-10}px;top:${r.top-14}px;color:#ff6b81;font-size:1.6rem;pointer-events:none`;document.body.append(k);k.animate([{transform:'none',opacity:1},{transform:`translate(${Math.random()*40-20}px,-70px) scale(1.4)`,opacity:0}],{duration:1100,easing:'ease-out'}).onfinish=()=>k.remove()};
+/* one throwaway canvas for both shows: falling stars, or a stampede of cats */
+let sahnede=false;
+function oynat(tur){if(sakin||sahnede)return;sahnede=true;const c=document.createElement('canvas');c.id='surpriz';c.setAttribute('aria-hidden','true');const w=c.width=innerWidth,h=c.height=innerHeight,g=c.getContext('2d');document.body.append(c);
+ const K=[A1,A2].map(S=>{const k=document.createElement('canvas');k.width=18;k.height=13;boya(k.getContext('2d'),[...Array(13-S.length).fill(''),...S]);return k}),R=Math.random,kedi=tur==='kedi';g.imageSmoothingEnabled=false;
+ const P=Array.from({length:kedi?26:90},()=>kedi?{x:-120-R()*w*1.2,y:h*.12+R()*h*.8,v:260+R()*260,b:3+Math.floor(R()*4)}:{x:R()*w*1.3,y:-R()*h*1.4,v:520+R()*620,b:1+R()*2.2}).sort((a,b)=>a.b-b.b);
+ const b=performance.now();let o=b;const k=z=>{const dt=Math.min((z-o)/1000,.05);o=z;g.clearRect(0,0,w,h);let var_=false;for(const p of P){if(kedi){p.x+=p.v*dt;if(p.x<w){var_=true;const s=K[Math.floor(z/80+p.v)%2];g.fillStyle='rgba(255,197,61,.9)';g.drawImage(s,Math.round(p.x),Math.round(p.y),18*p.b,13*p.b)}}
+  else{p.y+=p.v*dt;p.x-=p.v*.28*dt;if(p.y<h+60){var_=true;const q=g.createLinearGradient(p.x,p.y,p.x+p.v*.045,p.y-p.v*.16);q.addColorStop(0,'#fff');q.addColorStop(1,'rgba(255,220,150,0)');g.strokeStyle=q;g.lineWidth=p.b;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(p.x+p.v*.045,p.y-p.v*.16);g.stroke()}}}
+  if(var_&&z-b<9000)requestAnimationFrame(k);else{c.remove();sahnede=false}};requestAnimationFrame(k)}
+const kediler=()=>{oynat('kedi');bul('harf','Piksel arkadaşlarını çağırmış.')},gokler=()=>{oynat('yildiz');bul('gok','Gökler yıkılsa bile adalet yerini bulsun.')};
+/* letters: tap to flip, light all of them */
+const HR=$$('#ufuk h1 i');let surdu=false;gos.addEventListener('pointerdown',()=>{surdu=false});addEventListener('pointermove',()=>{if(tut)surdu=true});
+HR.forEach(i=>i.addEventListener('click',()=>{if(surdu)return;i.classList.add('yandi');if(!sakin)i.animate([{transform:'none'},{transform:'translateY(-.16em) rotate(180deg) scale(1.15)'},{transform:'rotate(360deg)'}],{duration:620,easing:'cubic-bezier(.3,.7,.2,1)'});if(HR.every(k=>k.classList.contains('yandi'))){kediler();setTimeout(()=>HR.forEach(k=>k.classList.remove('yandi')),2500)}}));
+/* hold the sky for a moment and it falls */
+{let u=0,b=null;gos.addEventListener('pointerdown',e=>{b=[e.clientX,e.clientY];clearTimeout(u);u=setTimeout(()=>{surdu=true;gokler()},800)});const y=()=>clearTimeout(u);for(const o of['pointerup','pointercancel'])addEventListener(o,y);addEventListener('pointermove',e=>{if(b&&Math.hypot(e.clientX-b[0],e.clientY-b[1])>9)y()});addEventListener('scroll',y,{passive:true})}
+/* three full rolls in a row */
+{let a=false,n=0;if(!sakin)addEventListener('scroll',()=>{const q=hedef();if(!a&&q>.7){a=true;if(++n===3)bul('tono','Üç tono attın. Başın döndü mü?')}else if(a&&q<.05)a=false},{passive:true})}
+let im=0;$('#yak').onclick=e=>{const y=e.currentTarget;kalp(y);if(!sakin)y.animate([{transform:'none'},{transform:'translateY(-26px) rotate(-6deg)'},{transform:'none'}],{duration:420,easing:'ease-out'});if(++im===3){im=0;bul('ironing','Ironing: bilgelik 1, sadakat 100.')}else yaz('Möö.')};
+{let s='';addEventListener('keydown',e=>{if(e.key.length!==1||e.ctrlKey||e.metaKey)return;s=(s+e.key.toLocaleLowerCase('tr')).slice(-6);if(s==='piksel'||s==='pıksel')kediler();if(s==='adalet')gokler()})}
+console.log('%c /\\_/\\\n( o.o )  Piksel burada. Kodlara bakıyorsan bir merhaba de: texapy@proton.me\n > ^ <   Sitede 5 sürpriz var.','font:14px monospace;color:#ffc53d;background:#0b0f18;padding:8px');
 })();
