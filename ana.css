@@ -38,6 +38,12 @@ ul{list-style:none;padding:0}
 @keyframes dogus{from{transform:translateY(var(--d,115%))}}
 @keyframes in{50%{transform:translateY(5px)}}
 
+/* light that follows the mouse */
+.hale,.kor{position:fixed;left:0;top:0;z-index:7;pointer-events:none;border-radius:50%;mix-blend-mode:screen;opacity:0;transition:opacity .35s;will-change:transform}
+.hale{width:26rem;height:26rem;margin:-13rem;background:radial-gradient(closest-side,rgb(var(--f)/.34),rgb(var(--f)/.12) 45%,transparent)}
+.kor{width:22px;height:22px;margin:-11px;background:radial-gradient(closest-side,#fff,rgb(var(--f)/.85) 35%,transparent)}
+.fare .hale,.fare .kor{opacity:1}
+
 /* surprises */
 #ufuk h1 i{transition:color .3s}#ufuk h1 i.yandi{color:var(--sari)}
 #surpriz{position:fixed;inset:0;z-index:7;width:100%;height:100%;pointer-events:none}
@@ -119,11 +125,9 @@ ul{list-style:none;padding:0}
 .kare{all:unset;box-sizing:border-box;position:relative;display:block;overflow:clip;border-radius:2rem;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .kare:focus-visible{outline:3px solid var(--sari);outline-offset:3px}
 .kare img+img{position:absolute;inset:0}
-/* the new photo opens on top while the old one stays put, so nothing shows through */
+/* the new photo fades in on top while the old one stays put, so nothing shows through */
 .kare img{visibility:hidden}.kare img.alt{visibility:visible}.kare img.on{visibility:visible;z-index:1}
 .kare span{z-index:2}
-.kare img.ac{clip-path:polygon(0 0,0 0,-40% 100%,-40% 100%);animation:capraz .95s cubic-bezier(.65,0,.2,1) forwards}
-@keyframes capraz{to{clip-path:polygon(0 0,140% 0,100% 100%,-40% 100%)}}
 .kare span{position:absolute;left:0;right:0;bottom:1.1rem;display:flex;gap:.45rem;justify-content:center}
 .kare i{width:.55rem;height:.55rem;border-radius:9px;background:#fff;opacity:.5;transition:width .4s var(--ara),opacity .4s}
 .kare i.on{width:1.7rem;opacity:1}

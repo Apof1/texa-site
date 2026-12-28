@@ -139,7 +139,7 @@ const rz=$('.rozet');[...rz.children].forEach((l,i)=>l.style.setProperty('--k',i
 
 /* ---- photos: change by themselves while on screen, a tap shows the next one */
 const kare_=$('.kare'),fo=[...kare_.querySelectorAll('img')],nk=[...kare_.querySelectorAll('i')];let fi=0,fz=0,fg=false;
-const foto=n=>{const es=fi;fi=n%fo.length;if(fi!==es){const f=fo[fi];if(!f.complete||!f.naturalWidth){f.loading='eager';fi=es;clearTimeout(fz);if(fg&&!sakin)fz=setTimeout(()=>foto(n),900);return}}fo.forEach((f,i)=>{f.classList.toggle('on',i===fi);f.classList.toggle('alt',i===es);f.classList.toggle('ac',i===fi&&i!==es&&!sakin)});nk.forEach((f,i)=>f.classList.toggle('on',i===fi));clearTimeout(fz);if(fg&&!sakin)fz=setTimeout(()=>foto(fi+1),4500)};
+const foto=n=>{const es=fi;fi=n%fo.length;if(fi!==es){const f=fo[fi];if(!f.complete||!f.naturalWidth){f.loading='eager';fi=es;clearTimeout(fz);if(fg&&!sakin)fz=setTimeout(()=>foto(n),900);return}}fo.forEach((f,i)=>{f.classList.toggle('on',i===fi);f.classList.toggle('alt',i===es)});if(fi!==es&&!sakin)fo[fi].animate([{opacity:0,scale:1.07},{opacity:1,offset:.7},{opacity:1,scale:1}],{duration:1700,easing:'cubic-bezier(.3,0,.2,1)'});nk.forEach((f,i)=>f.classList.toggle('on',i===fi));clearTimeout(fz);if(fg&&!sakin)fz=setTimeout(()=>foto(fi+1),4500)};
 kare_.onclick=()=>foto(fi+1);foto(0);new IntersectionObserver(e=>{fg=e[0].isIntersecting;foto(fi)},{threshold:.3}).observe(kare_);
 
 /* ---- Piksel and Ironing on the ground line */
@@ -155,6 +155,15 @@ if(!sakin)new IntersectionObserver(e=>{const a=e[0].isIntersecting;if(a&&!pg){pg
 let kalk,sev=0,sz=0;pk.onclick=()=>{kalp(pk);clearTimeout(sz);sz=setTimeout(()=>{sev=0},1800);clearTimeout(kalk);
  if(++sev>=5){sev=0;otur=sakin;if(!sakin){hz=420;kalk=setTimeout(()=>{hz=34},5000)}bul('piksel','Piksel deli danalar gibi koşuyor.');return}
  otur=true;hz=34;koy(OT);if(!sakin)kalk=setTimeout(()=>{otur=false},4200)};
+
+/* ---- mouse light: a wide glow that lags and a short tail of sparks, tinted by whatever is under it */
+if(!sakin&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+ const el=c=>{const d=document.createElement('div');d.className=c;d.setAttribute('aria-hidden','true');document.body.append(d);return d},hl=el('hale'),kr=Array.from({length:9},()=>({d:el('kor'),x:0,y:0})),h={x:0,y:0},m={x:0,y:0};let r=0,o=0,var_=false;
+ const RG={gok:'92,200,255',kahve:'255,154,82',mor:'240,122,176',sari:'255,197,61'},tint=e=>{const g=e.target.closest?.('.grup,#ufuk,#iletisim'),k=g&&Object.keys(RG).find(c=>g.classList.contains(c));kok.style.setProperty('--f',(RG[k]||(g?'255,197,61':'140,160,255')).replaceAll(',',' '))};
+ const k=z=>{r=0;const dt=Math.min((z-o)/1000,.04);o=z;const e=v=>1-Math.exp(-dt*v);h.x+=(m.x-h.x)*e(9);h.y+=(m.y-h.y)*e(9);hl.style.transform=`translate(${h.x.toFixed(1)}px,${h.y.toFixed(1)}px)`;
+  let p=m,uz=Math.hypot(m.x-h.x,m.y-h.y);kr.forEach((q,i)=>{const w=e(i?34:60);q.x+=(p.x-q.x)*w;q.y+=(p.y-q.y)*w;uz+=Math.hypot(p.x-q.x,p.y-q.y);q.d.style.transform=`translate(${q.x.toFixed(1)}px,${q.y.toFixed(1)}px) scale(${(1-i*.095).toFixed(2)})`;p=q});if(uz>.6)r=requestAnimationFrame(k)};
+ addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;m.x=e.clientX;m.y=e.clientY;if(!var_){var_=true;for(const q of[h,...kr]){q.x=m.x;q.y=m.y}kok.classList.add('fare')}if(!r){o=performance.now();r=requestAnimationFrame(k)}},{passive:true});
+ addEventListener('pointerover',tint,{passive:true});kok.addEventListener('pointerleave',()=>{var_=false;kok.classList.remove('fare')})}
 
 /* ---- five hidden surprises; found ones are remembered on this device only */
 const TOP=5,ANAHTAR='surpriz',not_=document.createElement('div');not_.id='not';not_.setAttribute('role','status');document.body.append(not_);
