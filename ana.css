@@ -40,10 +40,14 @@ ul{list-style:none;padding:0}
 
 /* the mouse powers the board: traces behind the cards light up around it */
 .yanan{position:absolute;z-index:-1;top:50svh;bottom:0;left:50%;width:100vw;translate:-50%;overflow:hidden;pointer-events:none}
-.yanan i{position:absolute;left:0;top:0;width:640px;height:640px;opacity:0;transition:opacity .4s;will-change:transform}
+.yanan i{position:absolute;left:0;top:0;width:360px;height:360px;opacity:0;transition:opacity .4s;will-change:transform}
 .fare .yanan i{opacity:1}
-.yanan .ay{background:radial-gradient(closest-side,rgb(var(--f)/.2),rgb(var(--f)/.07) 50%,transparent)}
 .yanan .tel{background:radial-gradient(closest-side,#fff,rgb(var(--f)) 34%,rgb(var(--f)/.45) 62%,transparent);-webkit-mask:url(img/devre-isik.svg);mask:url(img/devre-isik.svg)}
+
+/* comet: sits between the first screen and the cards, so it flies over the board and under the cards */
+.kuyruk{position:fixed;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .3s}
+.fare .kuyruk{opacity:1}
+.kuyruk i{position:absolute;width:22px;height:22px;margin:-11px;border-radius:50%;background:radial-gradient(closest-side,#fff,rgb(var(--f)) 38%,transparent);will-change:transform}
 
 /* surprises */
 #ufuk h1 i{transition:color .3s}#ufuk h1 i.yandi{color:var(--sari)}

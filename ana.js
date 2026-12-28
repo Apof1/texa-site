@@ -50,7 +50,7 @@ void main(){vec2 q=vec2(gl_FragCoord.x,boy.y-gl_FragCoord.y)*olc.z;float fr=leng
   c+=renk[6]*p.r*gunes.z*.5*exp(-pow((q.x-gunes.x)/(W*.16),2.));
   c=mix(c,renk[7],smoothstep(.2,.4,p.g));c=mix(c,vec3(.93,.95,1.),smoothstep(.65,.9,p.g)*.85);
   vec3 is=mix(vec3(1.,.95,.75),mix(vec3(.35,.85,1.),vec3(1.,.62,.25),step(.5,fract(u.x*3.))),gece.x);c+=is*pu*(.45+1.1*gece.x)+is*par*par*gece.x*.16;
-  if(fare.z>0.){float f=fare.z*exp(-fr*fr/42000.);vec3 k=mix(vec3(1.,.93,.62),vec3(.45,.88,1.),gece.x);c+=k*f*(p.r*1.15+par*.35+.05);}
+  if(fare.z>0.){float f=fare.z*exp(-fr*fr/15000.);vec3 k=mix(vec3(1.,.93,.62),vec3(.45,.88,1.),gece.x);c+=k*f*p.r*.9;}
   c=mix(c,renk[2],exp(-y*15.)*(.75-.3*gece.x));c=mix(c,vec3(.043,.059,.094),gece.w);}
  gl_FragColor=vec4(c,1.);}`;
 let gl=null,U={},kal=1;
@@ -159,15 +159,16 @@ let kalk,sev=0,sz=0;pk.onclick=()=>{kalp(pk);clearTimeout(sz);sz=setTimeout(()=>
 
 /* ---- the mouse powers the board: traces under it light up, tinted by the group it is over */
 if(!sakin&&matchMedia('(any-hover:hover) and (any-pointer:fine)').matches){
- const ku=document.createElement('div');ku.className='yanan';ku.setAttribute('aria-hidden','true');ku.innerHTML='<i class="ay"></i><i class="tel"></i>';$('.govde').append(ku);const[ay,tel]=ku.children;
+ const ku=document.createElement('div');ku.className='yanan';ku.setAttribute('aria-hidden','true');ku.innerHTML='<i class="tel"></i>';$('.govde').append(ku);const tel=ku.firstChild,KY=document.createElement('div');KY.className='kuyruk';KY.setAttribute('aria-hidden','true');const kr=Array.from({length:11},()=>{const d=document.createElement('i');KY.append(d);return{d,x:0,y:0}});ufuk.after(KY);
  const m={x:0,y:0};let r=0,o=0,acik=false;
  const RG={gok:'92 200 255',kahve:'255 154 82',mor:'240 122 176',sari:'255 197 61'};
  addEventListener('pointerover',e=>{const g=e.target.closest?.('.grup'),k=g&&Object.keys(RG).find(c=>g.classList.contains(c));kok.style.setProperty('--f',RG[k]||'120 190 255')},{passive:true});
  const k=z=>{r=0;const dt=Math.min((z-o)/1000,.04),w=1-Math.exp(-dt*16);o=z;isik.x+=(m.x-isik.x)*w;isik.y+=(m.y-isik.y)*w;
-  const b=ku.getBoundingClientRect();if(b.top<innerHeight+320){const x=Math.round(isik.x-b.left-320),y=Math.round(isik.y-b.top-320);ay.style.transform=tel.style.transform=`translate(${x}px,${y}px)`;tel.style.maskPosition=tel.style.webkitMaskPosition=`${Math.round((b.width-800)/2)-x}px ${-y}px`}
-  if(Math.abs(m.x-isik.x)+Math.abs(m.y-isik.y)>.5)r=requestAnimationFrame(k)};
+  const b=ku.getBoundingClientRect();if(b.top<innerHeight+180){const x=Math.round(isik.x-b.left-180),y=Math.round(isik.y-b.top-180);tel.style.transform=`translate(${x}px,${y}px)`;tel.style.maskPosition=tel.style.webkitMaskPosition=`${Math.round((b.width-800)/2)-x}px ${-y}px`}
+  let p=m,uz=Math.abs(m.x-isik.x)+Math.abs(m.y-isik.y);kr.forEach((q,i)=>{const w=1-Math.exp(-dt*(i?32:60));q.x+=(p.x-q.x)*w;q.y+=(p.y-q.y)*w;uz+=Math.abs(p.x-q.x)+Math.abs(p.y-q.y);q.d.style.transform=`translate(${q.x.toFixed(1)}px,${q.y.toFixed(1)}px) scale(${(1-i*.082).toFixed(2)})`;p=q});
+  if(uz>.6)r=requestAnimationFrame(k)};
  const git_=()=>{if(acik&&!r){o=performance.now();r=requestAnimationFrame(k)}};
- addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;m.x=e.clientX;m.y=e.clientY;if(!acik){acik=true;isik.x=m.x;isik.y=m.y;isik.g=1;kok.classList.add('fare')}git_()},{passive:true});
+ addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;m.x=e.clientX;m.y=e.clientY;if(!acik){acik=true;for(const q of[isik,...kr]){q.x=m.x;q.y=m.y}isik.g=1;kok.classList.add('fare')}git_()},{passive:true});
  addEventListener('scroll',git_,{passive:true});kok.addEventListener('pointerleave',()=>{acik=false;isik.g=0;kok.classList.remove('fare')})}
 
 /* ---- five hidden surprises; found ones are remembered on this device only */
