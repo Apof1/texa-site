@@ -71,8 +71,8 @@ function baslat(){
  // free flight
  const tus=new Set,F={p:V(0,0,0),v:V(0,0,0),yaw:0},cb={sol:[0,0],sag:[0,0]};
  const TK={KeyW:'i',ArrowUp:'i',KeyS:'g',ArrowDown:'g',KeyA:'l',ArrowLeft:'l',KeyD:'r',ArrowRight:'r',Space:'y',KeyE:'y',ShiftLeft:'a',KeyQ:'a'};
- function ucusAc(a){serbest=a;if(a&&!sesSecti)sesYaz(true);B.classList.toggle('serbest',a);$('#ucus').hidden=!a;$('#kumanda').textContent=a?'Kumandayı bırak':'Kumandayı al';tus.clear();cb.sol=[0,0];cb.sag=[0,0];document.querySelectorAll('.cubuk i').forEach(i=>i.style.translate='');
-  if(a){F.p.copy(dp);F.p.y=Math.max(F.p.y,yer(dp.x,dp.z)+3);F.v.set(0,0,0);F.yaw=f>11.5?0:0;F.k=f>10.6;$('#yakin').textContent='';$('#tuslar').textContent=dokun?'Sol çubuk: yüksel, alçal, dön. Sağ çubuk: ilerle, yana kay.':'W S ilerle, A D dön, boşluk yüksel, Shift alçal, Esc bırak'}else{scrollTo({top:bol[Math.round(f)].offsetTop,behavior:'instant'});$('#kumanda').focus({preventScroll:true})}}
+ function ucusAc(a){serbest=a;if(a&&!sesSecti)sesYaz(true);B.classList.toggle('serbest',a);$('#ucus').hidden=!a;$('#kumanda').textContent=a?'Let go':'Take the controls';tus.clear();cb.sol=[0,0];cb.sag=[0,0];document.querySelectorAll('.cubuk i').forEach(i=>i.style.translate='');
+  if(a){F.p.copy(dp);F.p.y=Math.max(F.p.y,yer(dp.x,dp.z)+3);F.v.set(0,0,0);F.yaw=f>11.5?0:0;F.k=f>10.6;$('#yakin').textContent='';$('#tuslar').textContent=dokun?'Left stick: climb, descend, turn. Right stick: forward, sideways.':'W S forward and back, A D turn, Space up, Shift down, Esc to release'}else{scrollTo({top:bol[Math.round(f)].offsetTop,behavior:'instant'});$('#kumanda').focus({preventScroll:true})}}
  let sesSecti=false;const sesYaz=a=>{ses.ayarla(a);$('#ses').setAttribute('aria-pressed',a);if(a)setTimeout(()=>ses.durak(bol[sonF]?.id),350)};
  $('#ses').onclick=()=>{sesSecti=true;sesYaz($('#ses').getAttribute('aria-pressed')!=='true')};
  $('#kumanda').onclick=()=>ucusAc(!serbest);$('.kumanda2').onclick=()=>ucusAc(true);
@@ -80,7 +80,7 @@ function baslat(){
  addEventListener('keyup',e=>tus.delete(TK[e.code]));addEventListener('blur',()=>tus.clear());
  for(const y of['sol','sag']){const c=$('.'+y),i=c.firstElementChild,o=e=>{const r=c.getBoundingClientRect();let x=(e.clientX-r.left)/r.width*2-1,z=(e.clientY-r.top)/r.height*2-1;const l=Math.hypot(x,z);if(l>1){x/=l;z/=l}cb[y]=[x,z];i.style.translate=x*44+'px '+z*44+'px'},b=()=>{cb[y]=[0,0];i.style.translate=''};c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);o(e)};c.onpointermove=e=>c.hasPointerCapture(e.pointerId)&&o(e);c.onpointerup=c.onpointercancel=b}
  let yakinId='',bekle=0;
- function yakinYaz(){let en=null,m=15;for(const o of dur){const u=Math.hypot(dp.x-o.p.x,dp.z-o.p.z);if(u<m){m=u;en=o}}const yy=dp.distanceTo(yak.position)<11,pp=dp.distanceTo(ked.position)<4.5,id=pp?'p':yy?'y':en?.id||'';if(id===yakinId)return;yakinId=id;ses.durak(id==='p'||id==='y'?'panom':id);const y=$('#yakin');y.textContent=pp?'Bu Piksel, kedimiz.':yy?'Bu da Ironing.':en?en.baslik:'';if(en&&!pp&&!yy){const d=document.createElement('div');en.bag.forEach(a=>{const c=a.cloneNode(true);c.target='_blank';c.rel='noopener';d.append(c)});y.append(d)}}
+ function yakinYaz(){let en=null,m=15;for(const o of dur){const u=Math.hypot(dp.x-o.p.x,dp.z-o.p.z);if(u<m){m=u;en=o}}const yy=dp.distanceTo(yak.position)<11,pp=dp.distanceTo(ked.position)<4.5,id=pp?'p':yy?'y':en?.id||'';if(id===yakinId)return;yakinId=id;ses.durak(id==='p'||id==='y'?'panom':id);const y=$('#yakin');y.textContent=pp?'This is Piksel, our cat.':yy?'And this is Ironing.':en?en.baslik:'';if(en&&!pp&&!yy){const d=document.createElement('div');en.bag.forEach(a=>{const c=a.cloneNode(true);c.target='_blank';c.rel='noopener';d.append(c)});y.append(d)}}
 
  const saatler=new T.Timer();let yavas=0,say=0;
  function kare(ms){

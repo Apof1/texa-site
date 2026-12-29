@@ -1,111 +1,111 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Uçuş</title>
-<meta name="description" content="İHA operatörü. Drone, gömülü sistem ve görüntü işleme projelerim.">
+<title>Flight</title>
+<meta name="description" content="UAV operator. My drone, embedded systems and computer vision projects.">
 <meta name="theme-color" content="#0b1024">
 <meta property="og:title" content="Abdullah Tambaş">
-<meta property="og:description" content="Drone, gömülü sistem ve görüntü işleme projelerim.">
+<meta property="og:description" content="My drone, embedded systems and computer vision projects.">
 <meta property="og:image" content="https://texa.anlayana.com/img/paylasim.jpg">
 <meta property="og:url" content="https://texa.anlayana.com/ucus/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../img/piksel.svg" type="image/svg+xml">
 <link rel="preload" href="../font/anybody.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="stil.css?v=eda81f5e">
+<link rel="stylesheet" href="stil.css?v=75efe51c">
 </head>
 <body class="duz">
-<a class="atla" href="#iletisim">İletişime geç</a>
+<a class="atla" href="#iletisim">Skip to contact</a>
 <canvas id="gok" aria-hidden="true"></canvas>
 <div id="perde" aria-hidden="true"></div>
 
 <header>
   <a class="ad" href="/">Abdullah Tambaş</a>
-  <div class="dugme"><button id="ses" type="button" aria-pressed="false" aria-label="Ses"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9.5v5h3.6L13 19V5L7.6 9.5z" fill="currentColor"/><path class="dalga" d="M16 9a4.2 4.2 0 0 1 0 6M18.6 6.4a8 8 0 0 1 0 11.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="carpi" d="m16.5 9.5 5 5m0-5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-  <button id="kumanda" type="button">Kumandayı al</button></div>
+  <div class="dugme"><button id="ses" type="button" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9.5v5h3.6L13 19V5L7.6 9.5z" fill="currentColor"/><path class="dalga" d="M16 9a4.2 4.2 0 0 1 0 6M18.6 6.4a8 8 0 0 1 0 11.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="carpi" d="m16.5 9.5 5 5m0-5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <button id="kumanda" type="button">Take the controls</button></div>
 </header>
 
 <main>
 <section id="ben" class="giris"><div class="yazi">
   <h1>Abdullah Tambaş</h1>
-  <p class="soz">İHA operatörüyüm. Drone yapar, uçururum.</p>
-  <p class="ipucu">Aşağı kaydır.</p>
+  <p class="soz">I'm a UAV operator. I build drones and fly them.</p>
+  <p class="ipucu">Scroll down.</p>
 </div></section>
 
 <section id="hakkimda"><div class="yazi resimli">
-  <img src="../img/ben.jpg" width="720" height="900" alt="Gün batımında tarlada, arkamda Ankara'nın ışıkları">
+  <img src="../img/ben.jpg" width="720" height="900" alt="In a field at sunset, the lights of Ankara behind me">
   <div>
-  <h2>Merhaba, ben Abdullah</h2>
-  <p>Ankara'dayım, 2022'den beri drone yapıyorum. Eper Teknoloji'de çalışıyorum: araçları üretiyoruz, test uçuşlarında uçuruyorum, otonom yazılımı sahada deniyoruz. Bir yandan da Ankara Üniversitesi'nde Elektronik Teknolojisi okuyorum.</p>
+  <h2>Hi, I'm Abdullah</h2>
+  <p>I'm in Ankara and I have been building drones since 2022. I work at Eper Technologies: we build the aircraft, I fly them in test flights, and we try the autonomous software in the field. I also study Electronics Technology at Ankara University.</p>
   </div>
 </div></section>
 
 <section id="quadplane"><div class="yazi">
   <h2>Quadplane</h2>
-  <p>AWR-721 halka açık, boş bir gövde tasarımı. Ben ona can verdim, bir de görev. İçinde Pixhawk var, gövdeyi 3B yazıcıdan bastım.</p>
+  <p>AWR-721 is a public, empty airframe design. I gave it life, and a job. There is a Pixhawk inside and I printed the body on a 3D printer.</p>
 </div></section>
 
 <section id="teknofest"><div class="yazi">
   <h2>TEKNOFEST 2024</h2>
-  <p>O yıl iki takımın kaptanıydım. Birinde sessiz pervaneli bir İHA yaptık ve performans ödülü aldık. Öbüründe roket yaptık, ben aviyonik ve yer istasyonuyla uğraştım.</p>
+  <p>That year I captained two teams. With one we built a UAV with silent propellers and won a performance award. With the other we built a rocket, where I worked on avionics and the ground station.</p>
 </div></section>
 
 <section id="hedef"><div class="yazi">
-  <h2>Hedef takip sistemi</h2>
-  <p>Kamera hedefi buluyor, iki servo da onu takip ediyor. Python, OpenCV ve Arduino kullandım. İmleci oynatırsan taretin drone'a döndüğünü görürsün.</p>
-  <p><a href="https://github.com/Apof1/HedefTakip">GitHub'da gör</a></p>
+  <h2>Target tracker</h2>
+  <p>A camera finds the target and two servos follow it. I used Python, OpenCV and Arduino. Move the pointer and you will see the turret turn to the drone.</p>
+  <p><a href="https://github.com/Apof1/HedefTakip">See on GitHub</a></p>
 </div></section>
 
 <section id="ipcam"><div class="yazi">
-  <h2>IP kamera</h2>
-  <p>Görüntü işleme tabanlı bir IP kamera sistemi, Raspberry Pi 5 üzerinde çalışıyor. Birini görünce telefona bildirim atıyor. Kayıt da olaydan 10 saniye öncesinden başlıyor.</p>
+  <h2>IP camera</h2>
+  <p>A vision based IP camera system running on a Raspberry Pi 5. When it sees someone it sends a notification to your phone. Clips start 10 seconds before the event.</p>
 </div></section>
 
 <section id="passa"><div class="yazi">
   <h2>PasSA</h2>
-  <p>Yüksek yetki gerektiren kapılar için yaptığım geçiş sistemi. Kartını okutuyorsun, yetkin varsa kapı açılıyor. Devresi, yazılımı ve mobil uygulaması var.</p>
+  <p>An access system I built for doors that need clearance. You tap your card and the door opens if you are cleared. It has its own board, firmware and mobile app.</p>
 </div></section>
 
 <section id="keychains"><div class="yazi">
-  <h2>Anahtarlıklar</h2>
-  <p>İçinde ESP32-C3 ve küçük bir ekran var, ekrandaki gözler etrafa bakıyor. Üç ayrı kasası var: taktik, kedi ve pastel gotik.</p>
-  <p><a href="https://github.com/Apof1/Keychains">GitHub'da gör</a></p>
+  <h2>Keychains</h2>
+  <p>Inside are an ESP32-C3 and a small screen, and the eyes on the screen look around. It has three cases: tactical, cat and pastel goth.</p>
+  <p><a href="https://github.com/Apof1/Keychains">See on GitHub</a></p>
 </div></section>
 
 <section id="gunugelince"><div class="yazi">
   <h2>Günü Gelince</h2>
-  <p>İleri tarihli mektup yazılan bir site. Mektup şifreleniyor ve seçtiğin gün gelene kadar açılmıyor, yazan kişi de okuyamıyor. Hâlâ deneme aşamasında.</p>
-  <p><a href="https://gunugelince.com">gunugelince.com</a> <a href="https://github.com/Apof1/GunuGelince">GitHub'da gör</a></p>
+  <p>A site for writing letters to the future. The letter is encrypted and stays closed until the day you chose, and not even the writer can read it. It is still in testing.</p>
+  <p><a href="https://gunugelince.com">gunugelince.com</a> <a href="https://github.com/Apof1/GunuGelince">See on GitHub</a></p>
 </div></section>
 
 <section id="panom"><div class="yazi">
   <h2>Panom</h2>
-  <p>Kendi telefonum için yaptığım Android uygulaması. İçinde 44 widget, günlük planlayıcı ve Piksel adında bir kedi var.</p>
-  <p><a href="https://github.com/Apof1/Panom-app">GitHub'da gör</a></p>
+  <p>An Android app I built for my own phone. It has 44 widgets, a daily planner and a cat named Piksel.</p>
+  <p><a href="https://github.com/Apof1/Panom-app">See on GitHub</a></p>
 </div></section>
 
 <section id="companion"><div class="yazi">
   <h2>MCP Companion</h2>
-  <p>Yapay zekâyla birlikte Minecraft oynamak için bir mod. Oyunda sohbete ne istediğini yazıyorsun, gidip yapıyor. MCP Fabric'in üzerine kurdum.</p>
-  <p><a href="https://github.com/Apof1/mcpfabric">GitHub'da gör</a></p>
+  <p>A mod for playing Minecraft together with an AI. You type what you want in the game chat and it goes and does it. I built it on top of MCP Fabric.</p>
+  <p><a href="https://github.com/Apof1/mcpfabric">See on GitHub</a></p>
 </div></section>
 
 <section id="burdayim"><div class="yazi">
   <h2>Burdayım</h2>
-  <p>QR kodla yoklama uygulaması. Hoca kodu yansıtıyor, öğrenciler okutuyor, kod da 5 saniyede bir değişiyor. Elif Eylül Eryılmaz, Eylül Yağmur Gazelci ve Yağmur Akdağ geliştirdi, projeyi ben yönettim.</p>
-  <p><a href="https://burdayimapp.vercel.app">Siteye git</a></p>
+  <p>Class attendance by QR code. The teacher projects the code, students scan it, and the code changes every 5 seconds. Built by Elif Eylül Eryılmaz, Eylül Yağmur Gazelci and Yağmur Akdağ. I managed the project.</p>
+  <p><a href="https://burdayimapp.vercel.app">Open the site</a></p>
 </div></section>
 
 <section id="iletisim"><div class="yazi">
-  <h2>Bana buradan ulaşabilirsin</h2>
+  <h2>You can reach me here</h2>
   <p class="baglar"><a href="https://www.linkedin.com/in/abdullah-tambas/">LinkedIn</a> <a href="https://github.com/Apof1">GitHub</a> <a href="https://instagram.com/abdullah.tambas">Instagram</a></p>
-  <p class="son">İstersen drone'u kendin de uçurabilirsin. Tarlada Ironing var, yanına uğra.</p>
-  <p><button class="kumanda2" type="button">Kumandayı al</button></p>
+  <p class="son">You can also fly the drone yourself. Ironing is out in the field, stop by.</p>
+  <p><button class="kumanda2" type="button">Take the controls</button></p>
 </div></section>
 </main>
 
-<nav id="rota" aria-label="Duraklar"></nav>
+<nav id="rota" aria-label="Stops"></nav>
 
 <div id="ucus" hidden>
   <p id="yakin" role="status"></p>
@@ -113,6 +113,6 @@
   <div class="cubuk sol"><i></i></div><div class="cubuk sag"><i></i></div>
 </div>
 <noscript><style>#ses,#kumanda,.kumanda2,.son,.ipucu{display:none}</style></noscript>
-<script src="site.js?v=f31a78d2" defer></script>
+<script src="site.js?v=b3ce3ed1" defer></script>
 </body>
 </html>
