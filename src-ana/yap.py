@@ -78,7 +78,7 @@ EN={'Hava araçları':'Aircraft','Görüntü işleme':'Computer vision','Elektro
 'Elif Eylül Eryılmaz, Eylül Yağmur Gazelci ve Yağmur Akdağ geliştirdi, projeyi ben yönettim.':'Built by Elif Eylül Eryılmaz, Eylül Yağmur Gazelci and Yağmur Akdağ; I managed the project.',
 'Siteye git':'Go to the site','C ve C++':'C and C++'}
 SAB=[('<html lang="tr">','<html lang="en">'),("Ankara'da İHA operatörüyüm. Drone, gömülü sistem ve görüntü işleme projelerim burada.","I'm a UAV operator in Ankara. My drone, embedded and computer vision projects are here."),
-('content="Drone, gömülü sistem ve görüntü işleme projelerim."','content="My drone, embedded and computer vision projects."'),('content="https://texa.anlayana.com/"','content="https://texa.anlayana.com/en/"'),
+('content="Drone, gömülü sistem ve görüntü işleme projelerim."','content="My drone, embedded and computer vision projects."'),('content="https://texa.anlayana.com/"','content="https://texa.anlayana.com/"'),
 ('>Projelere geç<','>Skip to projects<'),('aria-label="Başa dön"','aria-label="Back to top"'),('aria-label="Bölümler"','aria-label="Sections"'),('>Bana yaz</a>','>Write to me</a>'),('<h2>Bana yaz</h2>','<h2>Write to me</h2>'),
 ('data-ad="Baş"','data-ad="Top"'),('data-ad="Ben"','data-ad="Me"'),('data-ad="İletişim"','data-ad="Contact"'),('<h2>Ben</h2>','<h2>Me</h2>'),('aria-label="Sonraki fotoğraf"','aria-label="Next photo"'),
 ("alt=\"Gün batımında tarladayım, arkada Ankara'nın ışıkları\"",'alt="Me in a field at sunset, the lights of Ankara behind"'),("alt=\"Drone'u güneşe karşı kaldırmışım\"",'alt="Holding a drone up against the sun"'),('alt="Gün batımında sahildeyim"','alt="On a beach at sunset"'),
@@ -94,13 +94,13 @@ def sayfa(dil):
         pr=''.join(f'<section class="grup {r}" id="{i}" data-ad="{a}"><h2>{a}</h2>\n'+'\n'.join(satir(p,r) for p in L)+'\n</section>\n' for i,a,r,L in Ge);rz=rozet.replace('C ve C++','C and C++')
     else: pr,rz=projeler,rozet
     s=open(os.path.join(B,'sablon.html'),encoding='utf8').read().replace('{{PROJELER}}',pr).replace('{{ROZET}}',rz)
-    d_='';s=s.replace('<meta charset="utf-8">','<meta charset="utf-8">\n<script>'+("/^tr/i.test(navigator.language)&&location.replace('../'+location.hash)" if dil=='en' else "/^tr/i.test(navigator.language)||location.replace('en/'+location.hash)")+'</script>',1);s=s.replace('{{DIL2}}',d_.replace('class="dil"','class="dil ilk"'))
+    s=s.replace('{{DIL2}}','')
     s=s.replace('{{DIL}}','')
-    s=s.replace('</title>','</title>\n<link rel="alternate" hreflang="tr" href="https://texa.anlayana.com/">\n<link rel="alternate" hreflang="en" href="https://texa.anlayana.com/en/">',1)
+
     for f in('ana.css','ana.js'): s=s.replace(f'"{f}"',f'"{f}?v={hashlib.sha1(open(os.path.join(B,"..",f),"rb").read()).hexdigest()[:8]}"')
     if dil=='en':
         for a,b in SAB: assert a in s,a; s=s.replace(a,b)
-        s=re.sub(r'(href|src)="(img/|font/|ana\.|ucus/)',r'\1="../\2',s)
+
     assert '{{' not in s;return s
-for dil,yol in(('tr','index.html'),('en','en/index.html')):
-    s=sayfa(dil);y=os.path.join(B,'..',yol);os.makedirs(os.path.dirname(y),exist_ok=True);open(y,'w',encoding='utf8',newline='\n').write(s);print(yol,len(s)//1024,'KB',s.count('<details'),'proje')
+s=sayfa('en');open(os.path.join(B,'..','index.html'),'w',encoding='utf8',newline='\n').write(s);print('index.html',len(s)//1024,'KB',s.count('<details'),'proje')
+os.makedirs(os.path.join(B,'..','en'),exist_ok=True);open(os.path.join(B,'..','en','index.html'),'w',encoding='utf8',newline='\n').write('<!doctype html><meta charset="utf-8"><title>Abdullah Tambaş</title><link rel="canonical" href="https://texa.anlayana.com/"><meta http-equiv="refresh" content="0;url=../"><script>location.replace("../"+location.hash)</script><a href="../">texa.anlayana.com</a>\n')
