@@ -1,4 +1,4 @@
-<p align="right"><a href="README.md"><img src="docs/dil/tr-on.svg" height="30" alt="Türkçe"></a> <a href="README.en.md"><img src="docs/dil/en-off.svg" height="30" alt="English"></a></p>
+<p align="right"><a href="README.md"><img src="docs/dil/tr-on.svg" height="34" alt="Türkçe"></a> <a href="README.en.md"><img src="docs/dil/en-off.svg" height="34" alt="English"></a></p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/kapak-dark.svg">
