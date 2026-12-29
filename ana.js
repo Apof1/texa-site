@@ -7,8 +7,8 @@ const ufuk=$('#ufuk'),gos=$('.gosterge'),don=$('.don'),mdon=$('#mdon'),yay=$('.y
 const OR=.35,kon=(ac,r=360)=>{const t=(ac*OR-90)*Math.PI/180;return[r*Math.cos(t),r*Math.sin(t)]};
 yay.innerHTML='<path d="M'+kon(-60).join(' ')+'A360 360 0 0 1 '+kon(60).join(' ')+'" fill="none" stroke="#fff" stroke-width="2"/>'+[-60,-45,-30,-20,-10,0,10,20,30,45,60].map(a=>{const b=a%30?8:15;return'<path d="M'+kon(a).join(' ')+'L'+kon(a,360+b).join(' ')+'" stroke="#fff" stroke-width="'+(a%30?2:3.4)+'"/>'}).join('');
 const ibre=$('#ibre'),yum=(a,b,x)=>{x=kis(0,1,(x-a)/(b-a));return x*x*(3-2*x)};
-/* afternoon, sunset, night: sky top, middle, horizon, far parts, near parts, board, copper, chip */
-const RENK=[['124a96','3a80c8','f0a868','6d8fb0','2b5570','0d5a4c','e9b44c','11231f'],['1f1b55','a23c68','ff8c3e','8d3c5c','3a1a3c','46204f','ff9d5c','1c0f24'],['050816','121845','40336f','1d2350','0a0f22','0a1122','2c4a80','05080f']].map(d=>d.flatMap(h=>[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)/255)));
+/* always night: sky top, middle, horizon, far parts, near parts, board, copper, chip */
+const RENK=['040612','10143a','4a3168','1d1f4a','0a0d20','0a1020','2f5288','05080f'].flatMap(h=>[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)/255));
 const ras=(n=>()=>(n=n*16807%2147483647)/2147483647)(77),tuval=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c.getContext('2d')};
 /* the ground is a circuit board. red: copper, green: chip body and print, blue: how far along the trace */
 function kart(){const g=tuval(1024,1024);g.fillStyle='#000';g.fillRect(0,0,1024,1024);g.lineCap='round';
@@ -35,44 +35,48 @@ function sehir(){const g=tuval(2048,256);g.fillStyle='#000';g.fillRect(0,0,2048,
   if(isik){g.fillStyle='#00f';for(let q=y+16;q<248;q+=13)for(let k=x+8;k<x+sg*.78;k+=12)if(ras()<.33)g.fillRect(k,q,5,6)}x+=w}};
  kat('#f00',110,70,150);kat('#0f0',84,30,95,1);return g.canvas}
 function bulut(){const g=tuval(512,256);g.fillStyle='#000';g.fillRect(0,0,512,256);for(let n=0;n<7;n++){const X=ras()*512,Y=60+ras()*140;for(let i=0;i<16;i++){const u=ras()*2-1,r=(1-u*u)*24+8,y=Y-ras()*(1-u*u)*16;for(const d of[-512,0,512]){const x=X+u*75+d,q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,'rgba(255,255,255,.3)');q.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=q;g.fillRect(x-r,y-r,2*r,2*r)}}}return g.canvas}
-const PAR=`precision highp float;uniform vec2 boy,mer;uniform vec4 don,gece;uniform vec3 olc,gunes,renk[8];uniform vec3 fare;uniform float z0,t,boot;uniform sampler2D kart,sehir,bulut;
+const PAR=`precision highp float;uniform vec2 boy,mer;uniform vec3 don,olc,ay,renk[8],fare;uniform float z0,t,boot,son;uniform sampler2D kart,sehir,bulut;
 float ras(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 void main(){vec2 q=vec2(gl_FragCoord.x,boy.y-gl_FragCoord.y)*olc.z;float fr=length(q-fare.xy);q-=mer;q=vec2(q.x*don.x+q.y*don.y,q.y*don.x-q.x*don.y);q.y-=don.z;float H=olc.y,W=olc.x,HH=min(H,W*1.15);vec3 c;
  if(q.y<0.){float y=-q.y/H,k=clamp(y/.75,0.,1.);c=k<.38?mix(renk[2],renk[1],smoothstep(0.,.38,k)):mix(renk[1],renk[0],(k-.38)/.62);
-  vec2 s=q-gunes.xy;float d=length(s)/min(W,H);c+=gunes.z*(vec3(1.,.72,.38)*exp(-d*7.)*.75+vec3(1.,.5,.25)*exp(-d*2.4)*gece.y*.4);c=mix(c,vec3(1.,.94,.78),gunes.z*smoothstep(.06,.056,d));
-  if(gece.x>0.){vec2 g=q/26.,i=floor(g);float h=ras(i);c+=gece.x*step(.93,h)*smoothstep(.09,.02,length(fract(g)-.2-.6*vec2(ras(i+7.),h)))*(.55+.45*sin(t*1.6+h*90.));
-   vec2 m=(q-vec2(-W*.34,-H*(.16+.2*gece.x)))/min(W,H);float a=smoothstep(.044,.041,length(m))*smoothstep(.036,.039,length(m-vec2(.02,-.013)));c+=gece.x*(a+vec3(.2,.24,.4)*exp(-length(m)*13.));}
-  float b=texture2D(bulut,vec2(q.x/(HH*1.5)+t*.006,y*1.5)).r+.6*texture2D(bulut,vec2(q.x/(HH*.9)+t*.011+.4,y*2.4+.3)).r;b*=smoothstep(.26,.44,y)*smoothstep(.95,.6,y);c=mix(c,mix(vec3(1.),vec3(1.,.55,.45),gece.y),clamp(b,0.,1.)*(1.-gece.x)*.85);
-  float v=y*H/(HH*.2);if(v<1.){vec3 p=texture2D(sehir,vec2(q.x/(HH*2.1),v)).rgb,r=texture2D(sehir,vec2(q.x/(HH*1.7)+.37,v*1.15)).rgb;c=mix(c,mix(renk[2],renk[3],.75),r.r);c=mix(c,renk[4],p.g);c+=vec3(1.,.72,.36)*p.b*p.g*gece.z;}
+  /* the moon rises amber behind the city and turns white on the way up. ay.z: how amber */
+  vec2 m=(q-ay.xy)/min(W,H);float d=length(m);vec3 ar=mix(vec3(.86,.9,1.),vec3(1.,.74,.4),ay.z);
+  vec2 w=vec2(q.x*.86+q.y*.5,q.y*.86-q.x*.5)/HH;float sy=exp(-pow((w.y+.42)*4.6,2.))*(.35+texture2D(bulut,w*vec2(.5,1.1)+.3).r+.6*texture2D(bulut,w*vec2(1.3,2.7)).r);
+  c+=sy*vec3(.2,.17,.38);
+  for(int n=0;n<2;n++){float o=n==0?25.:12.;vec2 g=q/o,i=floor(g);float h=ras(i+o);c+=(n==0?1.25:.85)*step(n==0?.93:.975-.07*sy,h)*smoothstep(n==0?.075:.12,.02,length(fract(g)-.2-.6*vec2(ras(i+7.),h)))*(.6+.4*sin(t*1.6+h*900.))*mix(vec3(.75,.85,1.),vec3(1.,.88,.7),ras(i+3.))*smoothstep(.09,.2,d);}
+  float kn=floor(t/8.),kf=t-kn*8.;if(kf>.03&&kf<.9){vec2 yn=vec2(-.9,.436),e=q-vec2((ras(vec2(kn,3.))-.3)*W*.8,-H*(.3+.14*ras(vec2(kn,9.))))-yn*kf*H*.6;float al=-dot(e,yn);c+=step(0.,al)*smoothstep(150.,0.,al)*smoothstep(1.7,.2,abs(dot(e,vec2(-yn.y,yn.x))))*smoothstep(.9,.5,kf);}
+  c+=ar*(exp(-d*13.)*.5+exp(-d*3.6)*.2);
+  float yz=1.-.2*texture2D(bulut,m*2.6+vec2(.31,.62)).r-.16*texture2D(bulut,m*5.5+vec2(.7,.55)).r;c=mix(c,ar*yz*(1.06-d*d*22.),smoothstep(.083,.0805,d));
+  float b=texture2D(bulut,vec2(q.x/(HH*1.5)+t*.006,y*1.5)).r+.6*texture2D(bulut,vec2(q.x/(HH*.9)+t*.011+.4,y*2.4+.3)).r;b*=smoothstep(.2,.4,y)*smoothstep(.95,.6,y);c=mix(c,vec3(.1,.1,.24)+ar*exp(-d*4.5)*.6,clamp(b,0.,1.)*.5);
+  float v=y*H/(HH*.2);if(v<1.){vec3 p=texture2D(sehir,vec2(q.x/(HH*2.1),v)).rgb,r=texture2D(sehir,vec2(q.x/(HH*1.7)+.37,v*1.15)).rgb;c=mix(c,mix(renk[2],renk[3],.75),r.r);c=mix(c,renk[4],p.g);c+=vec3(1.,.72,.36)*p.b*p.g;}
  }else{float z=H*.6/max(q.y,.5),y=q.y/H;vec2 u=vec2(q.x*z/max(W*.42,340.),z*2.2+z0)/2.6;u.x+=.5;vec3 p=texture2D(kart,u).rgb;float par=texture2D(kart,u,3.).r;
   float dal=fract(t*.45-p.b/max(p.r,.05)),pu=pow(1.-dal,7.)*p.r;
   c=renk[5]*(.8+.35*smoothstep(0.,.5,y));c=mix(c,renk[6],smoothstep(.25,.6,p.r)*.85);
-  c+=renk[6]*p.r*gunes.z*.5*exp(-pow((q.x-gunes.x)/(W*.16),2.));
+  c+=mix(vec3(.55,.66,.9),vec3(1.,.66,.32),ay.z)*(p.r*.75+.05)*exp(-pow((q.x-ay.x)/(W*.05+q.y*.32),2.));
   c=mix(c,renk[7],smoothstep(.2,.4,p.g));c=mix(c,vec3(.93,.95,1.),smoothstep(.65,.9,p.g)*.85);
-  vec3 is=mix(vec3(1.,.95,.75),mix(vec3(.35,.85,1.),vec3(1.,.62,.25),step(.5,fract(u.x*3.))),gece.x);c+=is*pu*(.45+1.1*gece.x)+is*par*par*gece.x*.16;c+=(is*p.r*(.5+.5*sin(p.b*30.-t*14.))+vec3(.35,1.,.55)*smoothstep(.65,.9,p.g))*boot;
-  if(fare.z>0.){float f=fare.z*exp(-fr*fr/15000.);vec3 k=mix(vec3(1.,.93,.62),vec3(.45,.88,1.),gece.x);c+=k*f*p.r*.9;}
-  c=mix(c,renk[2],exp(-y*15.)*(.75-.3*gece.x));c=mix(c,vec3(.043,.059,.094),gece.w);}
+  vec3 is=mix(vec3(.35,.85,1.),vec3(1.,.62,.25),step(.5,fract(u.x*3.)));c+=is*pu*1.55+is*par*par*.16;c+=(is*p.r*(.5+.5*sin(p.b*30.-t*14.))+vec3(.35,1.,.55)*smoothstep(.65,.9,p.g))*boot;
+  if(fare.z>0.){float f=fare.z*exp(-fr*fr/15000.);c+=vec3(.45,.88,1.)*f*p.r*.9;}
+  c=mix(c,renk[2],exp(-y*15.)*.5);c=mix(c,vec3(.043,.059,.094),son);}
  gl_FragColor=vec4(c,1.);}`;
 let gl=null,U={},kal=1;
 function kurGl(){gl=tuv.getContext('webgl',{alpha:false,antialias:false,powerPreference:'high-performance'});if(!gl)return;
  const p=gl.createProgram();for(const[a,b]of[[gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'],[gl.FRAGMENT_SHADER,PAR]]){const s=gl.createShader(a);gl.shaderSource(s,b);gl.compileShader(s);gl.attachShader(p,s)}
  gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS)){if(!gl.isContextLost())console.error(gl.getProgramInfoLog(p),gl.getAttachedShaders(p).map(s=>gl.getShaderInfoLog(s)).join());gl=null;return}
  gl.useProgram(p);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(p,0,'a');gl.vertexAttribPointer(gl.getAttribLocation(p,'a'),2,gl.FLOAT,false,0,0);
- for(const n of['boy','mer','don','gece','olc','gunes','renk','z0','t','boot','fare','kart','sehir','bulut'])U[n]=gl.getUniformLocation(p,n);
+ for(const n of['boy','mer','don','olc','ay','son','renk','z0','t','boot','fare','kart','sehir','bulut'])U[n]=gl.getUniformLocation(p,n);
  const an=gl.getExtension('EXT_texture_filter_anisotropic');gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
  [['kart',kart()],['sehir',sehir()],['bulut',bulut()]].forEach(([n,c],i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);if(i===1)gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);if(an&&!i)gl.texParameterf(gl.TEXTURE_2D,an.TEXTURE_MAX_ANISOTROPY_EXT,4);gl.uniform1i(U[n],i)})}
 let W=1,H=1,cy=1,O=1,sr=0,sdy=0,boot=0,ariza=0,egim=0;
-/* between midnight and five the page opens at night */
-const gy=new Date().getHours()<5,gp=()=>gy?Math.max(p,.79):p;if(gy)tuv.style.background='#0a1122';const isik={x:0,y:0,g:0,s:0};
+/* between midnight and five Piksel is asleep */
+const gy=new Date().getHours()<5;const isik={x:0,y:0,g:0,s:0};
 const boyut=()=>{W=gos.clientWidth;H=gos.clientHeight;cy=don.offsetTop;O=1/(Math.min(devicePixelRatio||1,W<=760?1.25:1.5)*kal);tuv.width=Math.round(W/O);tuv.height=Math.round(H/O);gl?.viewport(0,0,tuv.width,tuv.height)};
 const Y={x:0,v:0,h:0},E={x:0,v:0,h:0};let p=0,tut=false,fare=[0,0],kaydir=0,sonY=scrollY,goz=true,son=0,ra=0,t=0,yol=0;
 const hedef=()=>kis(0,1,scrollY/Math.max(1,ufuk.offsetHeight-innerHeight));
 const yaylan=(s,k,c,dt)=>{s.v+=((s.h-s.x)*k-s.v*c)*dt;s.x+=s.v*dt};
-function sahne(r,dy,p=gp()){if(!gl)return;
- const gun=yum(.02,.4,p)+yum(.42,.78,p),i=gun<1?0:1,f=gun-i,a=r*Math.PI/180;
- gl.uniform2f(U.boy,tuv.width,tuv.height);gl.uniform2f(U.mer,W/2,cy);gl.uniform4f(U.don,Math.cos(a),Math.sin(a),dy,0);gl.uniform3f(U.olc,W,H,O);
- gl.uniform4f(U.gece,yum(.5,.82,p),1-Math.abs(gun-1),yum(.36,.7,p),yum(.8,1,p));gl.uniform3f(U.gunes,W*.33,-H*.3+yum(0,.52,p)*H*.38,1-yum(.5,.74,p));
- gl.uniform3fv(U.renk,RENK[i].map((c,n)=>c+(RENK[i+1][n]-c)*f));gl.uniform1f(U.z0,yol%2.6);gl.uniform1f(U.t,t%1000);gl.uniform1f(U.boot,boot);isik.s+=(isik.g-isik.s)*.12;gl.uniform3f(U.fare,isik.x,isik.y,isik.s<.01?0:isik.s);gl.drawArrays(gl.TRIANGLES,0,3)}
+function sahne(r,dy){if(!gl)return;
+ const a=r*Math.PI/180;
+ gl.uniform2f(U.boy,tuv.width,tuv.height);gl.uniform2f(U.mer,W/2,cy);gl.uniform3f(U.don,Math.cos(a),Math.sin(a),dy);gl.uniform3f(U.olc,W,H,O);
+ gl.uniform1f(U.son,yum(.8,1,p));gl.uniform3f(U.ay,W*.335,-H*(.27+.09*yum(0,.5,p)),1-yum(0,.5,p));gl.uniform3fv(U.renk,RENK);gl.uniform1f(U.z0,yol%2.6);gl.uniform1f(U.t,t%1000);gl.uniform1f(U.boot,boot);isik.s+=(isik.g-isik.s)*.12;gl.uniform3f(U.fare,isik.x,isik.y,isik.s<.01?0:isik.s);gl.drawArrays(gl.TRIANGLES,0,3)}
 /* cockpit tapes are plain elements that only slide, so phones do not repaint them */
 const TA=[[5,140,'km/h'],[10,340,'metres']].map(([ar,en,ad],i)=>{const d=document.createElement('div');d.className='bant '+(i?'sag':'sol');d.setAttribute('aria-hidden','true');d.innerHTML='<div><p>'+Array.from({length:en/ar+1},(_,k)=>`<i style="top:${-k*30}px">${k*ar}</i>`).join('')+'</p></div><b></b><span>'+ad+'</span>';gos.append(d);return{d,s:d.querySelector('p'),b:d.querySelector('b'),ar,o:-1}});
 function bantlar(){const al=1-yum(.68,.82,p),V=[42+Math.abs(kaydir)*.05+Math.sin(t*.9)*1.2,Math.max(0,120+yum(.03,.35,p)*180-yum(.35,.9,p)*300+Math.sin(t*.7)*1.5)];
