@@ -11,7 +11,7 @@ G=[
  ('teknofest','TEKNOFEST 2024','İki takımın kaptanıydım: bir İHA, bir roket.',['İlk takımda sessiz pervaneli bir İHA yaptık ve performans ödülü aldık. Liseler arası roket yarışmasına da diğer takımla girdik. Orada aviyonik ve yer istasyonuyla uğraştım.'],['Aviyonik','Telemetri','Yer istasyonu'],[],k.rocket),
 ]),
 ('gorenler','Görüntü işleme','kahve',[
- ('hedef','Hedef takip sistemi','Kamera hedefi buluyor, iki servo ona dönüyor.',["Görüntü işleme bilgisayarda çalışıyor. Hedefin biraz sonra nerede olacağını tahmin edip servo açısına çeviriyor, servoları Arduino sürüyor. Uzaklık ve durum LCD ekranda yazıyor."],['Python','OpenCV','Arduino'],[("GitHub'da gör",GH+'DusmanGoruldu')],k.track),
+ ('hedef','Hedef takip sistemi','Kamera hedefi buluyor, iki servo ona dönüyor.',["Görüntü işleme bilgisayarda çalışıyor. Hedefin biraz sonra nerede olacağını tahmin edip servo açısına çeviriyor, servoları Arduino sürüyor. Uzaklık ve durum LCD ekranda yazıyor."],['Python','OpenCV','Arduino'],[("GitHub'da gör",GH+'HedefTakip')],k.track),
  ('ipcam','IP kamera','İnsan görünce telefona haber veren kamera.',["Görüntü işleme tabanlı bir IP kamera sistemi, Raspberry Pi 5 üzerinde çalışıyor. İnsanı cihazın kendisi tanıyor, görüntü dışarıdaki bir sunucuya gitmiyor. Kayıt olaydan 10 saniye öncesinden başlıyor.",'Canlı izlemek ve kayıtlara bakmak için kendi Android uygulaması var.'],['Raspberry Pi 5','Hailo-8','Python'],[],k.cam),
  ('opencv','OpenCV denemelerim','Görüntü işlemeye bunlarla başladım.',['El ve yüz tanıma gibi küçük Python denemeleri. Hedef takip sistemi de bunların üzerine geldi.'],['Python','OpenCV'],[("GitHub'da gör",GH+'My-OpenCV-Projects')],k.vision),
 ]),
