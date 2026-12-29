@@ -47,7 +47,60 @@ IC=lambda n:re.search(r'<path d="([^"]+)"',open(os.path.join(K,'ikon',n+'.svg'),
 AR=[('python','Python','#3776ab'),('c','C ve C++','#5c6bc0'),('opencv','OpenCV','#5c3ee8'),('stmicroelectronics','STM32','#03789c'),('espressif','ESP32','#c4302b'),('arduino','Arduino','#00797d'),('raspberrypi','Raspberry Pi','#c51a4a'),('nvidia','Jetson','#4e7d00'),(None,'Pixhawk','#b55300'),('autodesk','Fusion 360','#d1481f'),('dassaultsystemes','SolidWorks','#c8102e'),('typescript','TypeScript','#3178c6'),('react','React Native','#107a94'),('linux','Linux','#5a6675'),('git','Git','#cf4027')]
 PIX='M4 4l5 5M20 4l-5 5M4 20l5-5M20 20l-5-5M9 9h6v6H9z'
 rozet=''.join(f'<li style="--r:{c}"><svg viewBox="0 0 24 24" aria-hidden="true">'+(f'<path d="{IC(i)}"/>' if i else f'<path d="{PIX}" fill="none" stroke="currentColor" stroke-width="2.4"/>')+f'</svg>{t}</li>' for i,t,c in AR)
-s=open(os.path.join(B,'sablon.html'),encoding='utf8').read().replace('{{PROJELER}}',projeler).replace('{{ROZET}}',rozet)
-for f in('ana.css','ana.js'): s=s.replace(f'"{f}"',f'"{f}?v={hashlib.sha1(open(os.path.join(B,"..",f),"rb").read()).hexdigest()[:8]}"')
-assert '{{' not in s
-open(os.path.join(B,'..','index.html'),'w',encoding='utf8',newline='\n').write(s); print(len(s)//1024,'KB',s.count('<details'),'proje')
+# English page (en/index.html): every Turkish string that shows on the page has its twin here
+EN={'Hava araçları':'Aircraft','Görüntü işleme':'Computer vision','Elektronik':'Electronics','Yazılım':'Software',
+'Drone gibi kalkıp uçak gibi giden bir araç.':'Takes off like a drone, flies like a plane.',
+'AWR-721 halka açık, boş bir gövde tasarımı. Ben ona can verdim, bir de görev. İçinde Pixhawk var, gövdeyi 3B yazıcıdan bastım.':'AWR-721 is a public, empty airframe design. I gave it life, and a job. There is a Pixhawk inside and I printed the body on a 3D printer.',
+'3B baskı':'3D printing','İki takımın kaptanıydım: bir İHA, bir roket.':'I captained two teams: a UAV and a rocket.',
+'İlk takımda sessiz pervaneli bir İHA yaptık ve performans ödülü aldık. Liseler arası roket yarışmasına da diğer takımla girdik. Orada aviyonik ve yer istasyonuyla uğraştım.':'With the first team we built a UAV with silent propellers and won a performance award. With the other we entered the high school rocket competition, where I worked on avionics and the ground station.',
+'Aviyonik':'Avionics','Telemetri':'Telemetry','Yer istasyonu':'Ground station',
+'Hedef takip sistemi':'Target tracker','Kamera hedefi buluyor, iki servo ona dönüyor.':'A camera finds the target and two servos turn to it.',
+"Görüntü işleme bilgisayarda çalışıyor. Hedefin biraz sonra nerede olacağını tahmin edip servo açısına çeviriyor, servoları Arduino sürüyor. Uzaklık ve durum LCD ekranda yazıyor.":'The vision runs on the computer. It predicts where the target will be a moment later and turns that into servo angles; an Arduino drives the servos. Distance and state show on an LCD.',
+"GitHub'da gör":'See on GitHub','IP kamera':'IP camera','İnsan görünce telefona haber veren kamera.':'A camera that tells your phone when it sees a person.',
+"Görüntü işleme tabanlı bir IP kamera sistemi, Raspberry Pi 5 üzerinde çalışıyor. İnsanı cihazın kendisi tanıyor, görüntü dışarıdaki bir sunucuya gitmiyor. Kayıt olaydan 10 saniye öncesinden başlıyor.":'A vision based IP camera system running on a Raspberry Pi 5. The device itself recognises people and no video goes to an outside server. Clips start 10 seconds before the event.',
+'Canlı izlemek ve kayıtlara bakmak için kendi Android uygulaması var.':'It has its own Android app for live view and recordings.',
+'OpenCV denemelerim':'My OpenCV experiments','Görüntü işlemeye bunlarla başladım.':'Where I started with computer vision.',
+'El ve yüz tanıma gibi küçük Python denemeleri. Hedef takip sistemi de bunların üzerine geldi.':'Small Python experiments such as hand and face detection. The target tracker grew out of these.',
+'Yüksek yetki gerektiren kapılar için geçiş sistemi.':'An access system for doors that need clearance.',
+'Kartını okutuyorsun, yetkin varsa kapı açılıyor. Giriş ve çıkışlar isim ve saatle kaydediliyor. Devresi, yazılımı ve mobil uygulaması var.':'You tap your card and the door opens if you are cleared. Entries and exits are logged with name and time. It has its own board, firmware and mobile app.',
+'Anahtarlıklar':'Keychains','Ekranındaki gözler etrafa bakıyor.':'The eyes on its screen look around.',
+'İçinde ESP32-C3, 1,69 inçlik renkli bir ekran ve hareket sensörü var. Üç ayrı kasası var: taktik, kedi ve pastel gotik. Çizim dosyaları da repoda.':'Inside are an ESP32-C3, a 1.69 inch colour screen and a motion sensor. It has three cases: tactical, cat and pastel goth. The design files are in the repo too.',
+'İleri tarihli mektup yazılan site.':'A site for letters to the future.',
+'Mektup daha cihazındayken şifreleniyor. İlk beş saat düzeltebiliyorsun, sonra mühürleniyor. Seçtiğin gün gelene kadar yazan da okuyamıyor.':'The letter is encrypted while still on your device. You can edit it for the first five hours, then it is sealed. Until the day you chose, not even the writer can read it.',
+'Site hâlâ deneme aşamasında, gerçek mektup yazma.':"The site is still in testing, don't write a real letter yet.",
+'Uçuş sayfası':'Flight page',"Projeleri drone'la gezdiğin 3B sayfa.":'A 3D page where you visit the projects with a drone.',
+"Aşağı kaydırdıkça drone tarlanın üstünde uçuyor, hava kararıyor, projeler sırayla geliyor. Kumandayı alıp kendin de uçurabilirsin.":'As you scroll, the drone flies over the field, night falls and the projects come by one after another. You can take the controls and fly it yourself. The page is in Turkish.',
+'Uçuşu aç':'Open the flight','Kendi telefonum için yaptığım ana ekran.':'The home screen I built for my own phone.',
+"44 widget ve bir günlük planlayıcı var. \"Yarın 3'te toplantı\" yazınca günü ve saati kendisi anlıyor. İçinde Piksel adında bir kedi yaşıyor, uyurken gününü rüyasında görüyor.":'44 widgets and a daily planner. Type "meeting tomorrow at 3" and it works out the day and time. A cat named Piksel lives in it and dreams about her day while she sleeps.',
+'Yapay zekâyla Minecraft oynamak için mod.':'A mod for playing Minecraft with an AI.',
+'Oyunda sohbete ne istediğini yazıyorsun. Gidip odun topluyor, maden kazıyor, küçük bir ev yapıyor. MCP Fabric modunun üzerine kurdum.':'You type what you want in the game chat. It goes and gathers wood, mines, builds a small house. I built it on top of the MCP Fabric mod.',
+'QR kodla yoklama uygulaması.':'Class attendance by QR code.','Hoca kodu yansıtıyor, öğrenciler okutuyor. Kod 5 saniyede bir değişiyor.':'The teacher projects the code and students scan it. The code changes every 5 seconds.',
+'Elif Eylül Eryılmaz, Eylül Yağmur Gazelci ve Yağmur Akdağ geliştirdi, projeyi ben yönettim.':'Built by Elif Eylül Eryılmaz, Eylül Yağmur Gazelci and Yağmur Akdağ; I managed the project.',
+'Siteye git':'Go to the site','C ve C++':'C and C++'}
+SAB=[('<html lang="tr">','<html lang="en">'),("Ankara'da İHA operatörüyüm. Drone, gömülü sistem ve görüntü işleme projelerim burada.","I'm a UAV operator in Ankara. My drone, embedded and computer vision projects are here."),
+('content="Drone, gömülü sistem ve görüntü işleme projelerim."','content="My drone, embedded and computer vision projects."'),('content="https://texa.anlayana.com/"','content="https://texa.anlayana.com/en/"'),
+('>Projelere geç<','>Skip to projects<'),('aria-label="Başa dön"','aria-label="Back to top"'),('aria-label="Bölümler"','aria-label="Sections"'),('>Bana yaz</a>','>Write to me</a>'),('<h2>Bana yaz</h2>','<h2>Write to me</h2>'),
+('data-ad="Baş"','data-ad="Top"'),('data-ad="Ben"','data-ad="Me"'),('data-ad="İletişim"','data-ad="Contact"'),('<h2>Ben</h2>','<h2>Me</h2>'),('aria-label="Sonraki fotoğraf"','aria-label="Next photo"'),
+("alt=\"Gün batımında tarladayım, arkada Ankara'nın ışıkları\"",'alt="Me in a field at sunset, the lights of Ankara behind"'),("alt=\"Drone'u güneşe karşı kaldırmışım\"",'alt="Holding a drone up against the sun"'),('alt="Gün batımında sahildeyim"','alt="On a beach at sunset"'),
+("<p>2022'den beri drone yapıyorum. Eper Teknoloji'de çalışıyorum: araçları üretiyoruz, test uçuşlarında uçuruyorum, otonom yazılımı sahada deniyoruz.</p>","<p>I have been building drones since 2022. I work at Eper Technologies: we build the aircraft, I fly them in test flights, and we try the autonomous software in the field.</p>"),
+("<p>Ankara Üniversitesi'nde Elektronik Teknolojisi okuyorum. Bir dönem lise öğrencilerine sıfırdan drone yapmayı öğrettim.</p>","<p>I study Electronics Technology at Ankara University. For a while I taught high school students how to build a drone from scratch.</p>"),
+('<h3>Kullandıklarım</h3>','<h3>What I use</h3>'),('aria-label="Ironing\'i sev"','aria-label="Pet Ironing"'),('aria-label="Piksel\'i sev"','aria-label="Pet Piksel"')]
+def cevir(x): return EN[x] if x in EN else x
+def sayfa(dil):
+    global projeler,rozet
+    if dil=='en':
+        Ge=[(i,cevir(a),r,[(id_,cevir(ad),cevir(ki),[cevir(q) for q in par],[cevir(q) for q in ar],[(cevir(t),u) for t,u in bag],f) for id_,ad,ki,par,ar,bag,f in L]) for i,a,r,L in G]
+        eksik=[x for _,_,_,L in G for p in L for x in [p[2]]+p[3] if x not in EN];assert not eksik,eksik
+        pr=''.join(f'<section class="grup {r}" id="{i}" data-ad="{a}"><h2>{a}</h2>\n'+'\n'.join(satir(p,r) for p in L)+'\n</section>\n' for i,a,r,L in Ge);rz=rozet.replace('C ve C++','C and C++')
+    else: pr,rz=projeler,rozet
+    s=open(os.path.join(B,'sablon.html'),encoding='utf8').read().replace('{{PROJELER}}',pr).replace('{{ROZET}}',rz)
+    d_=('<a class="dil" href="../" lang="tr" aria-label="Türkçe">TR</a>' if dil=='en' else '<a class="dil" href="en/" lang="en" aria-label="English">EN</a>');s=s.replace('{{DIL2}}',d_.replace('class="dil"','class="dil ilk"'))
+    s=s.replace('{{DIL}}','<a class="dil" href="../" lang="tr" aria-label="Türkçe">TR</a>' if dil=='en' else '<a class="dil" href="en/" lang="en" aria-label="English">EN</a>')
+    s=s.replace('</title>','</title>\n<link rel="alternate" hreflang="tr" href="https://texa.anlayana.com/">\n<link rel="alternate" hreflang="en" href="https://texa.anlayana.com/en/">',1)
+    for f in('ana.css','ana.js'): s=s.replace(f'"{f}"',f'"{f}?v={hashlib.sha1(open(os.path.join(B,"..",f),"rb").read()).hexdigest()[:8]}"')
+    if dil=='en':
+        for a,b in SAB: assert a in s,a; s=s.replace(a,b)
+        s=re.sub(r'(href|src)="(img/|font/|ana\.|ucus/)',r'\1="../\2',s)
+    assert '{{' not in s;return s
+for dil,yol in(('tr','index.html'),('en','en/index.html')):
+    s=sayfa(dil);y=os.path.join(B,'..',yol);os.makedirs(os.path.dirname(y),exist_ok=True);open(y,'w',encoding='utf8',newline='\n').write(s);print(yol,len(s)//1024,'KB',s.count('<details'),'proje')

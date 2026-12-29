@@ -154,7 +154,7 @@ const yuru=z=>{const dt=Math.min((z-ps)/1000,.05);ps=z;pt+=dt;if(!otur){px+=yon*
 koy(sakin?OT:A2);pk.style.transform=`translateX(${px}px)`;
 if(!sakin)new IntersectionObserver(e=>{const a=e[0].isIntersecting;if(a&&!pg){pg=true;ps=performance.now();requestAnimationFrame(yuru)}else pg=a}).observe($('.toprak'));
 let kalk,sev=0,sz=0;pk.onclick=()=>{kalp(pk);clearTimeout(sz);sz=setTimeout(()=>{sev=0},1800);clearTimeout(kalk);
- if(++sev>=5){sev=0;otur=sakin;if(!sakin){hz=420;kalk=setTimeout(()=>{hz=34},5000)}bul('piksel','Piksel deli danalar gibi koşuyor.');return}
+ if(++sev>=5){sev=0;otur=sakin;if(!sakin){hz=420;kalk=setTimeout(()=>{hz=34},5000)}bul('piksel',(document.documentElement.lang=='en'?'Piksel has the zoomies.':'Piksel deli danalar gibi koşuyor.'));return}
  otur=true;hz=34;koy(OT);if(!sakin)kalk=setTimeout(()=>{otur=false},4200)};
 
 /* ---- the mouse powers the board: traces under it light up, tinted by the group it is over */
@@ -176,7 +176,7 @@ const TOP=5,ANAHTAR='surpriz',not_=document.createElement('div');not_.id='not';n
 let nz=0,bulunan=new Set();try{bulunan=new Set(JSON.parse(localStorage[ANAHTAR]||'[]'))}catch{}
 const yaz=(m,k)=>{not_.textContent=m;if(k){const s=document.createElement('small');s.textContent=k;not_.append(s)}not_.classList.add('var');clearTimeout(nz);nz=setTimeout(()=>not_.classList.remove('var'),4600)};
 function bul(ad,m){const yeni=!bulunan.has(ad);bulunan.add(ad);try{localStorage[ANAHTAR]=JSON.stringify([...bulunan])}catch{}
- const n=bulunan.size;yaz(m,yeni&&n===TOP?'Beşini de buldun. Piksel seni sevdi.':`Sürpriz ${n}/${TOP}`);if(yeni&&n===TOP)setTimeout(()=>oynat('kedi'),900)}
+ const n=bulunan.size;yaz(m,yeni&&n===TOP?(document.documentElement.lang=='en'?'You found all five. Piksel likes you.':'Beşini de buldun. Piksel seni sevdi.'):(document.documentElement.lang=='en'?`Surprise ${n}/${TOP}`:`Sürpriz ${n}/${TOP}`));if(yeni&&n===TOP)setTimeout(()=>oynat('kedi'),900)}
 const kalp=e=>{if(sakin)return;const k=document.createElement('span');k.textContent='♥';k.setAttribute('aria-hidden','true');const r=e.getBoundingClientRect();k.style.cssText=`position:fixed;z-index:7;left:${r.left+r.width/2-10}px;top:${r.top-14}px;color:#ff6b81;font-size:1.6rem;pointer-events:none`;document.body.append(k);k.animate([{transform:'none',opacity:1},{transform:`translate(${Math.random()*40-20}px,-70px) scale(1.4)`,opacity:0}],{duration:1100,easing:'ease-out'}).onfinish=()=>k.remove()};
 /* one throwaway canvas for both shows: falling stars, or a stampede of cats */
 let sahnede=false;
@@ -186,15 +186,15 @@ function oynat(tur){if(sakin||sahnede)return;sahnede=true;const c=document.creat
  const b=performance.now();let o=b;const k=z=>{const dt=Math.min((z-o)/1000,.05);o=z;g.clearRect(0,0,w,h);let var_=false;for(const p of P){if(kedi){p.x+=p.v*dt;if(p.x<w){var_=true;const s=K[Math.floor(z/80+p.v)%2];g.fillStyle='rgba(255,197,61,.9)';g.drawImage(s,Math.round(p.x),Math.round(p.y),18*p.b,13*p.b)}}
   else{p.y+=p.v*dt;p.x-=p.v*.28*dt;if(p.y<h+60){var_=true;const q=g.createLinearGradient(p.x,p.y,p.x+p.v*.045,p.y-p.v*.16);q.addColorStop(0,'#fff');q.addColorStop(1,'rgba(255,220,150,0)');g.strokeStyle=q;g.lineWidth=p.b;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(p.x+p.v*.045,p.y-p.v*.16);g.stroke()}}}
   if(var_&&z-b<9000)requestAnimationFrame(k);else{c.remove();sahnede=false}};requestAnimationFrame(k)}
-const kediler=()=>{oynat('kedi');bul('harf','Piksel arkadaşlarını çağırmış.')},gokler=()=>{oynat('yildiz');bul('gok','Gökler yıkılsa bile adalet yerini bulsun.')};
+const kediler=()=>{oynat('kedi');bul('harf',(document.documentElement.lang=='en'?'Piksel called her friends.':'Piksel arkadaşlarını çağırmış.'))},gokler=()=>{oynat('yildiz');bul('gok',(document.documentElement.lang=='en'?'Let justice be done, though the heavens fall.':'Gökler yıkılsa bile adalet yerini bulsun.'))};
 /* letters: tap to flip, light all of them */
 const HR=$$('#ufuk h1 i');let surdu=false;gos.addEventListener('pointerdown',()=>{surdu=false});addEventListener('pointermove',()=>{if(tut)surdu=true});
 HR.forEach(i=>i.addEventListener('click',()=>{if(surdu)return;i.classList.add('yandi');if(!sakin)i.animate([{transform:'none'},{transform:'translateY(-.16em) rotate(180deg) scale(1.15)'},{transform:'rotate(360deg)'}],{duration:620,easing:'cubic-bezier(.3,.7,.2,1)'});if(HR.every(k=>k.classList.contains('yandi'))){kediler();setTimeout(()=>HR.forEach(k=>k.classList.remove('yandi')),2500)}}));
 /* hold the sky for a moment and it falls */
 {let u=0,b=null;gos.addEventListener('pointerdown',e=>{b=[e.clientX,e.clientY];clearTimeout(u);u=setTimeout(()=>{surdu=true;gokler()},800)});const y=()=>clearTimeout(u);for(const o of['pointerup','pointercancel'])addEventListener(o,y);addEventListener('pointermove',e=>{if(b&&Math.hypot(e.clientX-b[0],e.clientY-b[1])>9)y()});addEventListener('scroll',y,{passive:true})}
 /* three full rolls in a row */
-{let a=false,n=0;if(!sakin)addEventListener('scroll',()=>{const q=hedef();if(!a&&q>.7){a=true;if(++n===3)bul('tono','Üç tono attın. Başın döndü mü?')}else if(a&&q<.05)a=false},{passive:true})}
-let im=0;$('#yak').onclick=e=>{const y=e.currentTarget;kalp(y);if(!sakin)y.animate([{transform:'none'},{transform:'translateY(-26px) rotate(-6deg)'},{transform:'none'}],{duration:420,easing:'ease-out'});if(++im===3){im=0;bul('ironing','Ironing: bilgelik 1, sadakat 100.')}else yaz('Möö.')};
+{let a=false,n=0;if(!sakin)addEventListener('scroll',()=>{const q=hedef();if(!a&&q>.7){a=true;if(++n===3)bul('tono',(document.documentElement.lang=='en'?'Three rolls. Dizzy yet?':'Üç tono attın. Başın döndü mü?'))}else if(a&&q<.05)a=false},{passive:true})}
+let im=0;$('#yak').onclick=e=>{const y=e.currentTarget;kalp(y);if(!sakin)y.animate([{transform:'none'},{transform:'translateY(-26px) rotate(-6deg)'},{transform:'none'}],{duration:420,easing:'ease-out'});if(++im===3){im=0;bul('ironing','Ironing: bilgelik 1, sadakat 100.')}else yaz((document.documentElement.lang=='en'?'Moo.':'Möö.'))};
 {let s='';addEventListener('keydown',e=>{if(e.key.length!==1||e.ctrlKey||e.metaKey)return;s=(s+e.key.toLocaleLowerCase('tr')).slice(-6);if(s==='piksel'||s==='pıksel')kediler();if(s==='adalet')gokler()})}
 /* the host lets browsers keep an old page for 10 minutes: ask once, reload if a newer one is out */
 const sur=/ana\.js\?v=(\w+)/,su=document.querySelector('script[src*="ana.js"]')?.src.match(sur)?.[1];
