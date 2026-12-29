@@ -165,6 +165,21 @@ ul{list-style:none;padding:0}
 .rozet.isik li::after{animation:isik .9s linear calc(var(--k)*60ms) both}
 @keyframes isik{to{transform:translateX(101%)}}
 
+/* my years, laid out like a trace with pads */
+.yol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0 1.1rem;margin-top:1.7rem;max-width:44rem}
+.yol li{position:relative;padding-top:1.5rem;color:var(--soluk);font-size:1rem;line-height:1.35}
+.yol li::before{content:"";position:absolute;left:0;top:.15rem;width:.7rem;height:.7rem;border-radius:50%;border:2px solid var(--sari)}
+.yol li::after{content:"";position:absolute;left:1rem;right:-.9rem;top:.44rem;height:2px;background:color-mix(in srgb,var(--sari) 45%,transparent)}
+.yol li:last-child::after{background:linear-gradient(90deg,color-mix(in srgb,var(--sari) 45%,transparent),transparent)}
+.yol b{display:block;margin-bottom:.15rem;color:var(--yazi);font:700 1.3rem/1.1 Ufuk,sans-serif}
+@media(max-width:760px){.yol{grid-template-columns:1fr;gap:1rem}.yol li{padding:0 0 0 1.6rem}.yol li::before{top:.3rem}.yol li::after{left:.32rem;right:auto;top:1.25rem;bottom:-.95rem;width:2px;height:auto}.yol li:last-child::after{display:none}}
+/* found surprises, as a row of board LEDs */
+.bulunan{position:absolute;left:50%;bottom:.8rem;translate:-50%;display:flex;align-items:center;gap:.42rem;white-space:nowrap;color:#c9b8b2;font-size:.85rem}
+.bulunan i{width:.55rem;height:.55rem;border-radius:50%;border:1.5px solid #7d6862;transition:background-color .4s,box-shadow .4s,border-color .4s}
+.bulunan i.yan{background:var(--sari);border-color:var(--sari);box-shadow:0 0 .5rem var(--sari)}
+.bulunan span{margin-left:.35rem}
+.ariza .bant b{background:#ff5a4d;color:#fff}.ariza .yay path{stroke:#ff5a4d}
+
 /* contact: sky above, ground below, Piksel on the line between them */
 /* the board runs on under this sky and fades out where it turns solid */
 #iletisim{position:relative;background:linear-gradient(transparent,rgb(27 28 62/.62) calc(var(--son)*.5),rgb(35 35 76/.93) calc(var(--son)*.8),#24244f var(--son),#b84f36);color:#fff}
