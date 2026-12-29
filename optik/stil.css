@@ -1,0 +1,352 @@
+/* The page is an optical form: green print on white paper. Circles choose, black bars act.
+   Pencil = chosen, yellow highlighter = needs a look, red pen = wrong. Nothing else uses those colours. */
+@font-face{font-family:Ufuk;src:url(../font/ufuk-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Atkinson;src:url(../font/atkinson.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:Atkinson;src:url(../font/atkinson-ext.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA}
+:root{--masa:#0b0f18;--kagit:#fff;--baski:#1a7253;--ton:#e6f3ec;--cizgi:#5b9a7d;--ince:#bcdccc;--kursun:#23262d;--soluk:#525c58;--fosfor:#ffc53d;--sari:#fff0c4;--kalem:#c81e2b;--mavi:#1769e0;
+ --nav:0rem;--yan:1rem;--cik:cubic-bezier(.16,1,.3,1);color-scheme:dark}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--masa);scroll-padding:1rem 0 calc(var(--nav) + 8rem);-webkit-text-size-adjust:100%}
+body{-webkit-user-select:none;user-select:none;color:#f2f4f7;font:400 1.05rem/1.5 Atkinson,system-ui,sans-serif;min-height:100dvh}
+.no,#listeGoster,#kaynak,.okunmayan b{-webkit-user-select:text;user-select:text}
+::selection{background:var(--fosfor);color:var(--kursun)}
+h1,h2,h3{font-family:Ufuk,sans-serif;font-weight:700;line-height:1.2;text-wrap:balance}
+h2{font-size:1.7rem;margin-bottom:.4rem}
+h2:focus{outline:0}
+h3{font-size:1.2rem;margin:2.2rem 0 .7rem}
+[hidden]{display:none!important}
+.gizli{position:absolute;width:1px;height:1px;min-height:0;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:3px solid var(--mavi);outline-offset:2px}
+.yan :focus-visible{outline-color:#fff}
+
+/* ---------- the desk: name, exam, steps */
+#marka{display:flex;gap:.28rem}
+#marka i{display:grid;place-items:center;width:2rem;height:2rem;border:2px solid #f2f4f7;border-radius:50%;font:700 1.05rem/1 Ufuk,sans-serif;transition:background .16s,color .16s}
+#marka i.dolu{background:#f2f4f7;color:var(--masa)}
+.gizlilik,.ev{color:#a9b5c4;font-size:.92rem;line-height:1.4}
+.ev{text-underline-offset:.2em}
+#eve{display:flex;align-items:center;gap:.3rem;background:none;border:0;color:#f2f4f7;padding:0;min-height:2.75rem}
+#hangi{font:700 1.15rem/1.25 Ufuk,sans-serif;overflow-wrap:anywhere}
+nav button{all:unset;box-sizing:border-box;cursor:pointer;font-weight:700;line-height:1.2;color:#f2f4f7}
+nav button[aria-current]{background:var(--kagit);color:var(--kursun)}
+nav button:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+nav button[aria-current]:focus-visible{outline-color:var(--mavi)}
+nav button:disabled{cursor:default}
+nav button:disabled:not([aria-current]){background:none;color:#7d899a}
+nav small{display:block;font-weight:400;color:#a9b5c4}
+nav button:disabled small{color:inherit}
+nav [aria-current] small{color:var(--soluk)}
+
+/* ---------- the paper */
+main{background:var(--kagit);color:var(--kursun);color-scheme:light}
+main>section{display:flex;flex-direction:column}
+.acik{color:var(--soluk);max-width:36em;text-wrap:pretty}
+.uyari{background:var(--fosfor);padding:.7rem .9rem;margin-bottom:1.2rem;font-weight:600}
+mark{background:var(--fosfor);color:var(--kursun);padding:.08em .4em;border-radius:.15em .5em .2em .6em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* buttons are the form's black timing marks: solid, square, one per screen in full black */
+button,.dosya b,.birak b{font:700 1.05rem/1.15 Atkinson,sans-serif;color:#fff;background:var(--kursun);border:2px solid var(--kursun);border-radius:.25rem;padding:.75rem 1.2rem;min-height:3rem;cursor:pointer}
+button:active,.dosya:active b,.birak:active b{transform:translateY(1px)}
+button:disabled,.mesgul .altlik .dosya b{background:#e3e7e5;border-color:#e3e7e5;color:#5b6561;cursor:default}
+.ikincil{background:transparent;color:var(--baski);border-color:var(--cizgi)}
+.ikincil:disabled{background:transparent}
+.tehlike{align-self:start;background:transparent;color:var(--kalem);border-color:transparent;padding-inline:0;font-weight:600;text-decoration:underline;text-underline-offset:.25em}
+.bak-dugme{background:var(--fosfor);border-color:var(--fosfor);color:var(--kursun)}
+.dugmeler{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem}
+.dosya{position:relative;cursor:pointer}
+.dosya input{position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0;cursor:pointer}
+.dosya b{display:grid;place-items:center;text-align:center;height:100%}
+.dosya:has(input:focus-visible) b,#dosya:focus-visible~.birak,#dosya:focus-visible~.altlik .dosya b{outline:3px solid var(--mavi);outline-offset:2px}
+
+label,.ayar>span{color:var(--soluk);font-size:.95rem}
+input,textarea{font:400 1.05rem/1.4 Atkinson,sans-serif;color:var(--kursun);background:var(--kagit);border:2px solid var(--cizgi);border-radius:.25rem;padding:.55rem .7rem;min-height:3rem;caret-color:var(--mavi);-webkit-user-select:text;user-select:text}
+input:focus,textarea:focus{outline:0;border-color:var(--mavi);box-shadow:0 0 0 1px var(--mavi)}
+input[aria-invalid=true]{background:var(--sari)}
+::placeholder{color:#66716c;opacity:1;font-weight:400}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+input[type=number]::-webkit-inner-spin-button{display:none}
+details{margin-top:1.4rem;border-top:2px solid var(--ince)}
+details+details{margin-top:0}
+summary{cursor:pointer;padding:.75rem 0;font-weight:700;color:var(--baski)}
+
+/* the action of the screen, always in the same place under the thumb */
+.altlik{position:sticky;bottom:var(--nav);z-index:2;display:flex;flex-wrap:wrap;align-items:stretch;gap:.6rem;background:var(--kagit);border-top:2px solid var(--baski);margin:auto calc(var(--yan)*-1) 0;padding:.75rem var(--yan)}
+section>:nth-last-child(2):not([hidden]){margin-bottom:1.4rem}
+.altlik p{flex:1 0 100%;font-weight:700;line-height:1.4}
+.altlik p:empty{display:none}
+.altlik>button,.altlik>.dosya{flex:1 1 0;padding-inline:.6rem}
+.altlik>.dosya{padding:0}
+.altlik .dosya b{padding-inline:.6rem}
+/* before the list or the key is there, uploading leads; after that, moving on does */
+#sinif.hazir .dosya b,#cevap.hazir .dosya b,#okuAlt .dosya b{background:transparent;color:var(--baski);border-color:var(--cizgi)}
+#sinif:not(.hazir) .kurulum:not(:disabled),#cevap:not(.hazir) .kurulum:not(:disabled){background:transparent;color:var(--baski);border-color:var(--cizgi)}
+.mesgul .altlik .dosya b{background:#e3e7e5!important;border-color:#e3e7e5!important;color:#5b6561!important}
+
+.durum{font-weight:700;margin-top:1rem}
+.durum:empty{display:none}
+.durum .ikincil{margin-top:.8rem}
+/* waiting: five bubbles filled one after another */
+.bekle{display:flex;gap:.35rem;margin-top:.6rem}
+.bekle i{width:1.1rem;height:1.1rem;border:2px solid var(--baski);border-radius:50%;animation:dol 1.5s steps(1) infinite}
+.bekle i:nth-child(2){animation-delay:.25s}.bekle i:nth-child(3){animation-delay:.5s}.bekle i:nth-child(4){animation-delay:.75s}.bekle i:nth-child(5){animation-delay:1s}
+@keyframes dol{0%{background:var(--kursun);border-color:var(--kursun)}50%{background:none;border-color:var(--baski)}}
+
+/* a printed line: timing mark on the left, every other line tinted */
+#sinavListe,.kagit-liste,.yol,#listeGoster,.okunmayan{list-style:none;padding:0}
+#sinavListe li,.kagit-liste li,.yol li{position:relative;padding-left:1.15rem}
+#sinavListe li::before,.kagit-liste li::before,.yol li::before,.soru::before{content:"";position:absolute;left:0;top:1.45rem;width:.62rem;height:.3rem;background:var(--kursun)}
+#sinavListe li:nth-child(odd),.kagit-liste li:nth-child(odd),.yol li:nth-child(odd),#listeGoster li:nth-child(odd){background:var(--ton)}
+
+/* ---------- the exams on this device */
+.yol{margin-top:1rem;max-width:34rem;font-size:1.15rem}
+.yol li{padding-block:.95rem;padding-right:.6rem}
+#sinavListe{margin-top:.8rem}
+#sinavListe li{display:flex;align-items:flex-start}
+.ac{all:unset;box-sizing:border-box;flex:1;min-width:0;cursor:pointer;padding:.85rem 0}
+.ac b{display:block;font:700 1.25rem/1.3 Ufuk,sans-serif;overflow-wrap:anywhere}
+.ac small{display:block;font-size:.95rem;color:var(--soluk)}
+.ac mark{display:inline-block;margin-top:.35rem;font-size:.95rem}
+.ac:focus-visible{outline:3px solid var(--mavi);outline-offset:-2px}
+.cop{background:none;border:0;color:var(--soluk);padding:0;width:3rem;min-height:3rem;margin-top:.4rem;display:grid;place-items:center}
+
+/* ---------- 1 exam */
+.baslik{display:block}
+.baslik input{display:block;width:100%;border:0;border-bottom:2px solid var(--baski);border-radius:0;padding:.1rem 0 .3rem;font:700 clamp(1.5rem,1.1rem + 1.8vw,2.1rem)/1.25 Ufuk,sans-serif}
+.baslik input::placeholder{font:400 1.25rem/1.9 Atkinson,sans-serif}
+.baslik input:focus{box-shadow:0 2px 0 var(--mavi)}
+.ayarlar{display:flex;flex-wrap:wrap;gap:1.1rem 2.4rem;margin-top:1.4rem}
+.ayar>:first-child{display:block;margin-bottom:.2rem}
+.sayac{display:flex;gap:.4rem}
+.sayac button{display:grid;place-items:center;padding:0;width:3rem}
+.sayac input{width:4rem;text-align:center;font-weight:700;font-size:1.25rem}
+.kutu-yan{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.2rem;align-items:start}
+.kutu-yan .dugmeler{display:grid;justify-items:stretch;max-width:17rem}
+#olcu b{display:block;font:700 1.3rem/1.3 Ufuk,sans-serif}
+.a4{position:relative;width:8.6rem;aspect-ratio:210/297;border:2px solid var(--kursun);
+ background:linear-gradient(var(--kursun) 0 0) 50% 50%/1.5px 90% no-repeat,
+  repeating-linear-gradient(transparent 0 .32rem,#ccd4d0 .32rem .44rem) 12% 50%/36% 88% no-repeat,
+  repeating-linear-gradient(transparent 0 .32rem,#ccd4d0 .32rem .44rem) 88% 10%/36% 40% no-repeat}
+#a4kutu{position:absolute;right:4%;bottom:4%;height:auto;background:#fff}
+#onizleme{display:block;width:100%;max-width:22rem;height:auto}
+.ipucu{padding-left:1.2rem;max-width:36em;margin-top:1.4rem}
+.ipucu li+li{margin-top:.35rem}
+.ipucu li::marker{color:var(--baski)}
+
+/* ---------- 2 class */
+.satir-bas{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem;margin:1.2rem 0 .8rem}
+#listeDurum{font-weight:700;font-size:1.15rem}
+#listeGoster{columns:20rem;column-gap:2rem}
+#listeGoster li{display:flex;gap:.9rem;padding:.45rem .6rem;break-inside:avoid}
+#listeGoster b{min-width:5.2rem;font-variant-numeric:tabular-nums}
+#liste{display:block;width:100%;margin-top:.25rem;resize:vertical;line-height:1.7}
+
+/* ---------- 3 answer key. One line: timing mark, number, bubbles, points */
+.anahtar-bas{display:flex;justify-content:space-between;margin-top:1.4rem;padding:0 .45rem .3rem 3.05rem;border-bottom:2px solid var(--baski);color:var(--baski);font-weight:700;font-size:.95rem}
+#anahtar{columns:21rem;column-gap:2rem}
+.soru{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:0 .35rem;padding:.12rem .4rem .12rem .95rem;break-inside:avoid}
+.soru:nth-child(odd){background:var(--ton)}
+.soru.bak{background:var(--sari)}
+.sno{flex:0 0 1.5rem;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+/* the printed bubble is 38 px, the label around it 44, so a thumb does not miss */
+.siklar{display:flex}
+.siklar label{position:relative;padding:.2rem .18rem;font-size:1rem}
+.siklar input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;min-height:0;padding:0;cursor:pointer}
+.siklar span{position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden;width:2.4rem;height:2.4rem;border:2px solid var(--baski);border-radius:50%;background:var(--kagit);color:var(--baski);font-weight:700;line-height:1;transition:color .12s,border-color .12s}
+.siklar span::before{content:"";position:absolute;inset:-2px;z-index:-1;border-radius:50%;background:radial-gradient(circle at 38% 32%,#454a55,#23262d 62%);transform:scale(0);transition:transform .18s var(--cik)}
+.siklar input:checked+span{color:#fff;border-color:var(--kursun)}
+.siklar input:checked+span::before{transform:scale(1)}
+.siklar input:focus-visible+span{outline:3px solid var(--mavi);outline-offset:2px}
+.siklar .bos span{width:auto;padding:0 .7rem;border-radius:2rem;font-weight:400}
+.siklar .bos span::before{border-radius:2rem}
+.puan{width:3.6rem;margin-left:auto;padding:.3rem .5rem;min-height:2.75rem;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.not{flex:0 0 100%;padding:0 0 .5rem 1.85rem;font-size:.95rem}
+.not:empty{display:none}
+.not canvas{display:block;width:min(100%,17rem);height:auto;margin-top:.2rem}
+.yazarak input{display:block;width:100%;margin-top:.25rem;letter-spacing:.22em;font-weight:700}
+#yapistirSay{float:right;font-weight:700;color:var(--kursun)}
+#cevapResim{display:block;width:100%;max-width:24rem;height:auto}
+
+/* ---------- 4 read: before the first sheet the whole screen is the box, corner squares and all */
+.birak{--k:linear-gradient(var(--kursun) 0 0) no-repeat;flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:.7rem;text-align:center;margin-top:.8rem;min-height:20rem;padding:3.6rem 1.4rem 4rem;cursor:pointer;font-size:1.05rem;
+ background:var(--k) .8rem .8rem/1.6rem 1.6rem,var(--k) calc(100% - .8rem) .8rem/1.6rem 1.6rem,var(--k) .8rem calc(100% - .8rem)/1.6rem 1.6rem,var(--k) calc(100% - .8rem) calc(100% - .8rem)/1.6rem 1.6rem,var(--k) 50% 1.1rem/4.4rem .85rem,var(--ton)}
+.ustunde .birak,.ustunde .altlik{background-color:var(--sari)}
+.birak b{margin-top:.6rem;padding:1.05rem 1.5rem}
+.birak span{max-width:24em;text-wrap:balance}
+@media(hover:none){.fareli{display:none}}
+.kagit-liste{margin:1rem 0 1.4rem}
+.kagit-liste li::before{top:1.35rem}
+.kagit-liste button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 .8rem;width:100%;padding:.75rem .6rem .75rem 0}
+.kagit-liste button:focus-visible{outline:3px solid var(--mavi);outline-offset:-2px}
+.kim b,.kim small{display:block}
+.kim b{font-size:1.1rem;line-height:1.35}
+.kim small{color:var(--soluk);font-variant-numeric:tabular-nums}
+.kim canvas{display:block;width:100%;max-width:15rem;height:auto;margin:.3rem 0}
+.not-puan{font:700 1.5rem/1.15 Ufuk,sans-serif}
+.kagit-liste mark{grid-column:1/-1;justify-self:start;margin-top:.35rem;font-size:.95rem}
+.okunmayan{display:grid;gap:1rem;margin-top:.8rem}
+.okunmayan li{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:.2rem .9rem;align-items:start}
+.okunmayan li>*{grid-column:2}
+.okunmayan img{grid-column:1;grid-row:1/3;width:100%;height:auto}
+.okunmayan b{display:block;overflow-wrap:anywhere}
+.okunmayan button{justify-self:start;margin-top:.4rem}
+
+/* ---------- 5 results */
+#ozetBak{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.3rem}
+#ozetBak:empty{display:none}
+.bos-durum{display:grid;justify-items:start;gap:.8rem;margin-top:1rem}
+.bos-durum img{border-radius:.25rem}
+table{border-collapse:collapse;width:100%;margin-top:1.2rem;font-variant-numeric:tabular-nums}
+th{font-weight:700;font-size:.95rem;color:var(--baski);border-bottom:2px solid var(--baski);padding:.3rem .5rem;text-align:right}
+td{padding:.75rem .5rem;text-align:right;vertical-align:top}
+tbody tr:nth-child(odd){background:var(--ton)}
+.acilir{cursor:pointer}
+th.no,td.no{width:4rem;text-align:left}
+td.no{font-weight:700}
+th.isim,td.isim{text-align:left}
+.isim canvas{display:block;width:100%;max-width:12rem;height:auto}
+.isim button{all:unset;cursor:pointer;font-weight:700;text-decoration:underline;text-decoration-color:var(--cizgi);text-decoration-thickness:2px;text-underline-offset:.22em}
+.isim button:focus-visible{outline:3px solid var(--mavi);outline-offset:2px}
+.isim mark{display:inline-block;margin-top:.4rem;font-size:.95rem}
+tr.yok td{color:var(--soluk);padding-block:.5rem}
+.sayilar{display:none;font-size:.95rem;color:var(--soluk)}
+.serit{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:.45rem}
+.serit span{display:flex;gap:3px}
+.serit i{flex:none;width:.66rem;height:.66rem;border-radius:50%;border:1.5px solid #6d7873}
+.serit i.d{background:var(--kursun);border-color:var(--kursun)}
+.serit i.y{border:0;border-radius:0;background:linear-gradient(45deg,transparent 41%,var(--kalem) 41% 59%,transparent 59%),linear-gradient(-45deg,transparent 41%,var(--kalem) 41% 59%,transparent 59%)}
+.durum .serit{gap:6px}
+.durum .serit i{width:.95rem;height:.95rem}
+.serit i.simdi{border-width:4px;border-color:var(--kursun)}
+.aciklama{align-items:center;column-gap:4px;color:var(--soluk);font-size:.95rem;margin-top:.8rem}
+.aciklama i:not(:first-child){margin-left:.7rem}
+#kagitSil{margin-top:1.4rem}
+
+/* ---------- one sheet up close */
+dialog{--yan:1rem;--nav:0rem;scroll-padding:4.5rem 0 7rem;width:min(100%,64rem);max-width:100%;max-height:100dvh;margin:auto;color-scheme:light;background:var(--kagit);color:var(--kursun);border:0;border-radius:.25rem;padding:0 var(--yan);overflow-x:hidden}
+dialog::backdrop{background:rgb(11 15 24/.85)}
+.ust{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:1rem;background:var(--kagit);padding:.8rem 0}
+.ust h2{margin:0;font-size:1.45rem;overflow-wrap:anywhere}
+.incele-yan{display:grid;gap:1.4rem;padding-bottom:1.4rem}
+.incele-yan>*{min-width:0}
+.incele-yan h3{margin-top:1.3rem}
+.numara input{display:block;width:12rem;margin-top:.2rem;font-weight:700;font-size:1.3rem;letter-spacing:.12em}
+#noAd{margin-top:.4rem}
+#noAd:empty{display:none}
+#buyuk{display:block;width:100%;height:auto;touch-action:manipulation;cursor:pointer}
+.resim .acik{margin-top:.5rem;font-size:.95rem;overflow-wrap:anywhere}
+.hepsi-kap details{margin-top:0}
+.hepsi-kap .tehlike{margin-top:.8rem}
+/* the student's own row: each choice lies on its printed bubble */
+.kesit{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;padding:.8rem 0 1.1rem;border-top:2px solid var(--ince)}
+.alan{position:relative;flex:0 0 100%}
+.alan canvas{display:block;width:100%;height:auto}
+.alan label{position:absolute;top:0;bottom:0;font-size:0}
+.kesit label.bos{position:relative}
+.kesit input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;padding:0;min-height:0;cursor:pointer}
+.alan span{position:absolute;inset:4% 0;border-radius:50%;border:4px solid transparent}
+.alan input:checked+span{border-color:var(--mavi)}
+.kesit input:focus-visible+span{outline:3px solid var(--mavi);outline-offset:2px}
+.kesit .bos span{display:grid;place-items:center;min-height:2.75rem;padding:0 1.2rem;border:2px solid var(--baski);border-radius:2rem;color:var(--baski);font-weight:700;font-size:1rem}
+.kesit .bos input:checked+span{background:var(--kursun);border-color:var(--kursun);color:#fff}
+
+/* motion answers an action: the sheet comes up, the next one follows from the side of the pile */
+@keyframes gel{from{opacity:0;transform:translateY(28px)}}
+@keyframes sirada{from{opacity:0;transform:translateX(36px)}}
+dialog[open]{animation:gel .26s var(--cik)}
+.geldi{animation:sirada .24s var(--cik)}
+
+@media(hover:hover){
+ nav button:hover:not(:disabled,[aria-current]){background:#1a2438}
+ button:not(:disabled):hover,.dosya:hover b,.birak:hover b{background:#000;border-color:#000}
+ .ikincil:not(:disabled):hover,#sinif.hazir .dosya:hover b,#cevap.hazir .dosya:hover b,#okuAlt .dosya:hover b,#sinif:not(.hazir) .kurulum:not(:disabled):hover,#cevap:not(.hazir) .kurulum:not(:disabled):hover{background:var(--ton);border-color:var(--baski)}
+ .bak-dugme:not(:disabled):hover{background:#f2b322;border-color:#f2b322}
+ #eve:not(:disabled):hover,.tehlike:not(:disabled):hover{background:none;border-color:transparent;text-decoration-thickness:2px}
+ .cop:not(:disabled):hover{background:none;color:var(--kalem)}
+ .ac:not(:disabled):hover,.kagit-liste button:not(:disabled):hover,.isim button:not(:disabled):hover{background:none}
+ .ac:hover b,.kagit-liste button:hover .kim b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+ .acilir:hover .isim button{text-decoration-color:var(--kursun)}
+ .siklar label:hover input:not(:checked)+span{background:var(--ton)}
+}
+
+/* ---------- phone: steps and actions under the thumb, the current step hangs from the paper */
+@media(max-width:679px),(max-height:480px){
+ :root{--nav:calc(4.1rem + env(safe-area-inset-bottom))}
+ body{display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+ header{display:flex;align-items:center;gap:.8rem;min-height:3.6rem;padding:.4rem var(--yan)}
+ #marka i{width:1.75rem;height:1.75rem;font-size:.95rem}
+ .gizlilik{font-size:.85rem;line-height:1.3}
+ body:not(.evde) :is(#marka,.gizlilik),.ev{display:none}
+ body:not(.evde) h1{position:absolute}
+ #eve{margin-left:-.4rem}
+ #eve span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #eve{width:2.75rem;justify-content:center}
+ #hangi{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .evde{--nav:env(safe-area-inset-bottom)}
+ nav{position:fixed;inset:auto 0 0;z-index:5;display:grid;grid-template-columns:repeat(5,1fr);height:var(--nav);padding:0 max(.3rem,env(safe-area-inset-right)) calc(.4rem + env(safe-area-inset-bottom)) max(.3rem,env(safe-area-inset-left));background:var(--masa)}
+ nav button{display:grid;align-content:center;text-align:center;border-radius:0 0 .5rem .5rem;font-size:1rem}
+ nav small{font-size:.8rem;white-space:nowrap}
+ main{flex:1;display:flex;flex-direction:column;padding:1.2rem var(--yan) var(--nav)}
+ main>section{flex:1}
+ .satir-bas .ikincil{width:100%}
+ .orta{display:none}
+ th,td{padding-inline:.35rem}
+ th.no,td.no{width:1%}
+ .sayilar{display:block}
+ .aciklama{display:none}
+ dialog{border-radius:0;width:100%;height:100dvh;padding-top:env(safe-area-inset-top)}
+ dialog[open]{display:flex;flex-direction:column}
+ .incele-yan{flex:1 0 auto;align-content:start}
+ dialog .altlik{padding-bottom:calc(.75rem + env(safe-area-inset-bottom))}
+}
+@media(min-width:680px) and (min-height:481px){
+ body{display:grid;grid-template-columns:12.6rem minmax(0,1fr);max-width:84rem;margin:0 auto;padding-right:1rem}
+ .yan{position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;padding:1.6rem 0 1.4rem 1rem;overflow:auto}
+ header{display:grid;gap:.9rem;padding-right:1rem}
+ #eve{justify-self:start;margin-left:-.4rem;margin-bottom:-.6rem}
+ .gizlilik{order:9}
+ nav{display:grid;gap:.15rem;margin:1.6rem 0 auto}
+ nav button{padding:.65rem .9rem;border-radius:.25rem 0 0 .25rem}
+ nav small{font-size:.9rem}
+ .evde .ev{margin-top:auto}
+ main{--yan:clamp(1.3rem,3.5vw,3rem);display:flex;flex-direction:column;min-height:calc(100dvh - 2rem);margin:1rem 0;padding:2rem var(--yan) 0;border-radius:.25rem}
+ main>section{flex:1}
+ .altlik{align-items:center;justify-content:flex-end}
+ .altlik p{flex:1 1 12rem}
+ .altlik>button,.altlik>.dosya{flex:0 0 auto}
+ .altlik>button,.altlik .dosya b{padding-inline:1.4rem}
+ .birak{justify-content:center}
+ .kutu-yan{gap:2rem}
+ .a4{width:11rem}
+ .kagit-liste{max-width:46rem}
+ dialog{--yan:1.6rem}
+}
+@media(min-width:760px){
+ .incele-yan{grid-template-columns:1fr 1.1fr;gap:1rem 2rem}
+ .isler{grid-column:1;grid-row:1}
+ .hepsi-kap{grid-column:1;grid-row:2}
+ .resim{grid-column:2;grid-row:1/3}
+}
+@media(max-width:359px){
+ .soru{gap:0 .15rem}
+ .siklar label{padding-inline:0}
+ .siklar span{width:2.25rem;height:2.25rem}
+ .puan{width:3rem}
+}
+@media(prefers-reduced-motion:reduce){*,*::before{transition:none!important;animation:none!important}}
+
+/* ---------- print */
+#baski{display:none}
+@media print{
+ @page{size:A4;margin:14mm}
+ html,body{background:#fff;color:#000;max-width:none;padding:0;display:block;min-height:0}
+ body>*:not(#baski){display:none!important}
+ #baski{display:block;font:11pt/1.3 Arial,sans-serif;color:#000}
+ #baski h1{font:700 15pt Arial,sans-serif;margin-bottom:3mm}
+ #baski p{margin-bottom:4mm}
+ #baski table{font-size:11pt;margin:0}
+ #baski tr{background:none;break-inside:avoid}
+ #baski th,#baski td{border:.3mm solid #000;padding:0 2mm;height:9mm;color:#000;text-align:left;vertical-align:middle;font-size:11pt}
+ #baski .dar{width:14mm;text-align:center}
+ #baski .imza{width:45mm}
+ #baski img{display:block}
+}

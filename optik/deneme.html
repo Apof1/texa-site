@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Optik okuyucu denemesi</title>
+<body style="font:15px/1.5 system-ui;background:#0b0f18;color:#f2f4f7;padding:1rem">
+<h1>Optik okuyucu denemesi</h1>
+<p>Sahte sınav kâğıtları çizilir, fotoğraf gibi bozulur ve geri okunur. Gerçek veri yok.</p>
+<pre id="cikti"></pre>
+<div id="resim"></div>
+<script src="sablon.js"></script>
+<script src="okuyucu.js"></script>
+<script src="deneme.js"></script>
+<script>
+  window.SONUC = Optik.denemeCalistir((satir, cv) => {
+    document.getElementById("cikti").textContent += satir + "\n";
+    if (cv && satir.startsWith("KALDI")) { cv.style.width = "320px"; document.getElementById("resim").append(cv); }
+  });
+</script>
