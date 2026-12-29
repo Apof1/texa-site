@@ -91,6 +91,7 @@ ul{list-style:none;padding:0}
 .akim{position:absolute;z-index:-1;top:50svh;bottom:calc(-1*var(--son));left:50%;width:100vw;translate:-50%;pointer-events:none}
 .akim div{position:sticky;top:0;height:100vh;overflow:hidden}
 .akim i{position:absolute;top:-44rem;height:44rem;width:2px;left:var(--x);background:linear-gradient(transparent 55%,var(--c) 99%,transparent);animation:ak var(--s) linear infinite}
+@keyframes belir{from{opacity:0;transform:translateY(-.4rem)}}
 @keyframes ak{to{transform:translateY(calc(100vh + 44rem))}}
 .grup{margin-bottom:clamp(3.2rem,8vw,6.5rem)}
 .grup{--r:#5cc8ff}.grup.kahve{--r:#ff9a52}.grup.mor{--r:#f07ab0}.grup.sari{--r:var(--sari)}
@@ -200,6 +201,9 @@ ul{list-style:none;padding:0}
 
 @media(max-width:760px){
  :root{--son:10rem}
+ /* opening a card: no height tween on phones, it lays the whole page out every frame */
+ .proje::details-content{transition:none}.proje[open] .ic{animation:belir .22s ease-out}
+
  .grup h2::after{animation:none;background:linear-gradient(90deg,var(--r),transparent)}
  #bar{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgb(15 21 33/.96)}
  .govde::before{background-size:auto,auto,auto,auto,auto,560px auto}

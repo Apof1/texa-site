@@ -28,7 +28,7 @@ G=[
 ])]
 ILERI={'track':'','door':'-1.6s','rocket':'','vision':'-1.8s'}
 def resim(f):
-    if f is None: return '<img src="img/paylasim.jpg" alt="" width="1200" height="630" loading="lazy">'
+    if f is None: return '<img src="img/paylasim-k.webp" alt="" width="420" height="221" loading="lazy" decoding="async">'
     b,c=f(k.D); b=b.replace('id="v"','id="kv"').replace('url(#v)','url(#kv)')
     d=ILERI.get(f.__name__); bas=f'svg *{{animation-delay:{d}!important}}' if d else ''
     s=f':host{{display:block}}svg{{display:block;width:100%;height:100%;overflow:hidden}}{c}{bas}:host(:not([oyna])) *{{animation-play-state:paused!important}}@media(prefers-reduced-motion:reduce){{*{{animation-play-state:paused!important}}}}'
@@ -37,7 +37,7 @@ def satir(p,renk):
     id,ad,kisa,par,arac,bag,f=p
     dis=lambda u:' target="_blank" rel="noopener"' if u.startswith('http') else ''
     bg=''.join(f'<a href="{u}"{dis(u)}>{e(t,False)}</a>' for t,u in bag)
-    genis='<a class="genis" href="ucus/" tabindex="-1" aria-hidden="true"><img src="img/paylasim.jpg" alt="" width="1200" height="630" loading="lazy"></a>' if f is None else ''
+    genis='<a class="genis" href="ucus/" tabindex="-1" aria-hidden="true"><img src="img/paylasim.webp" alt="" width="960" height="504" loading="lazy" decoding="async"></a>' if f is None else ''
     return f'''<details class="proje {renk}" name="proje" id="{id}">
 <summary><span class="resim{" foto" if f is None else ""}">{resim(f)}</span><span class="ad"><h3>{e(ad,False)}</h3><span class="kisa">{e(kisa,False)}</span></span><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></summary>
 <div class="ic">{genis}{"".join(f"<p>{e(x,False)}</p>" for x in par)}<ul class="arac">{"".join(f"<li>{e(x,False)}</li>" for x in arac)}</ul>{f'<p class="bag">{bg}</p>' if bg else ""}</div>

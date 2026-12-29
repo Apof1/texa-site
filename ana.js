@@ -62,7 +62,7 @@ function kurGl(){gl=tuv.getContext('webgl',{alpha:false,antialias:false,powerPre
  const an=gl.getExtension('EXT_texture_filter_anisotropic');gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
  [['kart',kart()],['sehir',sehir()],['bulut',bulut()]].forEach(([n,c],i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);if(i===1)gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);if(an&&!i)gl.texParameterf(gl.TEXTURE_2D,an.TEXTURE_MAX_ANISOTROPY_EXT,4);gl.uniform1i(U[n],i)})}
 let W=1,H=1,cy=1,O=1;const isik={x:0,y:0,g:0,s:0};
-const boyut=()=>{W=gos.clientWidth;H=gos.clientHeight;cy=don.offsetTop;O=1/(Math.min(devicePixelRatio||1,1.5)*kal);tuv.width=Math.round(W/O);tuv.height=Math.round(H/O);gl?.viewport(0,0,tuv.width,tuv.height)};
+const boyut=()=>{W=gos.clientWidth;H=gos.clientHeight;cy=don.offsetTop;O=1/(Math.min(devicePixelRatio||1,W<=760?1.25:1.5)*kal);tuv.width=Math.round(W/O);tuv.height=Math.round(H/O);gl?.viewport(0,0,tuv.width,tuv.height)};
 const Y={x:0,v:0,h:0},E={x:0,v:0,h:0};let p=0,tut=false,fare=[0,0],kaydir=0,sonY=scrollY,goz=true,son=0,ra=0,t=0,yol=0;
 const hedef=()=>kis(0,1,scrollY/Math.max(1,ufuk.offsetHeight-innerHeight));
 const yaylan=(s,k,c,dt)=>{s.v+=((s.h-s.x)*k-s.v*c)*dt;s.x+=s.v*dt};
@@ -90,8 +90,8 @@ function kare(z){ra=0;const dt=Math.min((z-son)/1000||.016,.034);son=z;t+=dt;
  for(let i=0;i<2;i++){yaylan(Y,120,tut?22:12,dt/2);yaylan(E,110,tut?21:13,dt/2)}
  ciz();if(goz||tut||Math.abs(Y.x-Y.h)+Math.abs(Y.v)+Math.abs(kaydir)>.05)uyan()}
 const uyan=()=>{if(!ra&&!sakin&&!document.hidden)ra=requestAnimationFrame(kare)};
-p=sakin?0:hedef();try{kurGl()}catch(e){console.error(e);gl=null}boyut();new ResizeObserver(()=>{boyut();ciz()}).observe(gos);
-document.fonts.load('700 44px Ufuk').then(()=>{if(!gl)return;gl.activeTexture(gl.TEXTURE0);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,kart());gl.generateMipmap(gl.TEXTURE_2D);ciz()});
+p=sakin?0:hedef();boyut();new ResizeObserver(()=>{boyut();ciz()}).observe(gos);
+Promise.race([document.fonts.load('700 44px Ufuk'),new Promise(r=>setTimeout(r,1500))]).catch(()=>{}).then(()=>requestAnimationFrame(()=>setTimeout(()=>{try{kurGl()}catch(e){console.error(e);gl=null}boyut();ciz()})));
 if(!sakin){
  if(p<.02){Y.x=-22;E.x=40}
  new IntersectionObserver(e=>{goz=e[0].isIntersecting;son=performance.now();uyan()}).observe(ufuk);
