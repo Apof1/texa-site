@@ -95,7 +95,7 @@ def sayfa(dil):
     else: pr,rz=projeler,rozet
     s=open(os.path.join(B,'sablon.html'),encoding='utf8').read().replace('{{PROJELER}}',pr).replace('{{ROZET}}',rz)
     d_='';s=s.replace('<meta charset="utf-8">','<meta charset="utf-8">\n<script>'+("/^tr/i.test(navigator.language)&&location.replace('../'+location.hash)" if dil=='en' else "/^tr/i.test(navigator.language)||location.replace('en/'+location.hash)")+'</script>',1);s=s.replace('{{DIL2}}',d_.replace('class="dil"','class="dil ilk"'))
-    s=s.replace('{{DIL}}','<a class="dil" href="../" lang="tr" aria-label="Türkçe"><svg viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#E30A17"/><circle cx="21" cy="20" r="10" fill="#fff"/><circle cx="23.5" cy="20" r="8" fill="#E30A17"/><polygon fill="#fff" points="25.50,20.00 28.96,18.88 28.95,15.24 31.09,18.19 34.55,17.06 32.40,20.00 34.55,22.94 31.09,21.81 28.95,24.76 28.96,21.12"/></svg></a>' if dil=='en' else '<a class="dil" href="en/" lang="en" aria-label="English"><svg viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="13"/><path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="7"/></svg></a>')
+    s=s.replace('{{DIL}}','')
     s=s.replace('</title>','</title>\n<link rel="alternate" hreflang="tr" href="https://texa.anlayana.com/">\n<link rel="alternate" hreflang="en" href="https://texa.anlayana.com/en/">',1)
     for f in('ana.css','ana.js'): s=s.replace(f'"{f}"',f'"{f}?v={hashlib.sha1(open(os.path.join(B,"..",f),"rb").read()).hexdigest()[:8]}"')
     if dil=='en':
