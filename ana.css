@@ -31,11 +31,10 @@ ul{list-style:none;padding:0}
 #ibre{--g:min(34rem,84vw);position:absolute;left:50%;top:calc(max(1.2rem,env(safe-area-inset-top)) + var(--g)*.09);width:calc(var(--g)*.0533);margin-left:calc(var(--g)*-.0267);transform-origin:50% calc(var(--g)*1.19);will-change:transform;pointer-events:none}
 .kaydir{position:absolute;left:50%;top:calc(100svh - 3.2rem);width:1.5rem;translate:-50%;fill:none;stroke:var(--sari);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 @media(prefers-reduced-motion:no-preference){
- #ufuk h1 span{clip-path:inset(-.4em -1em 0)}#ufuk h1 .a{clip-path:inset(0 -1em -.4em)}
- #ufuk h1 i{animation:dogus .85s var(--ara) calc(.12s + var(--n)*55ms) backwards}#ufuk h1 .a i{--d:-115%}
+ #ufuk h1 i{animation:netles .95s var(--ara) calc(.15s + var(--n)*80ms) backwards}#ufuk h1 .a i{animation-delay:calc(.55s + var(--n)*80ms)}
  .kaydir path{animation:in 1.5s ease-in-out infinite}
 }
-@keyframes dogus{from{transform:translateY(var(--d,115%))}}
+@keyframes netles{from{filter:blur(.3em);opacity:0;transform:scale(1.2)}}
 @keyframes in{50%{transform:translateY(5px)}}
 
 /* the mouse powers the board: traces behind the cards light up around it */
@@ -50,7 +49,7 @@ ul{list-style:none;padding:0}
 .kuyruk i{position:absolute;width:22px;height:22px;margin:-11px;border-radius:50%;background:radial-gradient(closest-side,#fff,rgb(var(--f)) 38%,transparent);will-change:transform}
 
 /* surprises */
-#ufuk h1 i{transition:color .3s}#ufuk h1 i.yandi{color:var(--sari)}
+#ufuk h1 i{transition:color .12s .3s}#ufuk h1 i.yandi{color:var(--sari)}
 #surpriz{position:fixed;inset:0;z-index:7;width:100%;height:100%;pointer-events:none}
 #not{position:fixed;z-index:8;left:50%;top:calc(5.2rem + env(safe-area-inset-top));translate:-50%;width:max-content;max-width:min(30rem,100vw - 2rem);padding:.8em 1.2em;border-radius:1.2rem;background:#fff;color:#11161d;text-align:center;line-height:1.4;box-shadow:0 .6rem 2rem rgb(0 0 0/.35);opacity:0;transform:translateY(-1.5rem);visibility:hidden;transition:opacity .25s,transform .35s var(--ara),visibility 0s .35s;pointer-events:none}
 #not.var{opacity:1;transform:none;visibility:visible;transition:opacity .25s,transform .35s var(--ara)}
