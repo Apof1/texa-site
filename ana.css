@@ -253,3 +253,12 @@ summary:focus-visible h3{text-decoration:underline 3px var(--sari);text-underlin
 main{--ic:max(clamp(1.1rem,4vw,3.2rem),env(safe-area-inset-left),env(safe-area-inset-right))}.govde,#iletisim .ust,.taban{padding-inline:var(--ic)}.govde{--yan:var(--ic)}
 /* no WebGL: no land for them to stand on */
 html:not(.lidar) :is(#yak,#piksel){display:none}html:not(.lidar) .toprak{height:6rem}
+
+/* loader: a ridge of dots that a light runs along. only between the engine's start and the land's arrival,
+   so without scripts, without WebGL or after a failed map it is never left on screen */
+.yukle{position:absolute;left:50%;top:44svh;translate:-50%;visibility:hidden;opacity:0;pointer-events:none;text-align:center;color:#c3cbe0;font-size:1rem;transition:opacity .35s,visibility .35s}
+.lidar:not(.hazir) .yukle{visibility:visible;opacity:1}
+.lidar:not(.hazir) .kaydir{visibility:hidden}
+.yukle p{display:flex;align-items:flex-end;gap:.34rem;height:3.6rem;margin:0 0 .9rem}
+.yukle i{width:.26rem;height:.26rem;flex:none;border-radius:50%;background:var(--sari);translate:0 calc(var(--y)*-1rem);opacity:.75;animation:tara 1.5s calc(var(--n)*45ms - 1.5s) linear infinite}
+@keyframes tara{0%,55%,100%{opacity:.22;transform:none}12%{opacity:1;transform:translateY(-.22rem) scale(1.45)}}

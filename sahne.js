@@ -165,7 +165,7 @@ let hz0=0;function kare(z){ra=0;if(L.kayip)return;rp+=(kis(4,20,z-hz0)-rp)*.1;hz
 const uyan=()=>{if(!ra&&!sakin&&!document.hidden)ra=requestAnimationFrame(kare)};
 /* ---- start and pointer */
 const basla=async()=>{const q=new URLSearchParams(location.search).get('yer'),e=(()=>{try{return localStorage.yer}catch{}})();yer=e;const k=Object.hasOwn(YERLER,q)?q:baska();yer='';c.yeniAd?.(k);boyut();ciz(0);
- try{await Promise.all([nabiz(),document.fonts.load('700 100px UfukAd'),document.fonts.load('700 100px Ufuk')]);M=maske();const r=await iste(k);yeniM=false;await L.yukle(r,true);otur(k,r);L.degis()}catch(e){console.error(e);kok.classList.remove('lidar');return}
+ try{await Promise.all([nabiz(),document.fonts.load('700 100px UfukAd'),document.fonts.load('700 100px Ufuk')]);M=maske();const r=await iste(k);yeniM=false;await L.yukle(r,true);otur(k,r);L.degis();kok.classList.add('hazir')}catch(e){console.error(e);kok.classList.remove('lidar');return}
  if(sakin){L.ge=1;med.gel=0}gordu(k);let bz=0,ilkO=true;new ResizeObserver(()=>{if(ilkO){ilkO=false;if(innerWidth===W&&H===(c.gos.clientHeight||innerHeight))return}if(innerWidth===W&&Math.abs(innerHeight-H)<130&&L.tel)return;boyut();clearTimeout(bz);bz=setTimeout(yenile,220)}).observe(c.gos);
  if(sakin){ciz(0);let n=0;addEventListener('scroll',()=>{cancelAnimationFrame(n);n=requestAnimationFrame(()=>ciz(0))},{passive:true});return}
  document.addEventListener('visibilitychange',()=>{son=MS=performance.now();kd=[];uyan()});son=MS=performance.now();uyan()};
