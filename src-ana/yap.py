@@ -31,7 +31,7 @@ def resim(f):
     if f is None: return '<img src="img/paylasim-k.webp" alt="" width="420" height="221" loading="lazy" decoding="async">'
     b,c=f(k.D); b=b.replace('id="v"','id="kv"').replace('url(#v)','url(#kv)')
     d=ILERI.get(f.__name__); bas=f'svg *{{animation-delay:{d}!important}}' if d else ''
-    s=f':host{{display:block}}svg{{display:block;width:100%;height:100%;overflow:hidden}}{c}{bas}:host(:not([oyna])) *{{animation-play-state:paused!important}}@media(prefers-reduced-motion:reduce){{*{{animation-play-state:paused!important}}}}'
+    s=f':host{{display:block}}svg{{display:block;width:100%;height:100%;overflow:hidden}}{c}{bas}:host(:not([oyna])) *{{animation-play-state:paused!important}}:host([dur]) *{{animation:none!important}}[width="164"][height="136"]{{rx:28px;fill:color-mix(in srgb,var(--r) 5%,transparent)}}@media(prefers-reduced-motion:reduce){{*{{animation-play-state:paused!important}}}}'
     return f'<div class="cizim"><template shadowrootmode="open"><style>{s}</style><svg viewBox="0 0 180 180" aria-hidden="true">{b}</svg></template></div>'
 def satir(p,renk):
     id,ad,kisa,par,arac,bag,f=p
@@ -97,7 +97,7 @@ def sayfa(dil):
     s=s.replace('{{DIL2}}','')
     s=s.replace('{{DIL}}','')
 
-    for f in('ana.css','lidar.js','sahne.js','ana.js'): s=s.replace(f'"{f}"',f'"{f}?v={hashlib.sha1(open(os.path.join(B,"..",f),"rb").read()).hexdigest()[:8]}"')
+    for f in('ana.css','lidar.js','sahne.js','ana.js'): s=s.replace(f'"{f}"',f'"{f}?v={hashlib.sha1(b"".join(open(os.path.join(B,"..",x),"rb").read() for x in([f,"isci.js"] if f=="lidar.js" else [f]))).hexdigest()[:8]}"')
     if dil=='en':
         for a,b in SAB: assert a in s,a; s=s.replace(a,b)
 

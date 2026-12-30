@@ -5,7 +5,7 @@
   <img src="docs/kapak-light.svg" alt="texa.anlayana.com" width="100%">
 </picture>
 
-Kişisel sitem: **[texa.anlayana.com](https://texa.anlayana.com)**. İlk ekranda adım, Türkiye'den gerçek bir yerin arazisine oturuyor. Her girişte dokuz yerden biri geliyor. Aşağı kaydırınca harfler toprağa batıyor, projelerim o arazinin üstünde sıralanıyor.
+Kişisel sitem: **[texa.anlayana.com](https://texa.anlayana.com)**. İlk ekranda adım, Türkiye'den gerçek bir yerin arazisine oturuyor. Her girişte dokuz yerden biri geliyor. Aşağı kaydırınca harfler toprağa batıyor, projelerim o arazinin sırtlarında duruyor. Yer adına dokununca arazi, sıradaki yere dönüşüyor.
 
 <p align="center"><img src="img/kart.jpg" alt="Adım Erciyes'in yamacında, nokta bulutu olarak" width="80%"></p>
 
@@ -17,7 +17,7 @@ Kişisel sitem: **[texa.anlayana.com](https://texa.anlayana.com)**. İlk ekranda
 flowchart LR
     Y[src-ana/yap.py<br>yazılar] --> I[index.html]
     C[ana.css + ana.js] --> I
-    K[src-ana/konum.py<br>yükseklik verisi] --> H[konum/*.webp] --> L[lidar.js + sahne.js<br>WebGL 2] --> I
+    K[src-ana/konum.py<br>yükseklik verisi] --> H[konum/*.webp] --> W[isci.js<br>arka planda hazırlık] --> L[lidar.js + sahne.js<br>WebGL 2] --> I
     U[ucus/src] -- derle.sh --> J[ucus/site.js<br>Three.js]
     I --> G[GitHub Pages] --> S[texa.anlayana.com]
     J --> G
@@ -27,8 +27,9 @@ flowchart LR
 |---|---|
 | `src-ana/yap.py` | Ana sayfanın yazıları. Çalıştırınca `index.html` üretiliyor |
 | `ana.css`, `ana.js` | Ana sayfanın görünümü ve hareketleri |
-| `lidar.js` | Araziyi çizen motor: noktalar, dalgalar, harflerin araziye oturması |
-| `sahne.js` | Açılış, kamera, arazide yaşayanlar ve modelleri |
+| `isci.js` | Bir yeri arka planda hazırlıyor: haritayı açıyor, ada uygun yamacı buluyor. Böylece sayfa takılmıyor |
+| `lidar.js` | Araziyi çizen motor. Noktaların yalnızca ekranda görünen karelerini çiziyor, bir yeri ötekine dönüştürüyor |
+| `sahne.js` | Açılış, kamera, arazide yaşayanlar ve modelleri. Telefon yavaşlarsa önce nokta sayısını azaltıyor |
 | `src-ana/konum.py` | Bir koordinattan yeni arazi haritası üretiyor |
 | `src-ana/yap404.py` | 404 sayfasını üretiyor |
 | `src-ana/yazi.py` | B612 yazı tipine eksik Türkçe harfleri ekliyor |

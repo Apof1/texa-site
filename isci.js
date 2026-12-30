@@ -1,0 +1,33 @@
+/* The heavy part of a new place, away from the thread that draws: unpack the map, find a slope for the name, set the letters into it,
+   and hand back everything ready for the graphics card. Used by lidar.js. */
+const N=640,kis=(a,b,x)=>Math.min(b,Math.max(a,x)),R=Math.random,YER={};let maske=null;
+/* box blur, both ways */
+const kutu=(A,r)=>{const B=new Float32Array(N*N),C=new Float32Array(N*N),g=(S,D,a,b)=>{const k=1/(2*r+1);for(let j=0;j<N;j++){const o=j*b;let t=0;for(let i=-r;i<=r;i++)t+=S[kis(0,N-1,i)*a+o];for(let i=0;i<N;i++){D[i*a+o]=t*k;t+=S[(i+r+1<N?i+r+1:N-1)*a+o]-S[(i>r?i-r:0)*a+o]}}};g(A,B,1,N);g(B,C,N,1);return C};
+/* 32 bit float to the 16 bit kind the textures use */
+const fb=new Float32Array(1),ib=new Int32Array(fb.buffer),yarim=v=>{fb[0]=v;const x=ib[0],s=x>>16&0x8000,e=(x>>23&255)-112;return e<=0?s:e>30?s|0x7bff:s|e<<10|x>>13&1023};
+async function indir(k){if(YER[k.ad])return YER[k.ad];const y=await fetch(k.url,{signal:AbortSignal.timeout(15000)});if(!y.ok)throw Error(k.url+' '+y.status);const b=await createImageBitmap(await y.blob(),{colorSpaceConversion:'none',premultiplyAlpha:'none'}),c=new OffscreenCanvas(N,N*2).getContext('2d',{willReadFrequently:true});c.drawImage(b,0,0);const d=c.getImageData(0,0,N,N*2).data,h=new Float32Array(N*N),dn=new Uint8Array(N*N);
+ for(let i=0;i<N*N;i++){h[i]=(d[i*4]*256+d[i*4+1])/65535;dn[i]=d[(i+N*N)*4+1]}return YER[k.ad]={h,dn,dz:kutu(kutu(h,13),9),yk:kis(.15,.50,(k.cok-k.az)/(k.km*500)*1.7),S:{}}}
+/* the name goes where the land already suits it: an even slope that faces the viewer, nothing in front, something tall behind.
+   g, h: size of the name, d: how far the camera stands. gives the centre, the direction to look from and the camera's pitch */
+function yerBul(v,g,h,d){const at=(x,z)=>v.dz[kis(0,N-1,(z*.5+.5)*N|0)*N+kis(0,N-1,(x*.5+.5)*N|0)]*v.yk,U=[-1,-.67,-.33,0,.33,.67,1].map(q=>q*g/2),V=[-1,-.5,0,.5,1].map(q=>q*h/2),su=U.reduce((a,q)=>a+q*q,0)*5,sv=V.reduce((a,q)=>a+q*q,0)*7;let en=-1e9,S={x:0,z:0,yo:0,ey:.54};
+ for(let i=0;i<24;i++){const yo=(i>12?i-24:i)*Math.PI/12,s=Math.sin(yo),c=Math.cos(yo);for(let cx=-.36;cx<.37;cx+=.09)for(let cz=-.36;cz<.37;cz+=.09){const X=(u,w)=>cx+c*u+s*w,Z=(u,w)=>cz-s*u+c*w;if([[-1,-1],[1,-1],[-1,1],[1,1]].some(([a,b])=>Math.abs(X(a*g/2,b*h/2))>.84||Math.abs(Z(a*g/2,b*h/2))>.84))continue;
+  let m=0,bu=0,bv=0;const Y=[];for(const w of V)for(const u of U){const y=at(X(u,w),Z(u,w));Y.push([u,w,y]);m+=y;bu+=u*y;bv+=w*y}m/=35;bu/=su;bv/=sv;let r=0,su2=0;for(const[u,w,y]of Y){r+=(y-m-bu*u-bv*w)**2;if(y<=.002*v.yk)su2++}r=Math.sqrt(r/35);
+  const eg=Math.atan(-bv),ey0=kis(.34,.66,.60-.75*eg);
+  /* the camera may also climb a little to look over a hill in front; ground that turns away flattens a letter as badly as a hill */
+  let o=1e9,ey=ey0;for(const ek of[0,.12,.24]){const e1=ey0+ek,G=[X(0,d*Math.cos(e1)),m+d*Math.sin(e1),Z(0,d*Math.cos(e1))],eski=o;o=ek*2.5;for(const u of[-.5,-.4,-.2,0,.2,.4,.5])for(const w of[-.5,-.25,0,.3,.55]){const x=X(u*g,w*h),z=Z(u*g,w*h),y=at(x,z)+.012,e=.045,nx=-(at(x+e,z)-at(x-e,z))/(2*e),nz=-(at(x,z+e)-at(x,z-e))/(2*e),bx=G[0]-x,by=G[1]-y,bz=G[2]-z;o+=Math.max(0,.50-(nx*bx+by+nz*bz)/Math.hypot(nx,1,nz)/Math.hypot(bx,by,bz))*6;for(let k=1;k<16;k++){const f=k/16;if(at(x+(G[0]-x)*f,z+(G[2]-z)*f)>y+(G[1]-y)*f){o++;break}}}if(o<eski)ey=e1;else o=eski}
+  let ar=0;for(const u of[-.5,-.25,0,.25,.5])for(const w of[.15,.3,.45])ar=Math.max(ar,at(X(u*g*1.4,-h/2-w),Z(u*g*1.4,-h/2-w))-m);const p=-r*30-Math.abs(Math.atan(bu))*2.4+Math.min(eg,.5)*1.8-Math.max(0,-eg)*4-o*1.1+Math.min(ar,.32)*2.6-Math.hypot(cx,cz)*.35-su2*.01;if(p>en){en=p;S={x:cx,z:cz,yo,ey}}}}return S}
+/* spots worth flying to: high, steep, and apart from each other */
+function duraklar(v,n){const at=(x,z)=>v.h[kis(0,N-1,(z*.5+.5)*N|0)*N+kis(0,N-1,(x*.5+.5)*N|0)]*v.yk,A=[],e=.05;for(let i=0;i<900;i++){const x=((i*7919)%997/997-.5)*.95,z=((i*6101)%991/991-.5)*.95;A.push([at(x,z)+Math.abs(at(x+e,z)-at(x-e,z))*1.4+Math.abs(at(x,z+e)-at(x,z-e))*1.4,x,z])}A.sort((a,b)=>b[0]-a[0]);const S=[];for(const u of[.5,.34,.2])for(const a of A)if(S.length<n&&S.every(s=>Math.hypot(s[1]-a[1],s[2]-a[2])>u))S.push(a);return S.map(s=>[s[1],s[2]])}
+/* the land itself is not touched: only the letters get level tops, partly cut into the slope */
+function hazirla(v,q){const M=maske,{g,h,ext}=M,an=[g,h,q.d].map(x=>x.toFixed(3)).join(),ad=v.S[an]??=yerBul(v,g,h,q.d),co=Math.cos(ad.yo),si=Math.sin(ad.yo),A=new Float32Array(N*N),Ni=new Uint8Array(N*N),sat=[...new Set(M.L.map(l=>+l.y.toFixed(3)))];
+ const no=(x,y)=>{let u=1e9,k=0,sy=sat[0];for(const s of sat)if(Math.abs(s-y)<Math.abs(sy-y))sy=s;M.L.forEach((l,i)=>{if(Math.abs(l.y-sy)<.01){const d=Math.abs(l.x-x)-l.w/2;if(d<u){u=d;k=i}}});return k},rr=Math.hypot(g,h)/2+.03,i0=kis(0,N-1,((ad.x-rr)*.5+.5)*N|0),i1=kis(0,N-1,((ad.x+rr)*.5+.5)*N|0),j0=kis(0,N-1,((ad.z-rr)*.5+.5)*N|0),j1=kis(0,N-1,((ad.z+rr)*.5+.5)*N|0);
+ /* nine looks at the drawn name for every cell of the map */
+ for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){let t=0;for(let a=0;a<9;a++){const x=(i+(a%3+.5)/3)/N*2-1-ad.x,z=(j+((a/3|0)+.5)/3)/N*2-1-ad.z,u=((co*x-si*z)/g+.5)*M.w|0,w=((si*x+co*z)/h+.5)*M.h2|0;if(u>=0&&w>=0&&u<M.w&&w<M.h2)t+=M.m[w*M.w+u]}const o=j*N+i;A[o]=t/2295;const x=(i+.5)/N*2-1-ad.x,z=(j+.5)/N*2-1-ad.z;Ni[o]=no(co*x-si*z,si*x+co*z)}
+ const y=kutu(A,1),H=v.h.slice(),Nb=new Float32Array(N*N),Yt=new Float32Array(N*N),T0=new Uint16Array(N*N*4),T1=new Uint16Array(N*N*4),hu=[],bir=yarim(1);
+ for(let j=0;j<N;j++)for(let i=0;i<N;i++){const o=j*N+i,b=kis(0,1,(y[o]-.12)/.76),s=b*b*(3-2*b);if(b>0){Nb[o]=s;Yt[o]=kis(-.62*ext/v.yk,1.4*ext/v.yk,v.dz[o]-H[o]);T0[o*4+1]=yarim(Yt[o]);T0[o*4+2]=yarim(s);if(b>.02)hu.push(o)}T0[o*4]=yarim(H[o]);T0[o*4+3]=yarim(Ni[o]);
+  const x0=i>1?i-2:0,x1=i<N-2?i+2:N-1,z0=j>1?j-2:0,z1=j<N-2?j+2:N-1;T1[o*4]=yarim((H[j*N+x1]-H[j*N+x0])*N/(2*(x1-x0)));T1[o*4+1]=yarim((H[z1*N+i]-H[z0*N+i])*N/(2*(z1-z0)));if(v.dn[o]>127)T1[o*4+2]=bir}
+ /* extra points for the letters, thicker on their edges */
+ const P=new Uint16Array(q.ha*4);let n=0;if(hu.length)while(n<q.ha){const i=hu[R()*hu.length|0];if(Nb[i]>.95&&R()<.45)continue;P.set([((i%N)+R())/N*65535,((i/N|0)+R())/N*65535,R()*65535,0],n++*4)}
+ const D=new Float32Array(160*160);for(let j=0;j<160;j++)for(let i=0;i<160;i++)D[j*160+i]=v.dz[(j*4+2)*N+i*4+2];
+ return{ad,yk:v.yk,H,Nb,Yt,Ni,T0,T1,P,n,D,durak:duraklar(v,q.n||0)}}
+onmessage=async e=>{const q=e.data;if(q.maske)maske=q.maske;if(!q.k)return;try{const r=hazirla(await indir(q.k),q);postMessage({no:q.no,r},[r.H.buffer,r.Nb.buffer,r.Yt.buffer,r.Ni.buffer,r.T0.buffer,r.T1.buffer,r.P.buffer,r.D.buffer])}catch(x){postMessage({no:q.no,hata:String(x)})}};

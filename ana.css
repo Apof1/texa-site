@@ -6,7 +6,8 @@
 :root{--son:17rem;--gok:#1f6fc2;--yer:#7a4a22;--sari:#ffc53d;--mor:#7d3a55;--koyu:#0f151d;
  --zemin:#0b0f18;--kart:rgb(20 28 43/.86);--yazi:#f2f4f7;--soluk:#a9b5c4;--cizgi:#263145;--k1:1.4rem;--k2:.9rem;--ara:cubic-bezier(.2,.8,.2,1);color-scheme:dark;interpolate-size:allow-keywords}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
-html{background:var(--zemin);scroll-padding-top:5.2rem;-webkit-text-size-adjust:100%}
+/* clip on both: on body alone it is handed to the window, and phones then widen the page to whatever sticks out */
+html{overflow-x:clip;background:var(--zemin);scroll-padding-top:5.2rem;-webkit-text-size-adjust:100%}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{-webkit-user-select:none;user-select:none;color:var(--yazi);font:400 1.125rem/1.55 Atkinson,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Ufuk,sans-serif;font-weight:700;text-wrap:balance}
@@ -40,9 +41,6 @@ ul{list-style:none;padding:0}
 /* surprises */
 #ufuk h1 i{transition:color .12s .3s}#ufuk h1 i.yandi{color:var(--sari)}
 #surpriz{position:fixed;inset:0;z-index:7;width:100%;height:100%;pointer-events:none}
-#not{position:fixed;z-index:8;left:50%;top:calc(5.2rem + env(safe-area-inset-top));translate:-50%;width:max-content;max-width:min(30rem,100vw - 2rem);padding:.8em 1.2em;border-radius:1.2rem;background:#fff;color:#11161d;text-align:center;line-height:1.4;box-shadow:0 .6rem 2rem rgb(0 0 0/.35);opacity:0;transform:translateY(-1.5rem);visibility:hidden;transition:opacity .25s,transform .35s var(--ara),visibility 0s .35s;pointer-events:none}
-#not.var{opacity:1;transform:none;visibility:visible;transition:opacity .25s,transform .35s var(--ara)}
-#not small{display:block;margin-top:.2em;color:#4d5968;font-size:.92rem}
 
 /* cockpit tapes */
 .sol{left:max(1.1rem,2.2vw)}.sag{right:max(1.1rem,2.2vw)}
@@ -67,56 +65,81 @@ ul{list-style:none;padding:0}
 .govde{position:relative;max-width:66rem;margin:-50svh auto 0;padding:clamp(3rem,8vw,6.5rem) clamp(1.1rem,4vw,3.2rem) 0}
 .govde{isolation:isolate}
 /* behind the cards: the board goes on, currents run down its edges */
-@keyframes belir{from{opacity:0;transform:translateY(-.4rem)}}
 .grup{margin-bottom:clamp(3.2rem,8vw,6.5rem)}
 .grup{--r:#5cc8ff}.grup.kahve{--r:#ff9a52}.grup.mor{--r:#f07ab0}.grup.sari{--r:var(--sari)}
 /* heading sits on a trace: pad, line, and a current that keeps running along it */
-.grup h2{display:flex;align-items:center;gap:clamp(.9rem,2.4vw,1.8rem);font-size:clamp(1.6rem,.6rem + 5.6vw,3.7rem);line-height:1.05;letter-spacing:-.02em;margin-bottom:clamp(1rem,2.4vw,1.8rem)}
-.grup h2::before{content:"";flex:none;width:.42em;height:.42em;border-radius:50%;border:.11em solid var(--r)}
-.grup h2::after{content:"";flex:1;min-width:1.5rem;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent 30%,#fff 50%,transparent 70%) 0 0/50% 100% no-repeat,color-mix(in srgb,var(--r) 60%,transparent);animation:hat 3.4s linear infinite}
-@keyframes hat{from{background-position:-100% 0}to{background-position:200% 0}}
-.proje{--r:#2a7fd8;--u:#fff;position:relative;border-radius:var(--k1);background:var(--kart);border:1px solid var(--cizgi);overflow:clip;isolation:isolate;transition:background-color .3s,border-color .3s}
-.proje+.proje{margin-top:.8rem}
-.proje::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(22rem circle at var(--x,50%) var(--y,50%),color-mix(in srgb,var(--r) 55%,transparent),transparent)}
-.proje[open]{background:var(--r);border-color:transparent}
-@media(hover:hover){.proje:not([open]):hover::before{opacity:1}.proje:not([open]):hover{border-color:color-mix(in srgb,var(--r) 70%,#fff)}}
-.proje.kahve{--r:#94582a}.proje.mor{--r:#97406a}.proje.sari{--r:var(--sari);--u:#11161d}
-.proje summary{list-style:none;cursor:pointer;position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:clamp(.9rem,3vw,2.4rem);align-items:center;padding:clamp(.7rem,1.4vw,1.1rem);border-radius:var(--k1)}
-.proje summary::-webkit-details-marker{display:none}
-.resim{width:clamp(5rem,15vw,9.5rem);aspect-ratio:1;background:#0a0f15;display:block;overflow:clip;flex:none;border-radius:var(--k2);content-visibility:auto}
 .cizim{width:100%;height:100%}
-.foto img{width:100%;height:100%;object-fit:cover;object-position:55% 50%;display:block}
-.ad{display:block;min-width:0;transition:transform .22s var(--ara)}
-.proje h3{font-size:clamp(1.45rem,.9rem + 2.7vw,3.3rem);line-height:1.06;letter-spacing:-.015em}
-.kisa{display:block;margin-top:.35em;color:var(--soluk);line-height:1.4;font-size:clamp(1.02rem,1rem + .25vw,1.2rem)}
-.ok{width:1.7rem;height:1.7rem;fill:none;stroke:currentColor;stroke-width:2.6;transition:transform .24s var(--ara)}
-.proje[open] .ok{transform:rotate(135deg)}
-.proje[open] summary,.proje[open] .kisa{color:var(--u)}
-@media(hover:hover){.proje:not([open]) summary:hover .ad{transform:translateX(.6rem)}}
-.proje::details-content{height:0;overflow:clip;overflow-clip-margin:2rem;transition:height .26s var(--ara),content-visibility .26s allow-discrete}
-.proje[open]::details-content{height:auto}
-.ic{color:var(--u);--p:clamp(.7rem,1.4vw,1.1rem);padding:.2rem var(--p) 1.6rem;padding-left:calc(var(--p) + clamp(5rem,15vw,9.5rem) + clamp(.9rem,3vw,2.4rem))}
-.genis{display:block;margin-bottom:1.1rem;max-width:44rem}.genis img{width:100%;height:auto;display:block;border-radius:var(--k2)}
-.ic p{max-width:36em;text-wrap:pretty}.ic p+p{margin-top:.7em}
-.arac{display:flex;flex-wrap:wrap;gap:.3rem 1.3rem;margin-top:1rem;font-weight:650}
-.bag{margin-top:1.1rem;display:flex;flex-wrap:wrap;gap:.7rem}
-.bag a{font:700 1rem/1 Ufuk,sans-serif;text-decoration:none;min-height:2.9rem;border-radius:99px;padding:0 1.2rem;display:inline-flex;align-items:center;background:var(--koyu);color:#fff}
-@media(hover:hover){.bag a:hover{background:#000}}
 
-/* glass cards */
-.proje{--a:#5cc8ff;background:rgb(16 23 37/.9)}
-.proje.kahve{--a:#ff9a52}.proje.mor{--a:#f07ab0}.proje.sari{--a:var(--sari);--u:#fff}
-.proje::before{background:radial-gradient(22rem circle at var(--x,50%) var(--y,50%),color-mix(in srgb,var(--a) 26%,transparent),transparent)}
-.proje[open]{--u:#fff;background:linear-gradient(140deg,color-mix(in srgb,var(--a) 24%,rgb(13 19 31/.94)),rgb(13 19 31/.94) 62%);border-color:color-mix(in srgb,var(--a) 70%,transparent);box-shadow:0 1.2rem 3rem rgb(0 0 0/.35),inset 0 1px 0 rgb(255 255 255/.08)}
-.proje[open] .kisa{color:#d5dde8}
-.proje[open] h3{color:var(--a)}
-.arac li{color:var(--a)}
-.bag a{background:var(--a);color:#0d131f}
-@media(hover:hover){.bag a:hover{background:#fff}.proje:not([open]):hover{border-color:color-mix(in srgb,var(--a) 60%,transparent)}}
+
+/* Every project is a ridge, every group a range: far ridges first, nearer ones in front.
+   kart.js cuts the ground along the crest (--k) and lays one still canvas of dots on it.
+   --m height of the crest, --d push of the picture (px), --g valley below, --x place on a wide screen */
+.govde{--a:50px;--res:5.4rem;--ust:1.6rem;--yan:clamp(1.1rem,4vw,3.2rem)}
+.grup h2{position:relative;width:fit-content;font-size:clamp(1.75rem,1.3rem + 1.9vw,2.9rem);line-height:1.1;margin-bottom:.5rem}
+.grup h2::before{content:"";position:absolute;z-index:-1;inset:-4.8rem -11rem;background:radial-gradient(closest-side,rgb(26 17 52/.7),rgb(26 17 52/.67) 50%,rgb(26 17 52/.48) 65%,rgb(26 17 52/.24) 79%,rgb(26 17 52/.07) 91%,transparent)}
+
+.proje{--m:1.1;--d:0;--g:1.5rem;--x:.5;--koyu:color-mix(in srgb,color-mix(in srgb,var(--r) 6%,#10122f) 95%,transparent);
+ position:relative;z-index:0;margin-inline:calc(50% - 50vw)}
+.proje:nth-of-type(2){--m:.76;--d:5;--g:2.1rem;--x:.06}
+.proje:nth-of-type(3){--m:1.32;--d:-3;--g:1.5rem;--x:.9}
+.proje:nth-of-type(4){--m:.88;--d:3;--g:2.2rem;--x:.28}
+.proje:nth-of-type(5){--m:1.2;--d:-2;--x:.7}
+/* the ground is solid behind the words, then thins out so the real land shows in the valley */
+.proje::before{--b:calc(100% - var(--a)*var(--m));content:"";position:absolute;z-index:-1;inset:0 0 calc(-1*var(--a)*var(--m));pointer-events:none;clip-path:var(--k);
+ background:linear-gradient(var(--tepe,transparent),var(--koyu) 3rem,var(--koyu) calc(var(--b) - var(--g)),color-mix(in srgb,var(--koyu) 58%,transparent) calc(var(--b) + .4rem),transparent)}
+.proje.dag{--tepe:var(--koyu)}
+.proje canvas{position:absolute;z-index:-1;left:0;top:0;width:100%;pointer-events:none;opacity:.85}
+.proje[open]{--g:2.6rem}
+.proje[open] canvas{opacity:1}
+
+.proje summary{display:grid;grid-template-columns:var(--res) 1fr 2.5rem;column-gap:1rem;align-items:start;list-style:none;cursor:pointer;padding:var(--ust) max(var(--yan),50vw - 33rem + var(--yan)) var(--g)}
+.proje[open] summary{padding-bottom:.9rem}
+.proje summary::-webkit-details-marker{display:none}
+.resim{position:relative;left:calc(var(--d)*1px);display:block;width:var(--res);height:var(--res)}
+.foto img{display:block;width:90%;height:90%;margin:8% 5% 0;object-fit:cover;object-position:88%;border-radius:64% 36% 52% 48%/56% 46% 54% 44%}
+.ad{padding-top:calc(var(--a)*var(--m) - var(--ust) + 1rem)}
+.ad h3{font-size:1.36rem;line-height:1.15}
+.kisa{display:block;margin-top:.25rem;color:#c8d1de;font-size:1.03rem;line-height:1.35;text-wrap:balance}
+.ok{align-self:center;width:2.5rem;height:2.5rem;padding:.55rem;margin-top:calc(var(--a)*var(--m) - var(--ust) + .5rem);border:2px dotted color-mix(in srgb,var(--r) 60%,transparent);border-radius:50%;fill:none;stroke:var(--r);stroke-width:2.6;stroke-linecap:round}
+[open]>summary .ok{transform:rotate(45deg)}
+.proje summary:focus-visible{outline:none}
+summary:focus-visible .ok{outline:3px solid var(--sari);outline-offset:3px}
+summary:focus-visible h3{text-decoration:underline 3px var(--sari);text-underline-offset:.2em}
+
+.ic{padding:.6rem max(var(--yan),50vw - 33rem + var(--yan)) var(--g)}
+.ic p{max-width:34em}.ic p+p{margin-top:.8em}
+/* the photo is cut by the crest of its own ridge and sinks into the ground below */
+.genis{position:relative;display:block;margin:-1.4rem calc(-1*var(--yan)) 1rem}
+.genis img{display:block;width:100%;height:auto;clip-path:var(--k)}
+.genis::after{content:"";position:absolute;inset:70% 0 -1px;background:linear-gradient(transparent,color-mix(in srgb,var(--r) 6%,#10122f))}
+.arac{display:flex;flex-wrap:wrap;gap:.3rem 1.3rem;margin-top:1.1rem;color:#cdd6e3;font-size:1rem}
+.arac li::before{content:"";display:inline-block;margin-right:.5em;border:.3em solid transparent;border-top:0;border-bottom:.52em solid var(--r)}
+.ic .bag{display:flex;flex-wrap:wrap;gap:0 1.6rem;margin-top:.6rem}
+.bag a{display:inline-flex;align-items:center;min-height:2.75rem;font:700 1.1rem/1.2 Ufuk,sans-serif;color:var(--r);text-decoration:underline dotted .12em}
+.bag a:hover{color:#fff}
+
 @media(min-width:761px){
- .proje{background:rgb(16 23 37/.58);-webkit-backdrop-filter:blur(14px) saturate(1.35);backdrop-filter:blur(14px) saturate(1.35)}
- .proje[open]{background:linear-gradient(140deg,color-mix(in srgb,var(--a) 22%,rgb(13 19 31/.66)),rgb(13 19 31/.66) 62%)}
+ .govde{--a:84px;--res:8.2rem;--ust:1.7rem}
+ .proje summary,.ic{--w:min(66rem,100vw);width:42rem;margin-left:calc(50vw - var(--w)/2 + var(--yan) + var(--x)*(var(--w) - 2*var(--yan) - 42rem));padding-inline:0}
+ .proje summary{column-gap:1.6rem}
+ .ad h3{font-size:1.75rem}.kisa{font-size:1.125rem}
+ .ic{padding-left:9.8rem}
+ .genis{margin:-.4rem 0 1rem}
+ .genis img{clip-path:polygon(0 100%,1.5% 78%,3% 63%,4.5% 50%,6% 40%,8% 30.4%,10% 24.6%,12.5% 21.0%,15% 22.0%,17.5% 20.6%,20% 15.8%,22.5% 11.9%,25% 8.5%,27.5% 5.0%,29.5% 3.5%,31% 3.3%,32.5% 3.3%,34% 3.5%,36% 4.6%,38.5% 7.9%,41% 11.2%,44% 14.7%,47% 20.4%,50% 22.0%,53% 22.5%,56% 20.1%,59% 16.3%,62% 15.4%,65% 13.7%,68% 13.6%,71% 14.2%,74% 13.8%,77% 16.0%,80% 17.3%,83% 20.3%,86% 23.2%,89% 22.9%,91.5% 29.0%,94% 40%,96% 53%,98% 71%,99% 83%,100% 100%)}
+ .proje::details-content{height:0;overflow:clip;transition:height .38s var(--ara),content-visibility .38s allow-discrete}
+ .proje[open]::details-content{height:auto}
+ .govde:has(.proje[open]) .proje:not([open])::details-content{transition:none}
 }
+@media(hover:hover){
+ summary:hover>canvas{opacity:1}
+ summary:hover .ok{border-color:var(--r)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .ok,.resim{transition:transform .2s var(--ara)}
+ summary:active .resim{transform:scale(.96)}
+ [open]>.ic{animation:gel .28s var(--ara)}
+}
+@keyframes gel{from{opacity:0;transform:translateY(-.6rem)}}
 
 /* about */
 #ben{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1.6rem,5vw,4.5rem);align-items:center;padding-bottom:clamp(4rem,9vw,8rem)}
@@ -166,17 +189,12 @@ ul{list-style:none;padding:0}
 #piksel canvas{width:90px;height:72px}
 #piksel:focus-visible{outline:3px solid var(--sari)}
 
-/* cards bank in and level out; range is a length so opening a card cannot tilt it again */
 @supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference) and (min-width:761px){
- .proje{--e:3.5deg;animation:duzel linear both;animation-timeline:view();animation-range:entry 0% entry 13rem}
- .proje:nth-child(odd){--e:-3.5deg}
  .kare{animation:ac linear both;animation-timeline:view();animation-range:entry 0% entry 24rem}
  #ben img{animation:kayma linear both;animation-timeline:view()}
- .grup h2,#ben h2,.posta{animation:sur linear both;animation-timeline:view();animation-range:entry 0% entry 11rem}
+ #ben h2,.posta{animation:sur linear both;animation-timeline:view();animation-range:entry 0% entry 11rem}
 }}
 /* phones: the same entrance, but played once instead of tied to the scroll */
-@media(max-width:760px){.bekle{opacity:0}.gel{--e:3deg;animation:duzel .6s var(--ara)}.gel:nth-child(odd){--e:-3deg}}
-@keyframes duzel{from{transform:translateY(4.5rem) rotate(var(--e)) scale(.93);opacity:.25}}
 @keyframes ac{from{clip-path:inset(18% 14% round 3rem)}to{clip-path:inset(0 round 2rem)}}
 @keyframes kayma{from{transform:scale(1.18) translateY(-5%)}to{transform:scale(1.18) translateY(5%)}}
 @keyframes sur{from{transform:translateX(-2.5rem);opacity:0}}
@@ -184,34 +202,24 @@ ul{list-style:none;padding:0}
 @media(max-width:760px){
  :root{--son:10rem}
  /* opening a card: no height tween on phones, it lays the whole page out every frame */
- .proje::details-content{transition:none}.proje[open] .ic{animation:belir .22s ease-out}
 
- .grup h2::after{animation:none;background:linear-gradient(90deg,var(--r),transparent)}
  #bar{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgb(15 21 33/.96)}
  .kay a{width:150px;margin-left:-75px;margin-right:75px;font-size:.95rem}
  #bar{gap:.4rem;height:3.7rem}
  .yaz{padding:0 .95rem}
- .proje summary{gap:.9rem}
- .proje h3{font-size:clamp(1.3rem,6vw,1.7rem)}
- .kisa{font-size:1rem;margin-top:.3em}
- .resim{width:clamp(4.6rem,23vw,6.5rem)}
- .ok{width:1.3rem;height:1.3rem;margin-right:.2rem}
- .ic{padding:.2rem .95rem 1.2rem}
- .bag a{flex:1 1 auto;justify-content:center}
  #ben{grid-template-columns:1fr}
  .rozet{gap:.45rem}.rozet li{font-size:.92rem}
 }
-@media(prefers-reduced-motion:reduce){*,::before,::after,::details-content{transition:none!important;animation:none!important}#ufuk{height:100svh}.gosterge{height:100svh}.govde{margin-top:0}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;animation:none!important}::details-content{transition:none!important;animation:none!important}#ufuk{height:100svh}.gosterge{height:100svh}.govde{margin-top:0}}
 @media(max-height:560px){.kaydir{display:none}.gosterge{min-height:0}#ufuk{--h:40svh}#ufuk h1{--b:min(17.4vw,26svh)}}
 @media(max-height:700px){.kaydir{display:none}}
 
 /* the land draws the name. the text itself lies on the same letters for tapping, reading aloud and copying */
 .lidar #ufuk h1{opacity:0;transform-origin:0 0;will-change:transform}.lidar #ufuk h1 i{animation:none;transition:none;cursor:pointer}.lidar #ufuk h1 i.yandi{color:inherit}
 .gosterge{cursor:default}.tut,.tut *{cursor:grabbing!important}
-.grup h2,#ben h2,#ben h3,#ben p,#iletisim h2,.posta,.diger,.yol{text-shadow:0 0 .5rem rgb(9 9 26/.95),0 0 1.4rem rgb(9 9 26/.8)}
-.canli{all:unset;position:absolute;left:0;top:0;visibility:hidden;cursor:pointer;z-index:2}
+.grup h2,#ben h2,#ben h3,#ben p,#iletisim h2,.posta,.diger,.yol{text-shadow:0 0 .3rem rgb(9 9 26/.9)}
 .konum{all:unset;cursor:pointer;position:absolute;left:50%;top:calc(100svh - 6rem);translate:-50%;padding:.4rem 1rem;white-space:nowrap;font:700 1.15rem/1.3 Ufuk,sans-serif;text-align:center;text-shadow:0 0 .6rem #0a0a1c,0 0 .3rem #0a0a1c;z-index:3}
-.konum{background:rgb(10 10 30/.46);border-radius:1.1rem}
+.konum{background:rgb(10 10 30/.46);border-radius:1.1rem;opacity:0}
 .konum span{display:block;font-weight:400;font-size:.9rem;color:#c3cbe0}
 .konum:hover{color:var(--sari)}.konum:focus-visible{outline:3px solid var(--sari);outline-offset:2px;border-radius:.4rem}
 .kesit{position:absolute;right:0;top:50svh;translate:0 -50%;width:13rem;height:52svh;pointer-events:none}
@@ -229,5 +237,19 @@ ul{list-style:none;padding:0}
 .taban{position:absolute;inset:auto 0 0;display:flex;flex-wrap:wrap;gap:.5rem 2rem;align-items:center;justify-content:space-between;max-width:78rem;margin-inline:auto;padding:1rem clamp(1.1rem,4vw,3.2rem) 1.3rem;font-size:.95rem;color:#b9c1da}
 .taban .bulunan{position:static;translate:none;color:inherit;font-size:inherit}
 @media(max-width:700px){.taban{justify-content:center;text-align:center;font-size:.88rem}}
-@media(min-width:761px){.proje{background:rgb(14 16 36/.66)}}
 #ben .yol{padding:.8rem .9rem;margin-inline:-.9rem;border-radius:1rem;background:rgb(9 9 26/.62)}#ben .yol *{color:#e6eaf6}
+#mdon{transform-box:view-box;transform-origin:20px 20px;transition:transform .3s linear}
+
+/* readable over the brightest ridges */
+@media(min-width:900px){#iletisim .diger{padding:.4rem 1rem;margin-right:-1rem;border-radius:1rem;background:rgb(9 9 26/.62)}}
+#ben h3{width:fit-content;padding:.15rem .9rem;margin-inline:-.9rem;border-radius:.7rem;background:rgb(9 9 26/.62)}
+/* a very short first screen: only the place's name, clear of the yak */
+@media(max-height:560px){.konum{top:calc(100svh - 2.9rem);padding:.65rem 1rem}.konum span{display:none}}
+/* thumbs */
+.posta{margin-top:.03em}.posta a{padding-top:.47em}.diger a{padding:.6rem 0}
+.kay a:focus-visible{outline-offset:-4px;border-radius:.6rem}
+.yol b{white-space:nowrap}
+/* phones held sideways: clear of the notch */
+main{--ic:max(clamp(1.1rem,4vw,3.2rem),env(safe-area-inset-left),env(safe-area-inset-right))}.govde,#iletisim .ust,.taban{padding-inline:var(--ic)}.govde{--yan:var(--ic)}
+/* no WebGL: no land for them to stand on */
+html:not(.lidar) :is(#yak,#piksel){display:none}html:not(.lidar) .toprak{height:6rem}
