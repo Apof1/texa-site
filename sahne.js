@@ -156,8 +156,8 @@ function ciz(d){if(!zem){const k=c.kamera(W,H,ad);L.ciz(t,d,k,{ton:k.ton});retur
  /* pressed: the ground turns into a whirlpool around the pointer */
  gy=gyH?Math.min(1,gy+d*.62):gy*Math.exp(-d*5);if(gyH&&hed){L.girdap[0]+=(hed[0]-L.girdap[0])*(1-Math.exp(-d*7));L.girdap[1]+=(hed[1]-L.girdap[1])*(1-Math.exp(-d*7))}L.girdap[2]=gy<.002?0:gy*gy*(3-2*gy);L.girdap[3]=gyH?L.girdap[3]+d*(1.5+gy*4.5):L.girdap[3]*Math.exp(-d*4);
  ucus+=(ucusH-ucus)*(1-Math.exp(-d*(ucusH?1.6:3.2)));if(ucus<.001)ucus=0;const yazi=harfler(d);gorun+=((vardi?1:0)-gorun)*(1-Math.exp(-d*(vardi?2.2:6)));if(gorun>.995)gorun=1;else if(gorun<.005)gorun=0;const fig=(sakin?g:gorun>.02)?canlar(d):[];if(gorun<1&&!sakin)for(const f of fig)f.isik=(f.isik??1)*gorun;
- /* the moon and a falling star keep to the first screen, away from the text below */
- const te=W<760;L.ay=te?[...(c.kok?[-.17,-.035]:[-.135,-.115]),.027,gorun]:[-.70,-.085,.040,gorun];if(!sakin&&gorun>.9&&t>yildizS){yildizS=t+8+R()*9;yildizB=[t,(R()-.35)*(te?.3:.9),te?.02-R()*.12:.05-R()*.05]}
+ /* a falling star now and then, only on the first screen */
+ const te=W<760;if(!sakin&&gorun>.9&&t>yildizS){yildizS=t+8+R()*9;yildizB=[t,(R()-.35)*(te?.3:.9),te?.02-R()*.12:.05-R()*.05]}
  {const y=(t-yildizB[0])/.95;L.kayan=y<1&&y>=0?[yildizB[1]-y*.17*.857,yildizB[2]-y*.17*.515,.10,Math.sin(y*Math.PI)*.8*gorun]:[0,0,.1,0]}
  L.pay=KAT[kat][1]*(L.tel?.62+.38*gorun:1);L.ciz(t,d,s,{hed:sakin?null:hed,ka:S.ka,isik:S.k*(W<760?.8+.2*gorun:1),ton:S.ton,harf:HB,fig,ucus,tar,yazi});if(g||!bitti)isim();c.kare?.(s,hed,t,d)}
 /* one step for every frame the screen can use, at most about 60 a second */

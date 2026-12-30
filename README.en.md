@@ -5,7 +5,7 @@
   <img src="docs/kapak-en-light.svg" alt="texa.anlayana.com" width="100%">
 </picture>
 
-My personal site: **[texa.anlayana.com](https://texa.anlayana.com)**. On the first screen my name sits on the land of a real place in Türkiye, one of nine, picked at random on each visit. As you scroll the letters sink into the ground and my projects stand on the ridges of the same land. Tap the place name and the land turns into the next place. The moon in the sky is in tonight's real phase.
+My personal site: **[texa.anlayana.com](https://texa.anlayana.com)**. On the first screen my name sits on the land of a real place in Türkiye, one of nine, picked at random on each visit. As you scroll the letters sink into the ground and my projects stand on the ridges of the same land. Tap the place name and the land turns into the next place.
 
 <p align="center"><img src="img/kart.jpg" alt="My name on the slope of Mount Erciyes, drawn as a point cloud" width="80%"></p>
 
