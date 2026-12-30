@@ -10,12 +10,12 @@ let p=0,goz=true,DUR=[],UH=1,IW=innerWidth;
 /* sizes are read when they change, never while drawing */
 const hedef=()=>kis(0,1,scrollY/UH);
 const RT={gok:[.36,.78,1],kahve:[1,.60,.32],mor:[.94,.48,.70],sari:[1,.77,.24]};
-const kurDurak=(D,ad)=>{const y0=ad.yo;DUR=bol.map((s,i)=>{const[x,z]=D[i%D.length],r=Object.keys(RT).find(k=>s.classList.contains(k));return s.id==='iletisim'?{x,z,d:.72,yo:y0+.3+i*.42,ey:.24,dy:.03,ky:.12,ka:0,k:.6,ton:[0,0,0]}:s.id==='ben'?{x,z,d:.62,yo:y0+.3+i*.42,ey:.26,dy:.03,ky:-.05,ka:0,k:.34,ton:[0,0,0]}:{x,z,d:.66-.05*(i%2),yo:y0+.3+i*.42,ey:.40+.10*(i%2),dy:.02,ky:-.1,ka:.15,k:.44,ton:RT[r]||[0,0,0]}})};
+const kurDurak=(D,ad)=>{const y0=ad.yo;DUR=bol.map((s,i)=>{const[x,z]=D[i%D.length].map(v=>v*.55),r=Object.keys(RT).find(k=>s.classList.contains(k));return s.id==='iletisim'?{x,z,d:.72,yo:y0+.15+i*.13,ey:.24,dy:.03,ky:.12,ka:0,k:.6,ton:[0,0,0]}:s.id==='ben'?{x,z,d:.62,yo:y0+.15+i*.13,ey:.26,dy:.03,ky:-.05,ka:0,k:.34,ton:[0,0,0]}:{x,z,d:.66,yo:y0+.15+i*.13,ey:.45,dy:.02,ky:-.1,ka:.15,k:.44,ton:RT[r]||[0,0,0]}})};
 const ara=(a,b,f)=>{const o={ton:a.ton.map((v,i)=>v+(b.ton[i]-v)*f)};for(const k in a)if(k!=='ton')o[k]=a[k]+(b[k]-a[k])*f;return o};
 /* the name leaning into the hills, then straight down to the first projects */
 const uzak=W=>W<760?1.30:1.00;
 const kamera=(W,H,ad)=>{const d=W<760,BAS={x:ad.x,z:ad.z,d:uzak(W),yo:ad.yo,ey:ad.ey,dy:0,ky:d?-.14:-.07,ka:0,k:d?1.9:1.25,ton:[0,0,0]};p=sakin?0:hedef();/* less motion: two still views, no flight between them */if(sakin&&(!DUR.length||scrollY<us[0]))return DUR.length&&scrollY>innerHeight*.3?DUR[0]:BAS;if(!DUR.length)return BAS;
- if(scrollY<us[0])return ara(BAS,DUR[0],yum(.04,1,scrollY/Math.max(1,us[0])));const y=yer(),i=kis(0,DUR.length-1,Math.floor(y)),f=y-i;return i>=DUR.length-1?DUR[i]:ara(DUR[i],DUR[i+1],yum(.25,1,f))};
+ if(scrollY<us[0])return ara(BAS,DUR[0],yum(.04,1,scrollY/Math.max(1,us[0])));const y=yer(),i=kis(0,DUR.length-1,Math.floor(y)),f=y-i;return i>=DUR.length-1?DUR[i]:ara(DUR[i],DUR[i+1],yum(0,1,f))};
 /* on the right: a slice through the land under the pointer, far end on top */
 const kc=document.createElement('canvas'),kg=kc.getContext('2d');kc.className='kesit';kc.setAttribute('aria-hidden','true');
 const yeniAd=(k,hata)=>{const v=YERLER[k];if(!v)return;kon.innerHTML=`${v.ad}<span>${hata?'The other map did not load':`${v.lat.toFixed(4)}° N, ${v.lon.toFixed(4)}° E`}</span>`;kon.setAttribute('aria-label',v.ad+'. Show another place');const a=$('#taban-yer');if(a)a.textContent=`${v.ad}, ${v.lat.toFixed(2)}° N ${v.lon.toFixed(2)}° E`};
