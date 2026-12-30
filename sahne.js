@@ -63,7 +63,7 @@ const otur=(k,r)=>{const yo=r.ad.yo+Math.round((ad.yo-r.ad.yo)/6.2832)*6.2832;ye
 const mat=(B,Q)=>{const adj=m=>[m[4]*m[8]-m[5]*m[7],m[2]*m[7]-m[1]*m[8],m[1]*m[5]-m[2]*m[4],m[5]*m[6]-m[3]*m[8],m[0]*m[8]-m[2]*m[6],m[2]*m[3]-m[0]*m[5],m[3]*m[7]-m[4]*m[6],m[1]*m[6]-m[0]*m[7],m[0]*m[4]-m[1]*m[3]],car=(a,d)=>{const r=[];for(let i=0;i<3;i++)for(let j=0;j<3;j++)r.push(a[i*3]*d[j]+a[i*3+1]*d[3+j]+a[i*3+2]*d[6+j]);return r},
  taban=p=>{const m=[p[0][0],p[1][0],p[2][0],p[0][1],p[1][1],p[2][1],1,1,1],a=adj(m),v=[0,1,2].map(i=>a[i*3]*p[3][0]+a[i*3+1]*p[3][1]+a[i*3+2]);return m.map((x,i)=>x*v[i%3])};const m=car(taban(Q),adj(taban(B))).map((x,i,a)=>x/a[8]);return`matrix3d(${[m[0],m[3],0,m[6],m[1],m[4],0,m[7],0,0,1,0,m[2],m[5],0,1].map(x=>+x.toFixed(7)).join()})`};
 /* the text itself is only seen on its way into the ground. after that it stays for screen readers and costs nothing */
-let bitti=false,vardi=false;const isim=()=>{const s=c.h1.style;if(bitti)return;if(ilk>3.05){bitti=true;s.cssText='opacity:0;pointer-events:none;will-change:auto';return}
+let bitti=false,vardi=false,yildizS=9,yildizB=[-9,0,0];const isim=()=>{const s=c.h1.style;if(bitti)return;if(ilk>3.05){bitti=true;s.cssText='opacity:0;pointer-events:none;will-change:auto';return}
  const k=kutu,B=[[k.x,k.y],[k.x+k.w,k.y],[k.x,k.y+k.h],[k.x+k.w,k.y+k.h]],q=yum(1.55,2.75,ilk),g=zem.g/2,h=zem.h/2,D=[[-g,-h],[g,-h],[-g,h],[g,h]].map(([X,Z])=>{const[x,z]=yer2(X,Z);return L.iz(x,L.alcak(x,z)+EXT*.5*q,z)});
  if(D.some(p=>p[2]<.05)){s.visibility='hidden';return}s.visibility='';s.transform=mat(B,B.map((p,i)=>[p[0]+(D[i][0]-k.ox-p[0])*q,p[1]+(D[i][1]-k.oy-p[1])*q]));const f=(W<760?16:26)*(1-yum(.1,1.25,ilk));s.filter=f>.4?`blur(${f.toFixed(1)}px)`:'none';s.opacity=yum(0,.8,ilk)*(1-yum(2.3,2.95,ilk));s.color='rgb(246 248 255)'};
 /* ---- residents. solid little models of points that stand in the land: turned by their heading, tilted by the slope, hidden by hills, with a shadow */
@@ -156,6 +156,9 @@ function ciz(d){if(!zem){const k=c.kamera(W,H,ad);L.ciz(t,d,k,{ton:k.ton});retur
  /* pressed: the ground turns into a whirlpool around the pointer */
  gy=gyH?Math.min(1,gy+d*.62):gy*Math.exp(-d*5);if(gyH&&hed){L.girdap[0]+=(hed[0]-L.girdap[0])*(1-Math.exp(-d*7));L.girdap[1]+=(hed[1]-L.girdap[1])*(1-Math.exp(-d*7))}L.girdap[2]=gy<.002?0:gy*gy*(3-2*gy);L.girdap[3]=gyH?L.girdap[3]+d*(1.5+gy*4.5):L.girdap[3]*Math.exp(-d*4);
  ucus+=(ucusH-ucus)*(1-Math.exp(-d*(ucusH?1.6:3.2)));if(ucus<.001)ucus=0;const yazi=harfler(d);gorun+=((vardi?1:0)-gorun)*(1-Math.exp(-d*(vardi?2.2:6)));if(gorun>.995)gorun=1;else if(gorun<.005)gorun=0;const fig=(sakin?g:gorun>.02)?canlar(d):[];if(gorun<1&&!sakin)for(const f of fig)f.isik=(f.isik??1)*gorun;
+ /* the moon and a falling star keep to the first screen, away from the text below */
+ const te=W<760;L.ay=te?[...(c.kok?[-.17,-.035]:[-.135,-.115]),.027,gorun]:[-.70,-.085,.040,gorun];if(!sakin&&gorun>.9&&t>yildizS){yildizS=t+8+R()*9;yildizB=[t,(R()-.35)*(te?.3:.9),te?.02-R()*.12:.05-R()*.05]}
+ {const y=(t-yildizB[0])/.95;L.kayan=y<1&&y>=0?[yildizB[1]-y*.17*.857,yildizB[2]-y*.17*.515,.10,Math.sin(y*Math.PI)*.8*gorun]:[0,0,.1,0]}
  L.pay=KAT[kat][1]*(L.tel?.62+.38*gorun:1);L.ciz(t,d,s,{hed:sakin?null:hed,ka:S.ka,isik:S.k*(W<760?.8+.2*gorun:1),ton:S.ton,harf:HB,fig,ucus,tar,yazi});if(g||!bitti)isim();c.kare?.(s,hed,t,d)}
 /* one step for every frame the screen can use, at most about 60 a second */
 L.duz=()=>{bitti=true;kok.classList.remove('lidar');c.h1.style.cssText='';c.tuv.style.opacity=0};

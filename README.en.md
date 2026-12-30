@@ -5,7 +5,7 @@
   <img src="docs/kapak-en-light.svg" alt="texa.anlayana.com" width="100%">
 </picture>
 
-My personal site: **[texa.anlayana.com](https://texa.anlayana.com)**. On the first screen my name sits on the land of a real place in Türkiye, one of nine, picked at random on each visit. As you scroll the letters sink into the ground and my projects stand on the ridges of the same land. Tap the place name and the land turns into the next place.
+My personal site: **[texa.anlayana.com](https://texa.anlayana.com)**. On the first screen my name sits on the land of a real place in Türkiye, one of nine, picked at random on each visit. As you scroll the letters sink into the ground and my projects stand on the ridges of the same land. Tap the place name and the land turns into the next place. The moon in the sky is in tonight's real phase.
 
 <p align="center"><img src="img/kart.jpg" alt="My name on the slope of Mount Erciyes, drawn as a point cloud" width="80%"></p>
 
@@ -33,6 +33,7 @@ flowchart LR
 | `src-ana/konum.py` | Makes a new terrain map from a coordinate |
 | `src-ana/yap404.py` | Builds the 404 page |
 | `src-ana/yazi.py` | Adds the missing Turkish letters to the B612 typeface |
+| `optik/` | Exam reader: reads multiple choice papers from photos, all in the browser |
 | `ucus/` | The Three.js flight page, built with `ucus/src/derle.sh` |
 
 Terrain data: [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) (SRTM, Copernicus EU-DEM).

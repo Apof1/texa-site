@@ -2,6 +2,18 @@
 import os,re,sys,html,hashlib,json
 B=os.path.dirname(os.path.abspath(__file__)); K=os.path.join(B,'..','..','profiller','github','kaynak'); sys.path.insert(0,K)
 import kartlar as k
+# the exam reader: an answer sheet, a light passes over it and the marks are recognised one row after another
+def optik(t):
+    X=[70,90,110,130]; dolu=[1,3,0,2,1]; s='<rect x="34" y="16" width="112" height="148" rx="7" fill="#f4f6fa"/>'
+    s+=''.join(f'<rect x="{x}" y="{y}" width="11" height="11" fill="#11161d"/>' for x,y in((41,23),(128,23),(41,146),(128,146)))
+    s+='<path d="M62 28h54" stroke="#aab3c2" stroke-width="5" stroke-linecap="round"/>'
+    for r,c in enumerate(dolu):
+        y=50+r*20; s+=f'<path d="M46 {y}h9" stroke="#8b95a6" stroke-width="4" stroke-linecap="round"/>'
+        s+=''.join(f'<circle cx="{x}" cy="{y}" r="6.5" fill="{"#11161d" if i==c else "none"}" stroke="#11161d" stroke-width="1.8"/>' for i,x in enumerate(X))
+        s+=f'<circle class="ok{r}" cx="{X[c]}" cy="{y}" r="10" fill="none" stroke="{k.GRN}" stroke-width="3.2"/>'
+    s+=f'<g class="isik"><rect x="24" y="38" width="132" height="4" rx="2" fill="{k.GRN}"/><rect x="24" y="20" width="132" height="18" fill="{k.GRN}" opacity=".14"/></g>'
+    c='.isik{animation:is 5s ease-in-out infinite -3.2s}@keyframes is{0%,6%{transform:translateY(-14px)}50%,100%{transform:translateY(112px)}}'
+    return s,c+''.join(f'.ok{r}{{animation:o{r} 5s infinite -3.2s}}@keyframes o{r}{{0%,{16+r*7}%{{opacity:0}}{20+r*7}%,94%{{opacity:1}}100%{{opacity:0}}}}' for r in range(5))
 from banner import text
 e=html.escape
 GH='https://github.com/Apof1/'
@@ -21,6 +33,7 @@ G=[
 ]),
 ('ekranda','Yazılım','sari',[
  ('gunugelince','Günü Gelince','İleri tarihli mektup yazılan site.',['Mektup daha cihazındayken şifreleniyor. İlk beş saat düzeltebiliyorsun, sonra mühürleniyor. Seçtiğin gün gelene kadar yazan da okuyamıyor.','Site hâlâ deneme aşamasında, gerçek mektup yazma.'],['TypeScript','Cloudflare'],[('gunugelince.com','https://gunugelince.com'),("GitHub'da gör",GH+'GunuGelince')],k.letter),
+ ('optik-okuyucu','Optik okuyucu','Test kâğıtlarını telefon fotoğrafından okuyor.',['Cevap kutusunu indirip sınav kâğıdına koyuyorsun, sonra kâğıtların fotoğraflarını yüklüyorsun. İsimleri, numaraları ve işaretleri okuyup notları Excel tablosu olarak veriyor.','Fotoğraflar cihazından çıkmıyor. Sayfa Türkçe.'],['JavaScript','Tesseract'],[('Okuyucuyu aç','optik/')],optik),
  ('ucus','Uçuş sayfası',"Projeleri drone'la gezdiğin 3B sayfa.",["Aşağı kaydırdıkça drone tarlanın üstünde uçuyor, hava kararıyor, projeler sırayla geliyor. Kumandayı alıp kendin de uçurabilirsin."],['Three.js','WebGL'],[('Uçuşu aç','ucus/')],None),
  ('panom','Panom','Kendi telefonum için yaptığım ana ekran.',["44 widget ve bir günlük planlayıcı var. \"Yarın 3'te toplantı\" yazınca günü ve saati kendisi anlıyor. İçinde Piksel adında bir kedi yaşıyor, uyurken gününü rüyasında görüyor."],['React Native','Kotlin'],[("GitHub'da gör",GH+'Panom-app')],k.cat),
  ('companion','MCP Companion','Yapay zekâyla Minecraft oynamak için mod.',['Oyunda sohbete ne istediğini yazıyorsun. Gidip odun topluyor, maden kazıyor, küçük bir ev yapıyor. MCP Fabric modunun üzerine kurdum.'],['TypeScript','Fabric'],[('Modrinth','https://modrinth.com/mod/mcp-companion'),("GitHub'da gör",GH+'mcpfabric')],k.mine),
@@ -68,6 +81,7 @@ EN={'Hava araçları':'Aircraft','Görüntü işleme':'Computer vision','Elektro
 'İleri tarihli mektup yazılan site.':'A site for letters to the future.',
 'Mektup daha cihazındayken şifreleniyor. İlk beş saat düzeltebiliyorsun, sonra mühürleniyor. Seçtiğin gün gelene kadar yazan da okuyamıyor.':'The letter is encrypted while still on your device. You can edit it for the first five hours, then it is sealed. Until the day you chose, not even the writer can read it.',
 'Site hâlâ deneme aşamasında, gerçek mektup yazma.':"The site is still in testing, don't write a real letter yet.",
+'Optik okuyucu':'Exam reader','Test kâğıtlarını telefon fotoğrafından okuyor.':'Reads multiple choice exams from phone photos.','Cevap kutusunu indirip sınav kâğıdına koyuyorsun, sonra kâğıtların fotoğraflarını yüklüyorsun. İsimleri, numaraları ve işaretleri okuyup notları Excel tablosu olarak veriyor.':'You put the answer box on your exam sheet and upload photos of the papers. It reads the names, numbers and marks and gives you the grades as an Excel table.','Fotoğraflar cihazından çıkmıyor. Sayfa Türkçe.':'The photos never leave your device. The page itself is in Turkish.','Okuyucuyu aç':'Open the reader',
 'Uçuş sayfası':'Flight page',"Projeleri drone'la gezdiğin 3B sayfa.":'A 3D page where you visit the projects with a drone.',
 "Aşağı kaydırdıkça drone tarlanın üstünde uçuyor, hava kararıyor, projeler sırayla geliyor. Kumandayı alıp kendin de uçurabilirsin.":'As you scroll, the drone flies over the field, night falls and the projects come by one after another. You can take the controls and fly it yourself.',
 'Uçuşu aç':'Open the flight','Kendi telefonum için yaptığım ana ekran.':'The home screen I built for my own phone.',

@@ -49,10 +49,17 @@ void main(){vec3 v=a.xyz;int j=int(a.w+.5);if(j==7)v.y-=h1(a.x*110.+a.z*710.)*.0
  gl_PointSize=dpr*clamp(.92/max(q.w,.2),.85,2.2);r=vec4(K[j]*is,min(1.,hal.z)*(1.-hal.y)*(1.-hal.y));}`,
  'uniform float dolgu;in mediump vec4 r;out mediump vec4 o;void main(){mediump float m=length(gl_PointCoord-.5);if(dolgu>0.){if(m>.5)discard;o=vec4(r.rgb,1.);return;}mediump float al=smoothstep(.5,.3,m);if(al<.3)discard;o=vec4(r.rgb,al*r.a);}');
 /* the sky: smooth colours and clouds from a small picture (some phones cannot do the noise in the shader without seams), a grain against stripes */
-const GOK=kur('layout(location=0)in vec2 a;uniform vec2 boy;uniform float uf;out vec2 q;void main(){q=vec2(a.x*boy.x/boy.y*.5,a.y*.5+.5-uf);gl_Position=vec4(a,0.,1.);}',`in vec2 q;uniform sampler2D bul;uniform float t,yon;uniform vec3 ton;out vec4 o;
+const GOK=kur('layout(location=0)in vec2 a;uniform vec2 boy;uniform float uf;out vec2 q;void main(){q=vec2(a.x*boy.x/boy.y*.5,a.y*.5+.5-uf);gl_Position=vec4(a,0.,1.);}',`in vec2 q;uniform sampler2D bul;uniform float t,yon;uniform vec3 ton;uniform vec4 ay,kayan;uniform float evre;out vec4 o;
 void main(){float y=q.y;vec2 g=vec2(q.x-yon*1.1,y);vec3 c=mix(vec3(.034,.040,.105),vec3(.058,.036,.125),smoothstep(-.1,.6,y));c+=vec3(.20,.09,.27)*exp(-abs(y)*4.2)*.72+vec3(.36,.16,.13)*exp(-abs(y)*13.)*.42;
  c+=vec3(.10,.11,.32)*smoothstep(.40,.85,texture(bul,g*.24+vec2(t*.0012,0.)).r)*.75+vec3(.22,.07,.21)*smoothstep(.46,.88,texture(bul,g*.38+.37).g)*.5;
- c*=mix(.62,1.,smoothstep(-.35,.06,y));c+=ton*.045*(1.-smoothstep(0.,.9,abs(y)));o=vec4(c+(fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5)*.0085,1.);}`);
+ c*=mix(.62,1.,smoothstep(-.35,.06,y));c+=ton*.045*(1.-smoothstep(0.,.9,abs(y)));
+ /* tonight's moon: ay = place, radius, light. evre 0 new, .5 full; the lit side is worked out on a ball */
+ if(ay.w>.003){vec2 m=(vec2(q.x-yon*1.1,q.y)-ay.xy)/ay.z;float r2=dot(m,m);c+=vec3(.42,.40,.62)*ay.w*(.10+.34*(.5-.5*cos(evre*6.28318)))*exp(-r2*.16);
+  if(r2<1.15){vec3 n=vec3(m,sqrt(max(0.,1.-r2)));float a=evre*6.28318,l=smoothstep(-.06,.22,dot(n,vec3(sin(a),0.,-cos(a)))),y=texture(bul,m*.16+.31).r*.65+texture(bul,m*.47+.7).g*.35;
+   vec3 k=mix(vec3(.075,.07,.13),vec3(.98,.94,.86)*(.62+.5*smoothstep(.36,.62,y)),l);c=mix(c,k,ay.w*smoothstep(1.05,.93,sqrt(r2)));}}
+ /* a falling star now and then: kayan = head, length along its path, light */
+ if(kayan.w>.003){vec2 d=q-kayan.xy;const vec2 y=vec2(.857,.515);float u=dot(d,y),v=dot(d,vec2(-y.y,y.x));if(u>-.01&&u<kayan.z)c+=vec3(.85,.90,1.)*kayan.w*exp(-v*v*4.5e6*(.12+u/kayan.z))*pow(1.-max(u,0.)/kayan.z,2.);}
+ o=vec4(c+(fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5)*.0085,1.);}`);
 const YIL=kur(`layout(location=0)in vec4 a;uniform vec2 boy;uniform float t,yon,uf,ka,dpr;out mediump float r;void main(){float x=mod(a.x-yon*1.1+2.5,5.)-2.5;gl_Position=vec4(x*boy.y/boy.x*2.,(a.y+uf)*2.-1.,0.,1.);gl_PointSize=dpr*(1.1+1.5*a.z);r=(.35+.65*a.z)*(.62+.38*sin(t*(.8+a.w)+a.w*40.))*(1.-ka)*smoothstep(-.02,.08,a.y);}`,'in mediump float r;out mediump vec4 o;void main(){mediump vec2 d=gl_PointCoord-.5;o=vec4(vec3(.86,.90,1.)*r*smoothstep(.25,.02,dot(d,d)),1.);}');
 /* ---- buffers and textures */
 const buf=v=>{const b=gl.createBuffer();if(v){gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,v,gl.STATIC_DRAW)}return b},AD=tel?118000:520000,HA=tel?44000:170000,YN=900;
@@ -103,9 +110,9 @@ const vur=(X,Y)=>{if(!yn.length||!A)return null;const a=(X/W*2-1)/FX,b=(1-Y/H*2-
 const SEK={};
 const sekiller=(D,sk)=>{const A=[];let n=0;for(const k in D){SEK[k]=[n,D[k].length,(k[0]==='P'?17:k[0]==='Y'?26:k==='TA'?14:k==='KU'?52:k==='RO'?4.5:20)/Math.sqrt(sk||1)];n+=D[k].length;for(const p of D[k])A.push(...p)}gl.bindBuffer(gl.ARRAY_BUFFER,fb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(A),gl.STATIC_DRAW)};
 const DM=[],BOS=new Float32Array(24),D6=new Float32Array(24),G12=new Float32Array(48),BAZ=new Float32Array(16),HAL=new Float32Array(3),BOYUT=new Float32Array(2),YK=new Float32Array(2);BAZ[15]=1;let ac=0,ex=null;
-const gokCiz=(t,uf,yon,ton,ka)=>{BOYUT[0]=tuv.width;BOYUT[1]=tuv.height;tak(6,bul);bag(uc,2);GOK.ver({bul:6,boy:BOYUT,t,uf,yon,ton});gl.drawArrays(gl.TRIANGLES,0,3);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);if(ka<.98&&uf<1.1){bag(yb,4);YIL.ver({boy:BOYUT,t,yon,uf,ka,dpr:O});gl.drawArrays(gl.POINTS,0,YN)}};
+const gokCiz=(t,uf,yon,ton,ka)=>{BOYUT[0]=tuv.width;BOYUT[1]=tuv.height;tak(6,bul);bag(uc,2);GOK.ver({bul:6,boy:BOYUT,t,uf,yon,ton,ay:o.ay,evre:o.evre,kayan:o.kayan});gl.drawArrays(gl.TRIANGLES,0,3);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);if(ka<.98&&uf<1.1){bag(yb,4);YIL.ver({boy:BOYUT,t,yon,uf,ka,dpr:O});gl.drawArrays(gl.POINTS,0,YN)}};
 /* yo0: the first view's heading, the sky turns from there */
-const o={yo0:0,tel,vur,iz,yuk,alcak,yukle,degis,sekiller,N,ge:0,mo:0,mk,pay:1,hazir:false,girdap:[0,0,0,0],alan:[0,0,1,0],alan2:[0,0,0],get goz(){return goz},get yonler(){return yn},get ad(){return A?.k},get O(){return O},
+const o={yo0:0,ay:[0,0,.03,0],evre:((Date.now()/864e5-10962.7597)/29.530588853%1+1)%1,kayan:[0,0,.1,0],tel,vur,iz,yuk,alcak,yukle,degis,sekiller,N,ge:0,mo:0,mk,pay:1,hazir:false,girdap:[0,0,0,0],alan:[0,0,1,0],alan2:[0,0,0],get goz(){return goz},get yonler(){return yn},get ad(){return A?.k},get O(){return O},
  iste:q=>new Promise((r,x)=>{if(bozuk)return x(bozuk);BK[++no]=[r,x];isci.postMessage({...q,no,ha:HA})}),
  /* height of the land alone, 0..1 */
  oran:(x,z)=>{const P=B||A;return P?P.H[kis(0,N-1,(z*.5+.5)*N|0)*N+kis(0,N-1,(x*.5+.5)*N|0)]:0},

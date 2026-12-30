@@ -155,3 +155,5 @@ console.log('%c'+[...G,'...k.k.....k.k...'].map(s=>[...s].map(h=>h==='k'?'██
 const sur=/ana\.js\?v=(\w+)/,su=document.querySelector('script[src*="ana.js"]')?.src.match(sur)?.[1];
 if(su)fetch(location.pathname,{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(h=>{const y=h.match(sur)?.[1];if(y&&y!==su&&sessionStorage.taze!==y&&scrollY<innerHeight){sessionStorage.taze=y;location.reload()}}).catch(()=>{});
 })();
+/* the address in the clipboard, for those without a mail app */
+{const k=document.querySelector('.kopya');let z=0;if(!navigator.clipboard)k.remove();else k.onclick=()=>navigator.clipboard.writeText('texapy@proton.me').then(()=>{k.textContent='Copied';k.classList.add('oldu');clearTimeout(z);z=setTimeout(()=>{k.textContent='Copy address';k.classList.remove('oldu')},2200)},()=>{})}

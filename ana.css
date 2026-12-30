@@ -279,3 +279,7 @@ html:not(.lidar) :is(#yak,#piksel){display:none}html:not(.lidar) .toprak{height:
 @media(max-width:430px){.diger a{gap:.55rem;padding:.45rem .9rem .45rem .45rem}.diger svg{width:2.6rem;height:2.6rem;padding:.6rem}.diger{font-size:1.05rem}.diger small{font-size:.84rem}}
 @media(max-width:760px){.toprak{height:clamp(19rem,45svh,32rem)}}
 .yaz{transition:background-color .2s,transform .25s var(--ara)}.yaz:active{transform:scale(.96)}@media(hover:hover){.yaz:hover{background:#ffdc7d}}
+.kopya{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-width:9.6rem;min-height:2.75rem;padding:0 1.2rem;border-radius:99px;font:700 1.05rem/1 Ufuk,sans-serif;color:#f4f5fb;background:rgb(40 32 74/.92);transition:background-color .2s,color .2s,transform .25s var(--ara)}
+.kopya:active{transform:scale(.96)}.kopya.oldu{background:var(--sari);color:#0f0d26}.kopya:focus-visible{outline:3px solid var(--sari);outline-offset:3px}
+@media(hover:hover){.kopya:hover:not(.oldu){background:rgb(62 50 110)}}
+#iletisim .posta{margin-bottom:.45em}
