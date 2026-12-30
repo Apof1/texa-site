@@ -5,7 +5,9 @@
   <img src="docs/kapak-light.svg" alt="texa.anlayana.com" width="100%">
 </picture>
 
-Kişisel sitem: **[texa.anlayana.com](https://texa.anlayana.com)**. İlk ekran bir yapay ufuk göstergesi, aşağı kaydırdıkça tono atıyor ve hava kararıyor. Altında projelerim var.
+Kişisel sitem: **[texa.anlayana.com](https://texa.anlayana.com)**. İlk ekranda adım, Türkiye'den gerçek bir yerin arazisine oturuyor. Her girişte dokuz yerden biri geliyor. Aşağı kaydırınca harfler toprağa batıyor, projelerim o arazinin üstünde sıralanıyor.
+
+<p align="center"><img src="img/kart.jpg" alt="Adım Erciyes'in yamacında, nokta bulutu olarak" width="80%"></p>
 
 [/ucus](https://texa.anlayana.com/ucus/) sayfasında aynı projeleri bir drone'la geziyorsun, istersen kumandayı alıp kendin uçuruyorsun.
 
@@ -15,6 +17,7 @@ Kişisel sitem: **[texa.anlayana.com](https://texa.anlayana.com)**. İlk ekran b
 flowchart LR
     Y[src-ana/yap.py<br>yazılar] --> I[index.html]
     C[ana.css + ana.js] --> I
+    K[src-ana/konum.py<br>yükseklik verisi] --> H[konum/*.webp] --> L[lidar.js + sahne.js<br>WebGL 2] --> I
     U[ucus/src] -- derle.sh --> J[ucus/site.js<br>Three.js]
     I --> G[GitHub Pages] --> S[texa.anlayana.com]
     J --> G
@@ -24,7 +27,13 @@ flowchart LR
 |---|---|
 | `src-ana/yap.py` | Ana sayfanın yazıları. Çalıştırınca `index.html` üretiliyor |
 | `ana.css`, `ana.js` | Ana sayfanın görünümü ve hareketleri |
+| `lidar.js` | Araziyi çizen motor: noktalar, dalgalar, harflerin araziye oturması |
+| `sahne.js` | Açılış, kamera, arazide yaşayanlar ve modelleri |
+| `src-ana/konum.py` | Bir koordinattan yeni arazi haritası üretiyor |
+| `src-ana/yap404.py` | 404 sayfasını üretiyor |
 | `src-ana/yazi.py` | B612 yazı tipine eksik Türkçe harfleri ekliyor |
 | `ucus/` | Three.js uçuş sayfası, `ucus/src/derle.sh` ile derleniyor |
+
+Arazi verisi: [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) (SRTM, Copernicus EU-DEM).
 
 Yazı tipleri: Ufuk (B612'den uyarlandı), Anybody ve Atkinson Hyperlegible Next. Üçü de SIL Open Font License.

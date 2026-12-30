@@ -97,10 +97,15 @@ def sayfa(dil):
     s=s.replace('{{DIL2}}','')
     s=s.replace('{{DIL}}','')
 
-    for f in('ana.css','ana.js'): s=s.replace(f'"{f}"',f'"{f}?v={hashlib.sha1(open(os.path.join(B,"..",f),"rb").read()).hexdigest()[:8]}"')
+    for f in('ana.css','lidar.js','sahne.js','ana.js'): s=s.replace(f'"{f}"',f'"{f}?v={hashlib.sha1(open(os.path.join(B,"..",f),"rb").read()).hexdigest()[:8]}"')
     if dil=='en':
         for a,b in SAB: assert a in s,a; s=s.replace(a,b)
 
     assert '{{' not in s;return s
+import json,re
+_k=json.load(open(os.path.join(B,'..','konum','konumlar.json'),encoding='utf8'));_p=os.path.join(B,'..','sahne.js');_s=open(_p,encoding='utf8').read()
+_y=json.dumps({k:{a:v[a] for a in('ad','lat','lon','km','az','cok')} for k,v in sorted(_k.items(),key=lambda q:q[1]['ad'])},ensure_ascii=False,separators=(',',':'))
+open(_p,'w',encoding='utf8',newline='\n').write(re.sub(r'/\*YERLER\*/.*?/\*SON\*/',lambda m:'/*YERLER*/'+_y+'/*SON*/',_s,flags=re.S))
 s=sayfa('en');open(os.path.join(B,'..','index.html'),'w',encoding='utf8',newline='\n').write(s);print('index.html',len(s)//1024,'KB',s.count('<details'),'proje')
 os.makedirs(os.path.join(B,'..','en'),exist_ok=True);open(os.path.join(B,'..','en','index.html'),'w',encoding='utf8',newline='\n').write('<!doctype html><meta charset="utf-8"><title>Abdullah Tambaş</title><link rel="canonical" href="https://texa.anlayana.com/"><meta http-equiv="refresh" content="0;url=../"><script>location.replace("../"+location.hash)</script><a href="../">texa.anlayana.com</a>\n')
+import runpy;runpy.run_path(os.path.join(B,'yap404.py'))

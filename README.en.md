@@ -5,7 +5,9 @@
   <img src="docs/kapak-en-light.svg" alt="texa.anlayana.com" width="100%">
 </picture>
 
-My personal site: **[texa.anlayana.com](https://texa.anlayana.com)**. The first screen is an artificial horizon; as you scroll it rolls over and the sky turns to night. My projects are below it.
+My personal site: **[texa.anlayana.com](https://texa.anlayana.com)**. On the first screen my name sits on the land of a real place in Türkiye, one of nine, picked at random on each visit. As you scroll the letters sink into the ground and my projects line up over the same land.
+
+<p align="center"><img src="img/kart.jpg" alt="My name on the slope of Mount Erciyes, drawn as a point cloud" width="80%"></p>
 
 On [/ucus](https://texa.anlayana.com/ucus/) you visit the same projects with a drone, and you can take the controls and fly it yourself.
 
@@ -15,6 +17,7 @@ On [/ucus](https://texa.anlayana.com/ucus/) you visit the same projects with a d
 flowchart LR
     Y[src-ana/yap.py<br>texts] --> I[index.html]
     C[ana.css + ana.js] --> I
+    K[src-ana/konum.py<br>elevation data] --> H[konum/*.webp] --> L[lidar.js + sahne.js<br>WebGL 2] --> I
     U[ucus/src] -- derle.sh --> J[ucus/site.js<br>Three.js]
     I --> G[GitHub Pages] --> S[texa.anlayana.com]
     J --> G
@@ -24,7 +27,13 @@ flowchart LR
 |---|---|
 | `src-ana/yap.py` | The home page texts. Running it writes `index.html` |
 | `ana.css`, `ana.js` | Look and motion of the home page |
+| `lidar.js` | The engine that draws the land: points, waves, letters set into the slope |
+| `sahne.js` | Intro, camera, and the models that live on the land |
+| `src-ana/konum.py` | Makes a new terrain map from a coordinate |
+| `src-ana/yap404.py` | Builds the 404 page |
 | `src-ana/yazi.py` | Adds the missing Turkish letters to the B612 typeface |
 | `ucus/` | The Three.js flight page, built with `ucus/src/derle.sh` |
+
+Terrain data: [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) (SRTM, Copernicus EU-DEM).
 
 Typefaces: Ufuk (adapted from B612), Anybody and Atkinson Hyperlegible Next. All three are under the SIL Open Font License.
