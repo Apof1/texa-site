@@ -29,7 +29,7 @@ const sayYaz=()=>{[...say.children].forEach((e,i)=>e.classList.toggle('yan',i<B.
 const yaz=m=>{yer_.textContent=m;clearTimeout(nz);nz=setTimeout(()=>{yer_.textContent=yerY},5200)};
 const bul=(a,m)=>{if(m)yaz(m);if(a==='gezgin'||a==='harf'||B.has(a))return;B.add(a);try{localStorage.surpriz404b=JSON.stringify([...B])}catch{}sayYaz()};
 const uzak=W=>W<760?1.15:.88,kamera=(W,H,a)=>({x:a.x,z:a.z,d:uzak(W),yo:a.yo,ey:a.ey,dy:0,ky:W<760?.10:.12,ka:0,k:W<760?1.8:1.25,ton:[0,0,0]});
-const D=typeof Sahne==='function'?Sahne({tuv:$('#gokyuzu'),gos:$('.gosterge'),h1:kod,kamera,uzak,uzat:1.15,gen:W=>W<760?.62:.66,kok:'/',can:innerWidth<760?{piksel:[-.34,.30],ironing:[.05,.31],izleyici:[.50,.34]}:{piksel:[-.30,.32],ironing:[.24,.33],izleyici:[.37,.18]},goz:()=>true,bul,tik:i=>yazKod(HR.map((e,j)=>j===i?(+e.textContent+1)%10:e.textContent).join('')),
+const D=typeof Sahne==='function'?Sahne({tuv:$('#gokyuzu'),gos:$('.gosterge'),h1:kod,kamera,uzak,uzat:1.15,gen:W=>W<760?.62:.66,kok:'/',can:innerWidth<760?{piksel:[-.40,.30],ironing:[.08,.31],izleyici:[.50,.34]}:{piksel:[-.30,.32],ironing:[.24,.33],izleyici:[.37,.18]},goz:()=>true,bul,tik:i=>yazKod(HR.map((e,j)=>j===i?(+e.textContent+1)%10:e.textContent).join('')),
  yeniAd:k=>{if(YERLER[k]&&!nz)yer_.textContent=yerY=`You are in ${YERLER[k].ad} instead. Tap the digits, some codes do something.`;else if(YERLER[k])yerY=`You are in ${YERLER[k].ad} now. Tap the digits, some codes do something.`}}):null;
 const L=D?.L;let ez=0;
 /* status codes, done to a landscape */
