@@ -12,10 +12,10 @@ const hedef=()=>kis(0,1,scrollY/UH);
 const RT={gok:[.36,.78,1],kahve:[1,.60,.32],mor:[.94,.48,.70],sari:[1,.77,.24]};
 const kurDurak=(D,ad)=>{const y0=ad.yo;DUR=bol.map((s,i)=>{const[x,z]=D[i%D.length],r=Object.keys(RT).find(k=>s.classList.contains(k));return s.id==='iletisim'?{x,z,d:.72,yo:y0+.3+i*.42,ey:.24,dy:.03,ky:.12,ka:0,k:.6,ton:[0,0,0]}:s.id==='ben'?{x,z,d:.62,yo:y0+.3+i*.42,ey:.26,dy:.03,ky:-.05,ka:0,k:.34,ton:[0,0,0]}:{x,z,d:.66-.05*(i%2),yo:y0+.3+i*.42,ey:.40+.10*(i%2),dy:.02,ky:-.1,ka:.15,k:.44,ton:RT[r]||[0,0,0]}})};
 const ara=(a,b,f)=>{const o={ton:a.ton.map((v,i)=>v+(b.ton[i]-v)*f)};for(const k in a)if(k!=='ton')o[k]=a[k]+(b[k]-a[k])*f;return o};
-/* first the name leaning into the hills, then the same name from straight above */
+/* the name leaning into the hills, then straight down to the first projects */
 const uzak=W=>W<760?1.30:1.00;
-const kamera=(W,H,ad)=>{const d=W<760,BAS={x:ad.x,z:ad.z,d:uzak(W),yo:ad.yo,ey:ad.ey,dy:0,ky:d?-.14:-.07,ka:0,k:d?1.9:1.25,ton:[0,0,0]},HAR={x:0,z:.0,d:d?1.95:1.42,yo:ad.yo,ey:1.46,dy:0,ky:0,ka:1,k:d?1.5:1,ton:[0,0,0]};p=sakin?0:hedef();/* less motion: two still views, no flight between them */if(sakin&&(!DUR.length||scrollY<us[0]))return DUR.length&&scrollY>innerHeight*.3?DUR[0]:BAS;const h=UH;
- if(scrollY<=h||!DUR.length)return ara(BAS,HAR,yum(.06,.72,p));if(scrollY<us[0])return ara(HAR,DUR[0],yum(0,1,(scrollY-h)/Math.max(1,us[0]-h)));const y=yer(),i=kis(0,DUR.length-1,Math.floor(y)),f=y-i;return i>=DUR.length-1?DUR[i]:ara(DUR[i],DUR[i+1],yum(.25,1,f))};
+const kamera=(W,H,ad)=>{const d=W<760,BAS={x:ad.x,z:ad.z,d:uzak(W),yo:ad.yo,ey:ad.ey,dy:0,ky:d?-.14:-.07,ka:0,k:d?1.9:1.25,ton:[0,0,0]};p=sakin?0:hedef();/* less motion: two still views, no flight between them */if(sakin&&(!DUR.length||scrollY<us[0]))return DUR.length&&scrollY>innerHeight*.3?DUR[0]:BAS;if(!DUR.length)return BAS;
+ if(scrollY<us[0])return ara(BAS,DUR[0],yum(.04,1,scrollY/Math.max(1,us[0])));const y=yer(),i=kis(0,DUR.length-1,Math.floor(y)),f=y-i;return i>=DUR.length-1?DUR[i]:ara(DUR[i],DUR[i+1],yum(.25,1,f))};
 /* on the right: a slice through the land under the pointer, far end on top */
 const kc=document.createElement('canvas'),kg=kc.getContext('2d');kc.className='kesit';kc.setAttribute('aria-hidden','true');
 const yeniAd=(k,hata)=>{const v=YERLER[k];if(!v)return;kon.innerHTML=`${v.ad}<span>${hata?'The other map did not load':`${v.lat.toFixed(4)}° N, ${v.lon.toFixed(4)}° E`}</span>`;kon.setAttribute('aria-label',v.ad+'. Show another place');const a=$('#taban-yer');if(a)a.textContent=`${v.ad}, ${v.lat.toFixed(2)}° N ${v.lon.toFixed(2)}° E`};
@@ -26,7 +26,7 @@ let yn={yo:0},ks=0,kx=0,kz=0,KW=0,KH=0;const kesit=(hed,t,al)=>{if(IW<900||!D.L.
  const y=(kz+.9)/1.8*h,v=on(kz),x=w-6-v*en,m=(Math.round(L.metre(ye(kz)))||0).toLocaleString('en');kg.fillStyle='#ffc53d';kg.beginPath();kg.arc(x,y,4.5,0,7);kg.fill();kg.font='700 15px Ufuk,sans-serif';kg.textAlign='right';kg.textBaseline='middle';kg.shadowColor='#0a0a1c';kg.shadowBlur=6;kg.fillText(m+' m',x-11,y);kg.shadowBlur=0};
 const sars=()=>$('main').animate([{transform:'none'},{transform:'translate(-5px,3px)'},{transform:'translate(5px,-4px)'},{transform:'translate(-3px,2px)'},{transform:'none'}],{duration:340});
 let sk0=0,md0=0,konK=false;const D=typeof Sahne==='function'?Sahne({tuv:$('#gokyuzu'),gos,h1:$('#ufuk h1'),kamera,uzat:1.3,uzak,gen:(W,H)=>W<760?.74:Math.min(1.06,W/H*(W<H?1.31:.91)),goz:()=>sakin?scrollY<=innerHeight*.3:goz&&hedef()<.34,hizli:()=>hedef()>.04,sars,yeniAd,bul:a=>bul(a),get bolum(){return bol.length},yeni:(k,v,D,ad)=>{kurDurak(D,ad);yn=ad;clearTimeout(sk0);sk0=setTimeout(sirtKur,sakin?0:2600)},
- kare(s,hed,t){if(goz){const gi=yum(2.6,3.4,D.ilk),al=(1-yum(.05,.30,p))*gi;yazS(ok,1-yum(0,.06,p));yazS(kon,(1-yum(.50,.66,p))*gi);const k=p>.6;if(k!==konK){konK=k;kon.style.pointerEvents=k?'none':''}kesit(hed,t,al)}else if(t-md0>.25){md0=t;mdon.style.transform=`rotate(${(Math.sin(s.yo)*16).toFixed(1)}deg) translateY(${kis(-9,9,(s.ey-.45)*14).toFixed(1)}px)`}}}):null,L=D?.L;
+ kare(s,hed,t){if(goz){const gi=yum(2.6,3.4,D.ilk),al=(1-yum(.05,.30,p))*gi;yazS(ok,1-yum(0,.06,p));yazS(kon,(1-yum(.08,.34,p))*gi);const k=p>.25;if(k!==konK){konK=k;kon.style.pointerEvents=k?'none':''}kesit(hed,t,al)}else if(t-md0>.25){md0=t;mdon.style.transform=`rotate(${(Math.sin(s.yo)*16).toFixed(1)}deg) translateY(${kis(-9,9,(s.ey-.45)*14).toFixed(1)}px)`}}}):null,L=D?.L;
 if(D){gos.append(kc);kon.onclick=()=>D.gez(D.baska());new IntersectionObserver(e=>{goz=e[0].isIntersecting}).observe(ufuk)}else kon.remove();
 
 /* ---- heading tape: follows the scroll, and scrolls the page when dragged */
@@ -34,7 +34,7 @@ const bol=$$('section[data-ad]').filter(s=>s!==ufuk),serit=$('#serit'),kay=$('.k
 let us=[],ar=190,onceki=-1,gecti=null;
 const olc=()=>{IW=innerWidth;UH=Math.max(1,ufuk.offsetHeight-innerHeight);ar=et[1].offsetWidth||190;const m=kok.scrollHeight-innerHeight;us=bol.map(s=>Math.min(m,s.getBoundingClientRect().top+scrollY-90))};
 const yer=()=>{const y=scrollY;if(y<=us[0])return kis(-.6,0,(y-us[0])/500);for(let i=0;i<us.length-1;i++)if(y<us[i+1])return i+(y-us[i])/Math.max(1,us[i+1]-us[i]);return us.length-1};
-const seritCiz=()=>{const p=yer(),i=kis(0,et.length-1,Math.round(p));kay.style.transform=`translateX(${(-p*ar).toFixed(1)}px)`;if(i!==onceki){et[onceki]?.removeAttribute('aria-current');et[i].setAttribute('aria-current','true');onceki=i}const g=scrollY>UH+innerHeight*.45;if(g!==gecti){gecti=g;kok.classList.toggle('gecti',g)}};
+const seritCiz=()=>{const p=yer(),i=kis(0,et.length-1,Math.round(p));kay.style.transform=`translateX(${(-p*ar).toFixed(1)}px)`;if(i!==onceki){et[onceki]?.removeAttribute('aria-current');et[i].setAttribute('aria-current','true');onceki=i}const g=scrollY>innerHeight*.55;if(g!==gecti){gecti=g;kok.classList.toggle('gecti',g)}};
 olc();seritCiz();addEventListener('scroll',seritCiz,{passive:true});new ResizeObserver(()=>{olc();seritCiz()}).observe(document.body);
 {let b=null,oy=false;serit.addEventListener('pointerdown',e=>{b={x:e.clientX,p:yer()};oy=false});
  addEventListener('pointermove',e=>{if(!b)return;const d=e.clientX-b.x;if(!oy&&Math.abs(d)<6)return;if(!oy){oy=true;serit.setPointerCapture?.(e.pointerId)}const p=kis(0,us.length-1,b.p-d/ar),i=Math.min(Math.floor(p),us.length-2);scrollTo({top:us[i]+(us[i+1]-us[i])*(p-i),behavior:'instant'})});
