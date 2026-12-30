@@ -171,7 +171,7 @@ const basla=async()=>{const q=new URLSearchParams(location.search).get('yer'),e=
  document.addEventListener('visibilitychange',()=>{son=MS=performance.now();kd=[];uyan()});son=MS=performance.now();uyan()};
 /* what stands under a screen point: a resident, or a letter */
 const kutusu=q=>{const a=L.iz(q.x,q.y-q.alt,q.z),u=L.iz(q.x,q.y+q.boy,q.z),G=L.goz,o=Math.hypot(G[0]-q.x,G[1]-q.y,G[2]-q.z),w=Math.max(48,q.en/o*H*.95),h=Math.max(48,a[1]-u[1]+8);return a[2]>.1?[a[0]-w/2,(a[1]+u[1]-h)/2,w,h]:null};
-const isabet=(X,Y)=>{if(!c.goz()||gec||ilk<3)return null;for(const k in CAN){const q=CAN[k];if(q.gizli||q.dag>.6)continue;const r=kutusu(q);if(r&&X>r[0]&&X<r[0]+r[2]&&Y>r[1]&&Y<r[1]+r[3])return{ad:k,ac:()=>q.ac(q)}}
+const isabet=(X,Y)=>{if(!c.goz()||gec||ilk<3)return null;/* the carrier first: a small drone passing in front of it must not take its tap */for(const k of['tasiyici',...Object.keys(CAN)]){const q=CAN[k];if(q.gizli||q.dag>.6)continue;const r=kutusu(q);if(r&&X>r[0]&&X<r[0]+r[2]&&Y>r[1]&&Y<r[1]+r[3])return{ad:k,ac:()=>q.ac(q)}}
  const v=L.vur(X,Y);if(!v)return null;const s=Math.sin(ad.yo),k=Math.cos(ad.yo),x=v[0]-ad.x,z=v[1]-ad.z,u=k*x-s*z,w=s*x+k*z;for(let i=0;i<zem.L.length;i++){const l=zem.L[i];if(Math.abs(u-l.x)<l.w/2&&Math.abs(w-l.y)<l.h*.42)return{ad:'harf'+i,ac:()=>harfBas(i)}}return null};
 if(!sakin){const bos=e=>!e.target.closest?.('a,button,summary,.proje,.kare,#bar,input,select,.toprak'),nal=e=>{far.x=e.clientX;far.y=e.clientY;far.z=t;far.var=true};let z1=0,z2=0;
  const kes=()=>{clearTimeout(z1);b=secili=null;tut=false;gyH=0;kok.classList.remove('tut')};
