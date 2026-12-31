@@ -33,7 +33,6 @@ flowchart LR
 | `src-ana/konum.py` | Bir koordinattan yeni arazi haritası üretiyor |
 | `src-ana/yap404.py` | 404 sayfasını üretiyor |
 | `src-ana/yazi.py` | B612 yazı tipine eksik Türkçe harfleri ekliyor |
-| `optik/` | Optik okuyucu: test kâğıtlarını fotoğraftan okuyor, her şey tarayıcıda çalışıyor |
 | `ucus/` | Three.js uçuş sayfası, `ucus/src/derle.sh` ile derleniyor |
 
 Arazi verisi: [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) (SRTM, Copernicus EU-DEM).

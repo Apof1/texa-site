@@ -33,7 +33,6 @@ flowchart LR
 | `src-ana/konum.py` | Makes a new terrain map from a coordinate |
 | `src-ana/yap404.py` | Builds the 404 page |
 | `src-ana/yazi.py` | Adds the missing Turkish letters to the B612 typeface |
-| `optik/` | Exam reader: reads multiple choice papers from photos, all in the browser |
 | `ucus/` | The Three.js flight page, built with `ucus/src/derle.sh` |
 
 Terrain data: [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) (SRTM, Copernicus EU-DEM).
